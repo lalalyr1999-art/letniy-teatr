@@ -1,0 +1,33 @@
+{
+  "intro": {
+    "show": false,
+    "text": "Концерты и спектакли в парке Маяковского, среди сосен и вечерних огней. Сезон продолжается с мая по сентябрь — от камерных вечеров до больших фестивалей."
+  },
+  "hero": {
+    "image": "img/design/hero-theatre-4k.webp",
+    "mobileImage": "img/design/hero-theatre-mobile.webp",
+    "video": "",
+    "poster": "img/design/hero-theatre-4k.webp"
+  },
+  "gate": {
+    "image": "img/design/footer-theatre-white.webp",
+    "mobileImage": "img/design/footer-theatre-white.webp"
+  },
+  "months": [
+    { "value": "", "label": "Весь сезон" },
+    { "value": "Мая", "label": "Май" },
+    { "value": "Июня", "label": "Июнь" },
+    { "value": "Июля", "label": "Июль" },
+    { "value": "Августа", "label": "Август" },
+    { "value": "Сентября", "label": "Сентябрь" }
+  ],
+  "genres": [
+    { "value": "", "label": "Все события" },
+    { "value": "concert", "label": "Концерт" },
+    { "value": "fest", "label": "Фестиваль" },
+    { "value": "theatre", "label": "Театр" },
+    { "value": "kids", "label": "Детям" },
+    { "value": "promo", "label": "Акции" }
+  ],
+  "featured": [0, 1, 3, 5, 6, 9, 17, 27, 29, 31]
+}

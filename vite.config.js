@@ -25,6 +25,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: resolve(root, 'index.html'),
+        about: resolve(root, 'about.html'),
         organizers: resolve(root, 'organizers.html'),
         tickets: resolve(root, 'tickets.html'),
         certificates: resolve(root, 'certificates.html'),
@@ -37,6 +38,7 @@ export default defineConfig({
         partners: resolve(root, 'partners.html'),
         equipment: resolve(root, 'equipment.html'),
         archive: resolve(root, 'archive.html'),
+        event: resolve(root, 'event.html'),
         brand: resolve(root, 'brand.html'),
       },
     },
@@ -52,10 +54,10 @@ export default defineConfig({
   }, {
     name: 'copy-theatre-static-assets',
     closeBundle() {
-      for (const directory of ['img', 'fonts', 'vendor']) {
+      for (const directory of ['img', 'fonts', 'vendor', 'downloads']) {
         cpSync(resolve(root, directory), resolve(outDir, directory), { recursive: true });
       }
-      for (const file of ['events2026.json', 'review-notes.js', '.nojekyll']) {
+      for (const file of ['events2026.json', 'site-config.json', 'artists.json', 'stories2025.json', 'common.js', 'content.js', 'gallery.js', 'seat.js', 'organizers.js', '.nojekyll']) {
         copyFileSync(resolve(root, file), resolve(outDir, file));
       }
     },

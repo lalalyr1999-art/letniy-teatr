@@ -1,17 +1,17 @@
 <!doctype html>
 <html lang="ru">
-<head>
+<head><style>@view-transition{navigation:auto}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="img/Group 1143.png" type="image/png">
-<script>(()=>{const H=document.documentElement,q=new URLSearchParams(location.search).get('bg');if(q)H.dataset.bg=q;if(H.dataset.bg==='weather'&&!H.dataset.wx)H.dataset.wx='snow'})()</script>
-<title>Летний театр</title>
+<title>Летний театр в парке Маяковского — афиша 2026</title>
+<meta name="description" content="Афиша концертов и спектаклей Летнего театра в парке Маяковского. Оригинальная схема зала, билеты и маршруты.">
 <!-- шрифты локально: сайт без обращений к иностранным сервисам -->
 <link rel="stylesheet" href="fonts.css">
 <style>
 :root{
   /* палитра брендбука Парка Маяковского */
-  --red:#DA6150; --coral:#DA6150; --page:#F6EED9; --white:#FFFBF3; --beige:#BFB596; --cream:#F6E9D8;
+  --red:#DA6150; --coral:#DA6150; --page:#CFE1F4; --white:#FFFBF3; --beige:#BFB596; --cream:#F6E9D8;
   --wood:#8A4A22; --green:#00963F; --sky:#8EC5EE; --ink:#111; --grey:#E6DED0; --muted:#6d6e71; --warm:#ffcf8a;
   --cond:'Mayak','Oswald','Arial Narrow',sans-serif; --text:'Inter',Arial,sans-serif; --hand:'Caveat','Segoe Script',cursive;
   --g:clamp(16px,4vw,56px); --ease:cubic-bezier(.6,0,.2,1);
@@ -30,7 +30,7 @@ button{font:inherit;color:inherit}
 
 /* ---------- шапка ---------- */
 header{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:40px;padding:18px var(--g);background:transparent;transition:box-shadow .3s,background .3s}
-header.scrolled{background:rgba(246,238,217,.88);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+header.scrolled{background:rgba(207,225,244,.94);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(0,0,0,.06)}
 .logo img{height:26px;display:block;transition:transform .3s var(--ease)}
 .logo:hover img{transform:rotate(-4deg)}
 nav{display:flex;gap:28px;font-size:15px;font-weight:500}
@@ -175,7 +175,7 @@ nav a:hover{color:#000}nav a:hover::after{transform:scaleX(1)}
 #way .steps b{display:inline!important;font:inherit!important;font-weight:600!important;color:inherit!important;margin:0!important}
 #way svg.map{padding:0!important;border:0!important;background:#fff!important}
 
-#way{--coral:#DA6150;--coralD:#B8473A;--cream:#F6EED9;--ink:#2B2019;--muted:#7A6A5C;--line:#E6D6BE;
+#way{--coral:#DA6150;--coralD:#B8473A;--cream:#CFE1F4;--ink:#2B2019;--muted:#7A6A5C;--line:#E6D6BE;
  --cond:'Mayak','Oswald','Arial Narrow',sans-serif;--text:'Inter',Arial,sans-serif;--hand:'Caveat','Segoe Script',cursive;
  --g:clamp(16px,4vw,56px);--ease:cubic-bezier(.6,0,.2,1)}
 
@@ -325,26 +325,30 @@ footer .ring-row{margin:-56px calc(-1*var(--g)) 40px;background-color:var(--grey
 <body>
 <header id="hdr">
   <a class="logo" href="#gl" aria-label="Летний театр — на первый экран"><img src="img/Group 1143.png" alt="Летний театр"></a>
-  <nav class="nav-main" aria-label="Главное меню"><a href="#full">Афиша</a><a href="#about">О театре</a><a href="#visitors">Зрителям</a><a href="organizers.html">Организаторам</a><a href="news.html" rel="noopener">Новости</a></nav>
-  <div class="hdr-cta"><a class="pill btn-line hdr-sub" href="#sub">Подписаться</a><a class="pill btn-red hdr-buy" href="#full"><span class="d">Билеты</span><span class="m">Купить билет</span></a>
+  <nav class="nav-main" aria-label="Главное меню"><a href="#full">Афиша</a><a href="about.html">О театре</a><a href="#visitors">Зрителям</a><a href="organizers.html">Организаторам</a><a href="news.html">Новости</a></nav>
+  <div class="hdr-cta"><button class="pill btn-line hdr-sub" type="button" data-subscribe-open>Подписаться</button><a class="pill btn-red hdr-buy" href="#full">Купить билет</a>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mnu" aria-label="Открыть меню"><i></i><i></i><i></i></button></div>
   <div class="mnu" id="mnu" hidden>
     <div class="mnu-col mnu-desktop">
-      <a href="tickets.html" rel="noopener">Как купить билет</a>
-      <a href="certificates.html" rel="noopener">Сертификаты</a>
+      <a href="tickets.html">Как купить билет</a>
+      <a href="certificates.html">Сертификаты</a>
       <a href="#fGenre" data-promo-link>Акции</a>
-      <a href="faq.html" rel="noopener">Вопрос / ответ</a>
-      <a href="news.html" rel="noopener">Новости</a>
+      <a href="faq.html">Вопрос / ответ</a>
+      <a href="news.html">Новости</a>
       <a href="#contacts">Контакты</a>
     </div>
     <div class="mnu-col mnu-desktop mnu-foot"><a href="https://xn--e1agfrc5b.xn--p1ai/" target="_blank" rel="noopener">Сайт парка ↗</a></div>
     <div class="mnu-col mnu-mobile">
-      <a href="#full">Афиша</a><a href="#about">О театре</a>
-      <a href="certificates.html" rel="noopener">Сертификаты</a>
+      <a href="#full">Афиша</a>
+      <a href="about.html">О театре</a>
+      <a href="certificates.html">Сертификаты</a>
       <a href="#fGenre" data-promo-link>Акции</a>
-      <a href="faq.html" rel="noopener">Вопрос / ответ</a>
-      <a href="news.html" rel="noopener">Новости</a>
-      <a href="organizers.html">Организаторам</a><a href="#contacts">Контакты</a>
+      <a href="faq.html">Вопрос / ответ</a>
+      <a href="#visitors">Зрителям</a>
+      <a href="news.html">Новости</a>
+      <div class="mnu-mobile-small"><a href="organizers.html">Организаторам</a><a href="#contacts">Контакты</a></div>
+      <div class="mnu-social"><a href="https://vk.com/letnyiteatr" target="_blank" rel="noopener" aria-label="ВКонтакте">ВКонтакте ↗</a><a href="https://t.me/letnyiteatr" target="_blank" rel="noopener" aria-label="Телеграм">Телеграм ↗</a></div>
+      <button class="pill btn-red mnu-subscribe" type="button" data-subscribe-open>Подписаться на анонсы</button>
     </div>
   </div>
 </header>
@@ -537,104 +541,21 @@ html,body{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){.gl-ph img.on{animation:none}}
 </style>
 <div class="gl-wrap" id="glWrap">
-<h1 class="sr">Летний театр в парке Маяковского — афиша концертов и спектаклей</h1>
-<section class="gl" id="gl" aria-label="Ближайшие события" aria-roledescription="карусель">
-  <div class="gl-ph" id="glPh"></div>
-  <div class="gl-shade" aria-hidden="true"></div>
-  <div class="gl-cnt" aria-hidden="true"><b id="glN">01</b> / <span id="glAll">08</span></div>
-  <div class="gl-in">
-    <p class="gl-k" id="glK">ближайший концерт</p>
-    <h2 class="gl-t" id="glT"></h2>
-    <p class="gl-m" id="glM"></p>
-    <p class="gl-x" id="glX"></p>
-    <div class="row"><a class="pill btn-red" id="glBuy" href="#full" rel="noopener">Купить билет</a><a class="pill btn-glass" href="#full">Вся афиша</a></div>
+<section class="gl hero-design" id="gl" aria-labelledby="heroTitle">
+  <div class="hero-media"><picture><source media="(max-width:720px)" srcset="img/design/hero-theatre-mobile.webp"><img src="img/design/hero-theatre-4k.webp" alt="Летний театр под открытым небом: музыканты на сцене и зрители на скамейках" fetchpriority="high" width="3840" height="2160"></picture></div>
+  <div class="hero-copy">
+    <p class="hero-kicker">лето · сосны · звёзды</p>
+    <h1 class="hero-title" id="heroTitle">Театр под открытым небом в парке Маяковского</h1>
+    <div class="hero-actions"><a class="pill btn-red" href="#full">Купить билет</a><a class="pill btn-line" href="#full">Вся афиша</a></div>
   </div>
-  <div class="gl-arr"><button type="button" id="glPrev" aria-label="Предыдущее событие">←</button><button type="button" id="glNext" aria-label="Следующее событие">→</button></div>
 </section>
-<div class="gl-rib" id="glRib" role="tablist" aria-label="Даты событий"></div>
 </div>
-<section class="theatre-intro" aria-label="Коротко о театре"><h2>Театр под открытым небом</h2><p>Концерты и спектакли в парке Маяковского, среди сосен и вечерних огней. Сезон продолжается с мая по сентябрь — от камерных вечеров до больших фестивалей.</p></section>
-<script>
-(async()=>{
- const DUR=7,CALM=matchMedia('(prefers-reduced-motion:reduce)').matches;
- const ev=(await (await fetch('events2026.json')).json()).filter(e=>e.img).slice(0,8);
- const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const clean=s=>String(s).replace(/[«»]/g,'');
- const wrap=glWrap,ph=glPh,rib=glRib,gl=document.getElementById('gl');
- ph.innerHTML=ev.map((e,i)=>`<picture><source media="(max-width:900px)" srcset="${esc(e.img)}"><img src="${esc(e.img).replace(/\.jpg$/,'_wide.jpg')}" alt="${esc(clean(e.t))}" ${i?'loading="lazy"':'fetchpriority="high"'}></picture>`).join('');
- rib.innerHTML=ev.map((e,i)=>{const[dd,mm]=e.date.split(' ');return `<button class="rb" type="button" role="tab" aria-selected="false" data-i="${i}">
-   <span class="rb-d"><b>${esc(dd)}</b><small>${esc(mm.slice(0,3))} · ${esc(e.wd||'')}</small></span>
-   <span class="rb-t">${esc(clean(e.t))}</span><span class="rb-m">${esc(e.time||'')}</span><i class="rb-p"></i></button>`}).join('');
- rib.style.setProperty('--dur',DUR+'s');
- const im=[...ph.querySelectorAll('img')],rb=[...rib.children];glAll.textContent=String(ev.length).padStart(2,'0');
- let cur=-1,tmr=0,paused=false;
- function show(n){n=(n+ev.length)%ev.length;if(n===cur)return;const first=cur<0;
-  if(!first){im[cur].classList.remove('on');rb[cur].classList.remove('on');rb[cur].setAttribute('aria-selected','false')}
-  cur=n;im[n].classList.add('on');rb[n].classList.add('on');rb[n].setAttribute('aria-selected','true');
-  const p=rb[n].querySelector('.rb-p');p.style.animation='none';p.offsetWidth;p.style.animation='';
-  const r=rib.getBoundingClientRect(),b=rb[n].getBoundingClientRect();
-  if(b.left<r.left||b.right>r.right)rib.scrollTo({left:rib.scrollLeft+b.left-r.left-12,behavior:'smooth'});
-  const set=()=>{const e=ev[n];glK.textContent=n===0?'ближайшее событие':'скоро на сцене';glT.textContent=clean(e.t);
-   glM.innerHTML=`<span class="d">${esc(e.date)}${e.wd?', '+esc(e.wd):''}</span>${e.time?`<span>${esc(e.time)}</span>`:''}<span>Летний театр</span>`;
-   glX.textContent=e.text||'';glBuy.href=e.url||'#full';glBuy._event=e;glN.textContent=String(n+1).padStart(2,'0')};
-  if(first||CALM){set();return}
-  gl.classList.add('swap');setTimeout(()=>{set();gl.classList.remove('swap')},420)}
- function arm(){clearTimeout(tmr);if(!paused)tmr=setTimeout(()=>show(cur+1),DUR*1000)}
- const go=n=>{show(n);arm()};
- rib.addEventListener('click',e=>{const b=e.target.closest('.rb');if(b)go(+b.dataset.i)});
- glPrev.onclick=()=>go(cur-1);glNext.onclick=()=>go(cur+1);
- // свайп по фото на телефоне
- let sx=null;gl.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
- gl.addEventListener('touchend',e=>{if(sx==null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50)go(cur+(d<0?1:-1))},{passive:true});
- // пауза: наведение на фото, уход с экрана, скрытая вкладка
- const pause=p=>{paused=p;wrap.classList.toggle('paused',p);if(p)clearTimeout(tmr);else{const x=rb[cur].querySelector('.rb-p');x.style.animation='none';x.offsetWidth;x.style.animation='';arm()}};
- let hov=false,vis=true;const upd=()=>pause(hov||!vis||document.hidden);
- gl.addEventListener('mouseenter',()=>{hov=true;upd()});gl.addEventListener('mouseleave',()=>{hov=false;upd()});
- new IntersectionObserver(([x])=>{vis=x.isIntersecting;upd()},{threshold:0}).observe(gl);
- document.addEventListener('visibilitychange',upd);
- show(0);arm();
-})();
-</script>
 
-
-
-
-<section class="hero" id="afisha">
-  <div class="banner" id="banner">
-    <article class="slide dusk on" id="dusk">
-      <img class="ph day" src="img/b_sun.jpg" alt="Летний театр на закате, сосны вокруг зала">
-      <img class="ph night" src="img/b_night.jpg" alt="Летний театр вечером, над залом небо">
-      <div class="sun" id="sun"></div>
-      <div class="stage-glow"></div>
-      <canvas id="stars"></canvas>
-      <canvas id="flies"></canvas>
-      <div class="daynight" role="group" aria-label="Время суток"><button id="bDay">Закат</button><button id="bNight">Ночь</button></div>
-      <div class="brand-txt">
-        <span class="hand">звёзды на сцене — и звёзды на небе</span>
-        <span class="stamp"><span class="pill s-logo"><i>летний</i>ТЕАТР</span></span>
-        <span class="stamp"><span class="pill s-sub">лето · сосны · звёзды</span></span>
-        <p class="lead">Концерты под открытым небом в сердце парка Маяковского. Сосны прямо в зале, сезон — с мая по сентябрь</p>
-        <div class="row"><a class="pill btn-red" href="#">Смотреть афишу</a><a class="pill btn-glass" href="#">О театре</a></div>
-      </div>
-    </article>
-    <div class="next" id="next"></div>
-    <div class="circles l"><i></i><i></i><i></i><i></i></div>
-    <div class="circles r"><i></i><i></i><i></i><i></i></div>
-    <div class="grain"></div>
-    <div class="prog" id="prog"></div>
-  </div>
-  <div class="ctrl">
-    <div class="dots" id="dots"></div>
-    <div class="arrows"><button id="prev" aria-label="Назад">←</button><button id="fwd" aria-label="Вперёд">→</button></div>
-  </div>
-</section>
-
-<div class="recs-h"><h3>Избранные события</h3></div>
+<div class="recs-h"><h2>Избранные события</h2><a href="#full">Вся афиша →</a></div>
 <style>
 @media (min-width:901px){ #recs .card{flex:0 0 calc((100% - 4 * 22px) / 5)} #recs .card b{font-size:17px} }
 </style>
 <div class="recs-shell"><button class="recs-arrow prev" id="recsPrev" type="button" aria-label="Прокрутить события назад">←</button><div class="recs" id="recs"></div><button class="recs-arrow next" id="recsNext" type="button" aria-label="Прокрутить события вперёд">→</button></div>
-<div class="demo">демо: афиша сезона 2026</div>
 <!-- ===== хедлайнеры сезона (шаблон 1) ===== -->
 <style>
 .hl{padding:64px 0 40px;overflow:hidden}
@@ -710,17 +631,6 @@ html,body{overflow-x:clip}
 .st-foot{position:relative;text-align:center;margin-top:clamp(34px,4vw,56px);display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){.sn{color:#fff}.sn::before{opacity:1;transform:none;animation:none}}
 </style>
-
-<!-- Хедлайнеры скрыты с главной по правкам (п.4); код и дизайн сохранены для «У нас уже выступали» -->
-<section class="hl" id="headliners" hidden>
-  <div class="sec-h reveal"><h2>Хедлайнеры сезона&nbsp;2026<i>кого ждём этим летом</i></h2><a class="pill btn-line" href="#full">Вся афиша</a></div>
-  <div class="hl-wrap">
-    <div class="hl-row" id="hlA" style="--sp:70s"></div>
-    <div class="hl-row rev" id="hlB" style="--sp:80s"></div>
-  </div>
-  <div class="hl-foot"><p>Наведите на имя — покажем, кто это. Нажмите — откроем событие и билеты.</p></div>
-  <div class="hl-pic" id="hlPic"><img alt=""><span></span></div>
-</section>
 
 <!-- ===== секции главной (2D): афиша, о театре, как добраться, организаторам, подвал ===== -->
 <style>
@@ -834,95 +744,53 @@ footer{background:#111;color:#cfcfcf;margin-top:72px;padding:56px var(--g) 28px;
 <section class="sec" id="full">
   <div class="sec-h reveal">
     <h2>Афиша сезона</h2>
-    <div class="filters" id="fMonth">
-      <button class="chip on" data-m="">Весь сезон</button><button class="chip" data-m="Мая">Май</button><button class="chip" data-m="Июня">Июнь</button><button class="chip" data-m="Июля">Июль</button><button class="chip" data-m="Августа">Авг</button><button class="chip" data-m="Сентября">Сент</button>
-    </div>
+    <div class="filters" id="fMonth" aria-label="Фильтр по месяцу"></div>
   </div>
-  <div class="filters reveal" id="fGenre" style="margin-bottom:26px">
-    <button class="chip on" data-g="">Все события</button><button class="chip" data-g="concert">Концерт</button><button class="chip" data-g="fest">Фестиваль</button><button class="chip" data-g="theatre">Театр</button><button class="chip" data-g="kids">Детям</button><button class="chip promo" data-g="promo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2c1 5-4 6-4 10 0 2 1 3 3 3 3 0 4-3 3-6 3 2 5 5 5 8a8 8 0 0 1-16 0c0-5 4-8 9-15z"/></svg>Акции</button>
-  </div>
+  <div class="filters reveal" id="fGenre" style="margin-bottom:26px" aria-label="Фильтр по жанру"></div>
   <div class="grid" id="grid"></div>
-  <div class="more"><button class="pill btn-line" id="moreBtn">Показать ещё</button></div>
+  <div class="more"><button class="pill btn-line" id="moreBtn" type="button">Показать ещё</button></div>
 </section>
 
-<section class="seat" id="about" aria-labelledby="seatH">
+<section class="seat" id="seats" aria-labelledby="seatH">
   <div class="seat-h">
-    <div><h2 id="seatH">Выбирайте места</h2><p class="hand">нажмите на место — покажем вид на сцену</p></div>
-    <div class="seat-q" aria-label="Быстрый выбор"><button type="button" data-q="front">Первый ряд</button><button type="button" data-q="center">Центр зала</button><button type="button" data-q="side">Сбоку</button><button type="button" data-q="back">Последний ряд</button></div>
+    <div><h2 id="seatH">Выбирайте места</h2><p class="hand">Нажмите на место — покажем приблизительный вид на сцену</p></div>
   </div>
-  <div class="seat-g">
+  <div class="seat-layout">
     <div class="seat-plan">
-      <svg id="seatPlan" viewBox="40 0 520 560" role="img" aria-label="План зала: сцена, ряды скамеек слева и справа от центрального прохода, сосны у кирпичной стены"></svg>
-      <div class="seat-leg"><span><i style="background:#F7DDD3"></i>Партер · 3 500 ₽</span><span><i style="background:#F5E8CF"></i>Середина · 2 500 ₽</span><span><i style="background:#E2EBD3"></i>Амфитеатр · 1 800 ₽</span><span><i class="b"></i>занято</span></div>
-      <div class="seat-facts"><span><b id="seatTotal">1 181</b> мест, свободно <b id="seatFree">0</b></span><span><b>+200</b> у столиков</span><span><b>2&nbsp;530&nbsp;М²</b> площадь</span><span class="pn"><i></i> сосны вдоль стены</span></div>
+      <div class="seat-plan-bar"><div class="plan-hint"><b>1</b> Выберите место на схеме <span aria-hidden="true">→</span> <b>2</b> Осмотритесь в 3D</div><span class="seat-live-badge"><i aria-hidden="true"></i>Интерактивная схема · 1 305 мест</span></div>
+      <div class="seat-legend" role="group" aria-label="Подсветить категорию мест"><button type="button" class="is-active" data-seat-zone="all" aria-pressed="true">Все места</button><button type="button" data-seat-zone="bench" aria-pressed="false"><i class="lz-bench" aria-hidden="true"></i>Скамейки <span>894</span></button><button type="button" data-seat-zone="chair" aria-pressed="false"><i class="lz-chair" aria-hidden="true"></i>Партер <span>289</span></button><button type="button" data-seat-zone="mobile" aria-pressed="false"><i class="lz-mobile" aria-hidden="true"></i>Мобильные <span>88</span></button><button type="button" data-seat-zone="limited" aria-pressed="false"><i class="lz-limited" aria-hidden="true"></i>Ограниченные <span>30</span></button></div>
+      <div id="seatPlan" role="region" aria-label="Интерактивная схема зала"><p class="seat-note">Загружаем оригинальную схему…</p></div>
+      <div class="seat-actions"><button class="pill btn-line" type="button" id="seatZoom">Увеличить схему</button><a class="pill btn-red" href="#full">Выбрать событие</a></div>
+      <div class="seat-facts"><span><b>894</b>места на стационарных трёхместных скамейках</span><span><b>289</b>стационарных одноместных стульев</span><span><b>88</b>мобильных одноместных стульев</span><span><b>30</b>мест с ограниченной видимостью</span><span><b>4</b>служебных места</span></div>
     </div>
-    <div class="seat-view" id="seatView" aria-label="Вид на сцену с выбранного места">
-      <div class="seat-tip">тяните, чтобы осмотреться</div>
-      <div class="sv-mode" role="group" aria-label="Время"><button type="button" data-m="day" class="on">Днём</button><button type="button" data-m="eve">На закате</button></div>
-      <div class="seat-info">
-        <div class="si-z"><b id="sInfoZone">ПАРТЕР</b><span id="sInfoState">свободно</span><b class="pr" id="sInfoPrice">3 500 ₽</b></div>
-        <div class="si-n"><span>Сторона <b id="sInfoSec">ЛЕВАЯ</b></span><span>Ряд <b id="sInfoRow">7</b></span><span>Место <b id="sInfoNum">12</b></span><span>До сцены <b id="sInfoDist">≈ 15 м</b></span></div>
-        <div class="si-v" id="sInfoView">прямой вид на сцену</div>
-        <div class="si-act"><a class="pill btn-red" id="sInfoBuy" href="#full">Выбрать событие</a><button type="button" class="sv-btn" id="svPhotoBtn">Фото с этого места</button></div>
+    <div class="seat-view" id="seatView" aria-label="Приблизительный 3D-вид на сцену с выбранного места">
+      <div class="seat-tip">Тяните, чтобы осмотреться</div>
+      <div class="sv-mode" role="group" aria-label="Освещение в 3D-зале"><button type="button" data-m="day" class="on" aria-pressed="true">Днём</button><button type="button" data-m="eve" aria-pressed="false">На закате</button></div>
+      <div class="seat-info" aria-live="polite">
+        <div class="si-z"><b id="sInfoZone">ЦЕНТРАЛЬНЫЙ ПАРТЕР</b><span id="sInfoState">место выбрано</span><span class="pr">Цена по афише</span></div>
+        <div class="si-n"><span>Сторона <b id="sInfoSec">ЦЕНТР</b></span><span>Ряд <b id="sInfoRow">10</b></span><span>Место <b id="sInfoNum">—</b></span><span>До сцены <b id="sInfoDist">—</b></span></div>
+        <div class="si-v" id="sInfoView">Выберите место на схеме</div>
+        <div class="si-act"><a class="pill btn-red" id="sInfoBuy" href="#full">Выбрать событие</a><button type="button" class="sv-btn" id="svPhotoBtn">Похожий архивный ракурс</button></div>
       </div>
     </div>
   </div>
-  <p class="seat-note">Это пример: занятость мест, цены и фото — демонстрационные. Рассадку уточним по плану зала театра.</p>
-  <div class="sv-photo" id="svPhoto" hidden><figure><button type="button" class="x" aria-label="Закрыть">×</button><img alt=""><figcaption></figcaption></figure></div>
+  <p class="seat-note">3D-зал — приблизительная художественная модель по фотографиям, а не точный вид с места. Номера мобильных мест взяты со схемы; остальные места пронумерованы слева направо для навигации. Наличие и стоимость уточняются при оформлении билета на выбранное событие.</p>
+  <dialog class="seat-dialog" id="seatDialog" aria-labelledby="seatDialogTitle">
+   <div class="seat-dialog-head">
+    <div class="seat-dialog-heading"><b id="seatDialogTitle">Схема зала</b><span>Нажмите на место, чтобы увидеть его в 3D</span></div>
+    <button class="seat-dialog-close" type="button" aria-label="Закрыть схему">×</button>
+   </div>
+   <div class="seat-dialog-tools" role="group" aria-label="Масштаб схемы зала">
+    <button type="button" data-seat-zoom="out" aria-label="Отдалить схему">−</button>
+    <button type="button" class="seat-zoom-reset" data-seat-zoom="reset" aria-label="Вернуть исходный масштаб"><span id="seatZoomValue">100%</span></button>
+    <button type="button" data-seat-zoom="in" aria-label="Приблизить схему">+</button>
+    <span class="seat-dialog-tool-hint">Вся схема видна · при необходимости увеличьте её кнопкой «+»</span>
+   </div>
+   <div class="seat-dialog-plan" tabindex="0" role="region" aria-label="Увеличенная интерактивная схема зала"></div>
+   <div class="seat-dialog-foot"><div><span>Выбранное место</span><b id="seatDialogSelection">Место не выбрано</b></div><a class="pill btn-red" id="seatDialogEvent" href="#full">Выбрать событие</a></div>
+  </dialog>
+  <div class="sv-photo" id="svPhoto" hidden><figure><button type="button" class="x" aria-label="Закрыть фотографию">×</button><img alt=""><figcaption></figcaption></figure></div>
 </section>
-<style>
-.seat{padding:84px var(--g) 70px;background:var(--page)}
-.seat-h{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
-.seat-h h2{font:600 clamp(40px,5vw,80px)/.9 var(--cond);text-transform:uppercase;color:var(--coral)}
-.seat-h .hand{font:500 clamp(20px,1.8vw,28px)/1.2 var(--hand);color:#2B2019;margin-top:10px;opacity:1!important;animation:none!important;transform:none!important}
-.seat-q{display:flex;gap:8px;flex-wrap:wrap}
-.seat-q button{border:1.5px solid #2B2019;background:transparent;border-radius:999px;padding:10px 16px;font:600 13px var(--cond);text-transform:uppercase;letter-spacing:.05em;color:#2B2019;cursor:pointer;transition:background .25s,color .25s}
-.seat-q button:hover,.seat-q button.on{background:#2B2019;color:#F6EED9}
-.seat-g{display:grid;grid-template-columns:minmax(300px,.85fr) minmax(360px,1.15fr);gap:clamp(16px,2.4vw,36px);align-items:stretch}
-.seat-plan{background:var(--white);border-radius:26px;padding:18px 18px 16px;box-shadow:0 24px 50px -32px rgba(60,30,10,.5)}
-.seat-plan svg{display:block;width:100%;height:auto;touch-action:manipulation}
-.seat-plan .mk{transition:transform .22s cubic-bezier(.3,0,.2,1)}
-.seat-facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:13px;color:#6A5A4C}
-.seat-facts b{font:600 18px var(--cond);color:var(--coral);margin-right:3px}
-.seat-facts .pn i{display:inline-block;width:12px;height:12px;border-radius:50%;background:#2F6B45;vertical-align:-1px;margin-right:4px}
-.seat-view{position:relative;border-radius:26px;overflow:hidden;min-height:480px;background:#CFE3EC;cursor:grab;touch-action:pan-y;box-shadow:0 24px 50px -32px rgba(60,30,10,.5)}
-.seat-view.grab{cursor:grabbing}
-.seat-view canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
-.seat-tip{position:absolute;left:16px;top:14px;z-index:2;background:rgba(255,251,243,.9);border-radius:999px;padding:6px 12px;font:600 12px var(--cond);text-transform:uppercase;letter-spacing:.05em;color:#2B2019;pointer-events:none}
-.seat-info{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 16px;
- background:rgba(255,251,243,.95);border-radius:18px;padding:14px 16px;box-shadow:0 14px 30px -18px rgba(40,20,10,.5)}
-.si-n{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:#6A5A4C}
-.si-n b{font:600 22px var(--cond);color:#2B2019;margin-left:3px}
-.si-v{grid-column:1;font:500 19px/1.1 var(--hand);color:var(--coral)}
-.seat-info .pill{grid-column:2;grid-row:1/3}
-.seat-note{margin-top:14px;font-size:12px;color:#8A7864}
-.plan-hint{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 4px 10px;font:600 14px var(--text);color:#2B2019}
-.plan-hint b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--coral);color:#fff;font:600 13px var(--cond)}
-.plan-hint span{color:var(--coral);animation:hintx 1.4s ease-in-out infinite}
-@keyframes hintx{50%{transform:translateX(5px)}}
-.sv-mode{position:absolute;right:14px;top:12px;z-index:2;display:flex;background:rgba(255,251,243,.92);border-radius:999px;padding:4px}
-.sv-mode button{border:0;background:transparent;border-radius:999px;padding:7px 14px;font:600 12px var(--cond);text-transform:uppercase;letter-spacing:.05em;color:#6A5A4C;cursor:pointer}
-.sv-mode button.on{background:#2B2019;color:#F6EED9}
-.si-z{grid-column:1;display:flex;align-items:baseline;gap:10px}
-.si-z b{font:600 18px var(--cond);color:#2B2019}.si-z span{font-size:12px;color:#2F6B45;background:#E2EBD3;border-radius:999px;padding:2px 8px}
-.si-z .pr{margin-left:auto;color:var(--coral);font-size:22px}
-.si-act{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
-.sv-btn{border:1.5px solid #2B2019;background:transparent;border-radius:999px;padding:10px 14px;font:600 12px var(--cond);text-transform:uppercase;letter-spacing:.05em;color:#2B2019;cursor:pointer}
-.sv-btn:hover{background:#2B2019;color:#F6EED9}
-.seat-info .pill{grid-column:auto!important;grid-row:auto!important}
-.seat-leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12px;color:#6A5A4C}
-.seat-leg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}.seat-leg i.b{background:#5A4636;opacity:.55;border-radius:50%}
-.sv-photo{position:fixed;inset:0;z-index:210;background:rgba(43,32,25,.7);display:grid;place-items:center;padding:4vh 4vw}
-.sv-photo[hidden]{display:none!important}
-.sv-photo figure{position:relative;margin:0;max-width:min(1100px,100%);background:var(--white);border-radius:18px;padding:10px;box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
-.sv-photo img{display:block;max-width:100%;max-height:78vh;border-radius:12px}
-.sv-photo figcaption{padding:10px 6px 2px;font-size:13px;color:#6A5A4C}
-.sv-photo .x{position:absolute;right:-14px;top:-14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--coral);color:#fff;font-size:22px;cursor:pointer}
-.seat-view{min-height:560px}
-
-@media (max-width:900px){.seat-g{grid-template-columns:1fr}.seat-view{min-height:76vw}.seat-info{grid-template-columns:1fr}.seat-info .pill{grid-column:1;grid-row:auto;justify-self:start}}
-</style>
-<script type="module" src="seat.js?v=3"></script>
 
 <!-- ===== видео: обложка раскрывается на прокрутке, плеер ВК грузится по клику ===== -->
 <style>
@@ -938,36 +806,58 @@ footer{background:#111;color:#cfcfcf;margin-top:72px;padding:56px var(--g) 28px;
 .vd-msg{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:rgba(6,8,16,.82);color:#fff;text-align:center;padding:24px;font-size:16px;line-height:1.5}
 .vd-msg b{display:block;font-family:var(--cond);text-transform:uppercase;font-size:30px;margin-bottom:8px}
 .vd-msg button{margin-top:16px;background:none;border:1.5px solid #fff;color:#fff;border-radius:999px;padding:8px 18px;cursor:pointer}
+.vd-local>video{position:absolute;inset:0;z-index:3;display:block;width:100%;height:100%;border-radius:inherit;background:#111816;object-fit:contain}
+.vd-local>video[hidden]{display:none}
+.vd-start{position:absolute;inset:0;z-index:5;width:100%;height:100%;border:0;background:transparent;cursor:pointer;touch-action:manipulation}
+.vd-start:focus-visible{outline:3px solid #fff;outline-offset:-8px;border-radius:inherit}
+.vd-local.is-playing .vd-start,.vd-local.is-playing>img,.vd-local.is-playing .vd-play,.vd-local.is-playing .vd-cap{display:none}
+.vd-local.is-playing::after{display:none}
 </style>
 
 <section class="sec" id="video" style="padding-left:0;padding-right:0">
-  <div class="sec-h reveal" style="padding:0 var(--g)"><h2>Лето в&nbsp;театре<i>посмотрите, как это было</i></h2><a class="pill btn-line" href="#" rel="noopener">Все видео ВКонтакте</a></div>
-  <div class="vd">
-    <div class="vd-stage" id="vdStage">
-      <div class="vd-main" id="vdMain" role="button" tabindex="0" aria-label="Смотреть видео">
-        <img id="vdImg" src="img/p3.jpg" alt="">
-        <div class="vd-play">
-          <svg class="ring" viewBox="0 0 200 200"><defs><path id="vdc" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs>
-            <text fill="#fff" font-family="Mayak,Oswald,Arial Narrow" font-size="17" letter-spacing="5"><textPath href="#vdc">СМОТРЕТЬ ВИДЕО ★ ЛЕТНИЙ ТЕАТР ★ СМОТРЕТЬ ВИДЕО ★ ЛЕТНИЙ ТЕАТР ★</textPath></text></svg>
-          <i></i>
-        </div>
-        <div class="vd-cap"><h3 id="vdT"><i>сезон 2026</i>Лето под соснами</h3><span id="vdD">3:12</span></div>
-      </div>
-    </div>
-    <div class="vd-list" id="vdList"></div>
-  </div>
+  <div class="sec-h reveal" style="padding:0 var(--g)"><h2>Лето в&nbsp;театре<i>посмотрите, как это было</i></h2></div>
+  <div class="vd"><div class="vd-stage"><div class="vd-main vd-local" id="summerVideoFrame">
+    <img src="img/video/poslushayte.jpg" alt="Фестиваль «Послушайте!» в Летнем театре" loading="lazy">
+    <div class="vd-play" aria-hidden="true"><svg class="ring" viewBox="0 0 200 200"><defs><path id="vdc" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><text fill="#fff" font-family="Mayak,Oswald,Arial Narrow" font-size="17" letter-spacing="5"><textPath href="#vdc">СМОТРЕТЬ ВИДЕО ★ ЛЕТНИЙ ТЕАТР ★ СМОТРЕТЬ ВИДЕО ★ ЛЕТНИЙ ТЕАТР ★</textPath></text></svg><i></i></div>
+    <div class="vd-cap"><h3><i>видео и репортажи</i>Фестиваль «Послушайте!»</h3><span>1:50 · смотреть на сайте</span></div>
+    <button class="vd-start" id="summerVideoStart" type="button" aria-label="Смотреть видео фестиваля «Послушайте!»"></button>
+    <video id="summerVideo" controls playsinline preload="none" poster="img/video/poslushayte.jpg" aria-label="Видео фестиваля «Послушайте!» в Летнем театре" hidden>
+      <source src="img/video/poslushayte.mp4" type="video/mp4">
+      Ваш браузер не поддерживает воспроизведение видео.
+    </video>
+  </div></div></div>
+  <script>
+    document.getElementById('summerVideoStart').addEventListener('click', async () => {
+      const frame = document.getElementById('summerVideoFrame');
+      const video = document.getElementById('summerVideo');
+      frame.classList.add('is-playing');
+      video.hidden = false;
+      video.preload = 'auto';
+      try { await video.play(); } catch { video.controls = true; }
+    });
+  </script>
 </section>
 
 <!-- ===== звёзды прошлых сезонов (шаблон 2) ===== -->
 <section class="sec lg" id="legends">
-  <div class="sec-h reveal"><h2>У нас уже выступали</h2></div>
-  <div class="lg-wrap" id="lgWrap"></div>
+  <div class="lg-editorial">
+    <div class="lg-copy">
+      <div class="sec-h reveal"><h2>У нас уже выступали</h2></div>
+      <div class="lg-festival-note"><span>фотоархив</span><b>летних вечеров</b></div>
+      <p class="lg-lead">Музыка под соснами, открытая сцена и зрители, которые приходили ради живого впечатления.</p>
+      <div class="lg-current" aria-live="polite"><span id="lgCurrentIndex">01 / 12</span><b id="lgCurrentName">Валерий Сюткин</b><i id="lgCurrentCaption">сезон 2025 · концерт</i></div>
+      <div class="lg-gallery-bar"><div class="lg-gallery-caption"><span class="lg-season">сезон · 2025</span><span>Листайте фотографии</span></div><div class="lg-gallery-controls" role="group" aria-label="Прокрутка фотографий"><button type="button" data-gallery-scroll="-1" aria-label="Предыдущая фотография" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" data-gallery-scroll="1" aria-label="Следующая фотография" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></div>
+    </div>
+    <div class="lg-stage">
+      <div class="lg-gallery" role="group" tabindex="0" aria-label="Артисты прошлого сезона. Прокручиваемая фотогалерея"></div>
+      <div class="lg-progress" aria-hidden="true"><i></i></div>
+    </div>
+  </div>
   <div class="lg-foot"><a class="pill btn-red" href="#full">Кто выступит этим летом</a><a class="pill btn-line" href="archive.html#2025">Архив событий</a></div>
-  <div class="hl-pic" id="lgPic"><img alt=""><span></span></div>
-  <div hidden><div class="st"><canvas id="stCv"></canvas><div class="st-sky" id="stSky"></div></div></div>
 </section>
+
 <style>
-#legends{padding:72px 0 56px;overflow:hidden;background:var(--page)}
+#legends{padding:72px 0 56px;overflow:hidden}
 #legends .sec-h{padding:0 var(--g)}
 .lg-wrap{display:grid;margin:26px -2vw;transform:rotate(-1.6deg)}
 .lg-row{display:flex;width:max-content;padding:7px 0;animation:hlrun var(--sp,60s) linear infinite}
@@ -998,108 +888,6 @@ footer{background:#111;color:#cfcfcf;margin-top:72px;padding:56px var(--g) 28px;
 }
 </style>
 
-<script>
-/* ======== ДАННЫЕ ШАБЛОНОВ — театр меняет только эти списки ======== */
-/* хедлайнеры: n — имя, t — подпись (рукописная), img — фото, url — событие */
-const HEADLINERS=[
- {n:'Мельница',t:'20 лет «Невесте Полоза»',img:'img/ev/01.jpg'},
- {n:'Евгений Цыганов',t:'и группа «МЕ4ТА»',img:'img/ev/02.jpg'},
- {n:'Виктор Добронравов',t:'и «ЛРК Трио»',img:'img/ev/06.jpg'},
- {n:'Три дня дождя',t:'RED SUMMER',img:'img/ev/11.jpg'},
- {n:'Сергей Пенкин',t:'RED SUMMER',img:'img/ev/23.jpg'},
- {n:'Дельфин',t:'RED SUMMER',img:'img/ev/33.jpg'},
- {n:'Эпидемия',t:'RED SUMMER',img:'img/ev/35.jpg'},
- {n:'Пермский академический',t:'театр «Мюзик-Холл»',img:'img/ev/25.jpg'},
- {n:'Свердловская музкомедия',t:'мюзикл «Алые паруса»',img:'img/ev/04.jpg'},
- {n:'Ева Власова',t:'сольный концерт',img:'img/ev/22.jpg'},
- {n:'Palestrina',t:'хиты нулевых хором',img:'img/ev/10.jpg'},
- {n:'Алекс Лим',t:'сольный концерт',img:'img/ev/19.jpg'}
-];
-/* звёзды прошлых сезонов: n — имя, y — год и жанр, l — размер (1 крупно, 2 средне, 3 мелко) */
-const STARS=[
- {n:'Мельница',y:'2026 · фолк-рок',l:1},{n:'Евгений Цыганов',y:'2026 · концерт',l:2},{n:'Дельфин',y:'2026 · RED SUMMER',l:1},
- {n:'Palestrina',y:'2026 · хор',l:3},{n:'Сергей Пенкин',y:'2026 · RED SUMMER',l:2},{n:'Три дня дождя',y:'2026 · рок',l:1},
- {n:'Виктор Добронравов',y:'2026 · джаз',l:2},{n:'Ева Власова',y:'2026 · поп',l:3},{n:'Эпидемия',y:'2026 · метал',l:2},
- {n:'Виталий Погосян',y:'2026 · дудук',l:3},{n:'Оркестр «Модерн»',y:'2026 · симфо-шоу',l:3},{n:'Свердловская музкомедия',y:'2026 · мюзикл',l:2},
- {n:'Алекс Лим',y:'2026 · поп',l:3},{n:'Мюзик-Холл',y:'2026 · Пермь',l:3},{n:'Оркестр Палладиум',y:'2026 · симфо',l:3},{n:'Lumisfera',y:'2026 · при свечах',l:2}
-];
-/* видео: vk — «oid_id» из ссылки vk.com/video-OID_ID (пусто = заглушка) */
-const VIDEOS=[
- {t:'Лето под соснами',s:'сезон 2026',d:'3:12',img:'img/p3.jpg',vk:''},
- {t:'RED SUMMER: Дельфин',s:'фрагмент концерта',d:'4:05',img:'img/r5.jpg',vk:''},
- {t:'Эпидемия в Летнем театре',s:'фрагмент концерта',d:'2:47',img:'img/d2.jpg',vk:''},
- {t:'Оркестр под открытым небом',s:'симфонические вечера',d:'1:58',img:'img/s3.jpg',vk:''}
-];
-
-/* ---- хедлайнеры: бегущие строки + фото у курсора ---- */
-(()=>{const half=Math.ceil(HEADLINERS.length/2),A=HEADLINERS.slice(0,half),B=HEADLINERS.slice(half);
- const html=(arr,dup)=>arr.map((h,i)=>`<a class="hl-it" href="${h.url||'#full'}" data-img="${h.img}" data-t="${h.t}"${dup?' aria-hidden="true" tabindex="-1"':''}><b>${h.n}</b><small>${h.t}</small></a>`).join('');
- hlA.innerHTML=html(A)+html(A,1);hlB.innerHTML=html(B)+html(B,1);
- const pic=hlPic,pi=pic.querySelector('img'),ps=pic.querySelector('span');let px=0,py=0,x=0,y=0,on=false;
- document.querySelectorAll('.hl-it').forEach(a=>{a.addEventListener('mouseenter',()=>{pi.src=a.dataset.img;ps.textContent=a.querySelector('b').textContent;pic.classList.add('on');on=true});
-  a.addEventListener('mouseleave',()=>{pic.classList.remove('on');on=false})});
- addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY},{passive:true});
- (function f(){px+=(x-px)*.14;py+=(y-py)*.14;if(on||pic.classList.contains('on'))pic.style.left=px+'px',pic.style.top=py+'px';requestAnimationFrame(f)})();
-})();
-
-/* ---- видео ---- */
-(()=>{let cur=0;const main=vdMain,img=vdImg;
- vdList.innerHTML=VIDEOS.map((v,i)=>`<button class="vd-it${i?'':' on'}" data-i="${i}"><div class="th"><img src="${v.img}" alt="" loading="lazy"><i class="pl" aria-hidden="true"></i><em>${v.d}</em></div><div><b>${v.t}</b><span>${v.s}</span></div></button>`).join('');
- function clear(){main.querySelectorAll('iframe,.vd-msg').forEach(n=>n.remove())}
- function pick(i){cur=i;clear();const v=VIDEOS[i];img.src=v.img;vdT.innerHTML=`<i>${v.s}</i>${v.t}`;vdD.textContent=v.d;
-  vdList.querySelectorAll('.vd-it').forEach((b,j)=>b.classList.toggle('on',j===i))}
- function play(){const v=VIDEOS[cur];clear();
-  if(v.vk){const[o,id]=v.vk.split('_');const f=document.createElement('iframe');
-   f.src=`https://vk.com/video_ext.php?oid=${o}&id=${id}&hd=2&autoplay=1`;f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;main.appendChild(f)}
-  else{const m=document.createElement('div');m.className='vd-msg';m.innerHTML='<div><b>Здесь будет видео</b>Плеер ВКонтакте откроется прямо в этой рамке — без чужой обложки и рекламы вокруг<br><button>Закрыть</button></div>';
-   m.querySelector('button').onclick=e=>{e.stopPropagation();m.remove()};main.appendChild(m)}}
- main.addEventListener('click',e=>{if(!main.querySelector('iframe,.vd-msg'))play()});
- main.addEventListener('keydown',e=>{if(e.key==='Enter')play()});
- vdList.addEventListener('click',e=>{const b=e.target.closest('.vd-it');if(b){pick(+b.dataset.i);play()}});
- /* раскрытие на прокрутке: рамка → во всю ширину */
- const st=vdStage;function k(){const r=st.getBoundingClientRect(),vh=innerHeight;const p=Math.min(Math.max((vh-r.top)/(vh*.9),0),1);st.style.setProperty('--k',(1-p).toFixed(3))}
- addEventListener('scroll',k,{passive:true});addEventListener('resize',k);k();
-})();
-
-/* ---- звёзды: имена загораются по одной, на фоне — звёздное небо ---- */
-(()=>{const sky=stSky;sky.innerHTML=STARS.map((s,i)=>`<span class="sn l${s.l||2}" style="--d:${(i%5)*.4}s">${s.n}<em>${s.y}</em></span>`).join('');
- const box=sky.parentNode,cv=stCv,x=cv.getContext('2d');let W,H,pts=[],vis=false,sh=null;
- function size(){const r=box.getBoundingClientRect(),p=Math.min(devicePixelRatio,2);W=r.width;H=r.height;cv.width=W*p;cv.height=H*p;x.setTransform(p,0,0,p,0,0);
-  pts=Array.from({length:Math.round(W*H/2600)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()<.07?1.6:Math.random()*.9+.3,s:Math.random()*2+.5,p:Math.random()*6.3}))}
- function draw(t){if(vis){const T=t/1000;x.clearRect(0,0,W,H);
-   for(const s of pts){x.globalAlpha=.25+.6*(.5+.5*Math.sin(T*s.s+s.p));x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,s.r,0,6.283);x.fill()}
-   if(!sh&&Math.random()<.004)sh={x:Math.random()*W*.7+W*.15,y:Math.random()*H*.3,vx:(Math.random()*4+5)*(Math.random()<.5?-1:1),vy:Math.random()*1.5+1.5,l:1};
-   if(sh){const g=x.createLinearGradient(sh.x,sh.y,sh.x-sh.vx*16,sh.y-sh.vy*16);g.addColorStop(0,'rgba(255,230,180,1)');g.addColorStop(1,'rgba(255,230,180,0)');
-    x.globalAlpha=sh.l;x.strokeStyle=g;x.lineWidth=1.6;x.beginPath();x.moveTo(sh.x,sh.y);x.lineTo(sh.x-sh.vx*16,sh.y-sh.vy*16);x.stroke();sh.x+=sh.vx;sh.y+=sh.vy;sh.l-=.015;if(sh.l<=0)sh=null}}
-  requestAnimationFrame(draw)}
- new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!box.dataset.lit){box.dataset.lit=1;
-   const ns=[...sky.children].map((n,i)=>[n,Math.random()]).sort((a,b)=>a[1]-b[1]);ns.forEach(([n],i)=>setTimeout(()=>n.classList.add('lit'),300+i*170))}},{threshold:0}).observe(box);
- addEventListener('resize',size);size();requestAnimationFrame(draw);
-})();
-</script>
-<script>
-/* ---- «У нас уже выступали»: 5 бегущих лент + круглое фото у курсора ---- */
-(async()=>{let ev=[];try{ev=await (await fetch('events2026.json')).json()}catch(e){}
- const low=x=>String(x||'').toLowerCase().replace(/[«»"]/g,'');
- const imgOf=n=>{const h=HEADLINERS.find(h=>low(h.n)===low(n));if(h)return h.img;const e=ev.find(e=>e.img&&low(e.t).includes(low(n)));return e?e.img:''};
- const esc=x=>String(x||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const N=3,rows=Array.from({length:N},()=>[]);STARS.forEach((st,i)=>rows[i%N].push(st));
- const item=(st,dup)=>`<a class="lg-it" href="#full" data-img="${esc(imgOf(st.n))}"${dup?' aria-hidden="true" tabindex="-1"':''}><b>${esc(st.n)}</b></a>`;
- const W=document.getElementById('lgWrap');
- W.innerHTML=rows.map((r,k)=>{let f=[...r];while(f.length<7)f=f.concat(r);
-  return `<div class="lg-row ${k%2?'w rev':'c'}" style="--sp:${48+k*9}s">${f.map(x=>item(x)).join('')}${f.map(x=>item(x,1)).join('')}</div>`}).join('');
- /* телефон: вместо лент — плашки с фото, 12 + «показать всех» */
- const LIM=12, chip=(st,i)=>{const im=imgOf(st.n);return `<a class="lgm-it${i>=LIM?' more':''}" href="#full">${im?`<img src="${esc(im)}" alt="" loading="lazy">`:`<i>★</i>`}<span><b>${esc(st.n)}</b></span></a>`};
- W.insertAdjacentHTML('afterend',`<div class="lg-m" id="lgM">${STARS.map(chip).join('')}</div>${STARS.length>LIM?`<div class="lgm-btn"><button type="button" class="pill btn-line" id="lgMore">Показать всех · ${STARS.length}</button></div>`:''}`);
- const lm=document.getElementById('lgMore');if(lm)lm.onclick=()=>{document.getElementById('lgM').classList.add('all');lm.parentElement.remove()};
- const pic=document.getElementById('lgPic'),pi=pic.querySelector('img'),ps=pic.querySelector('span');let px=0,py=0,x=0,y=0,on=false;
- W.querySelectorAll('.lg-it').forEach(el=>{el.addEventListener('mouseenter',()=>{if(!el.dataset.img)return;pi.src=el.dataset.img;ps.textContent=el.querySelector('b').textContent;pic.classList.add('on');on=true});
-  el.addEventListener('mouseleave',()=>{pic.classList.remove('on');on=false})});
- addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY},{passive:true});
- (function f(){px+=(x-px)*.14;py+=(y-py)*.14;if(on||pic.classList.contains('on')){pic.style.left=px+'px';pic.style.top=py+'px'}requestAnimationFrame(f)})();
-})();
-</script>
-
 <section class="way" id="way" aria-labelledby="wayH">
   <div class="wt">
     <div class="num">/ 04</div>
@@ -1116,6 +904,7 @@ const VIDEOS=[
       <button type="button" data-route="cleverUpper" aria-pressed="false">Clever Park · верхний</button>
       <button type="button" data-route="cleverLower" aria-pressed="false">Clever Park · нижний</button>
       <button type="button" data-route="shchorsa" aria-pressed="false">Ул. Щорса</button>
+      <button type="button" data-route="bazovyyEast" aria-pressed="false">Пер. Базового</button>
     </div>
   </div>
 
@@ -1144,11 +933,10 @@ const VIDEOS=[
     <div class="card parking">
       <span class="parking-k">на автомобиле</span><h3>Парковки</h3>
       <h4>Бесплатные</h4>
-      <p><b>Ближайшая к театру:</b> в парке, въезд с пер. Базового</p>
-      <p>Справа от главной арки — <span>ул. Мичурина, 230/12</span></p>
+      <ol class="parking-list"><li><b>Ближайшая к театру:</b> в парке, въезд с пер. Базового<br><small>В том числе для людей с ОВЗ и гостей с детьми до 3 лет</small></li><li>Справа от главной арки — <span>ул. Мичурина, 230/12</span></li></ol>
       <h4>Платные</h4>
-      <p>На территории ЖК Clever Park — <span>ул. Ткачей, 21</span></p>
-      <p>Рядом со спортивным комплексом «Луч» — <span>ул. Ткачей, 11</span></p>
+      <ol class="parking-list"><li>На территории ЖК Clever Park — <span>ул. Ткачей, 21</span></li><li>Рядом со спортивным комплексом «Луч» — <span>ул. Ткачей, 11</span></li></ol>
+      <p class="parking-note">Планируйте посещение Летнего театра заранее: в выходные в парке много посетителей, и свободных мест на парковке может не быть.</p>
       <button type="button" class="pill line park-map-open" id="parkMapOpen">Открыть карту парка</button>
     </div>
   </div>
@@ -1223,8 +1011,9 @@ const VIDEOS=[
    const active=group.querySelector(`[data-route-line="${key}"]`);
    if(active)group.appendChild(active);
   });
-  document.querySelectorAll('#way .route-picker button').forEach(b=>{const on=b.dataset.route===currentPhotoRoute;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-  if(!onPhoto)window.openTheatreMap?.();
+  document.querySelectorAll('#way .route-picker button').forEach(b=>{const on=b.dataset.route===currentRoute;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
+  document.dispatchEvent(new CustomEvent('theatre-route',{detail:key}));
+  if(!onPhoto&&!document.getElementById('mapModal')?.classList.contains('mm-open'))window.openTheatreMap?.();
  }
  document.querySelectorAll('.route-picker button').forEach(b=>b.addEventListener('click',()=>select(b.dataset.route)));
  window.selectTheatreRoute=select;
@@ -1240,148 +1029,30 @@ const VIDEOS=[
 
 <!-- Блок «Организаторам» перенесён на organizers.html (п.10) -->
 
-<section class="gatewall" aria-label="Вход в Летний театр"><svg class="gw-svg" viewBox="0 0 1600 470" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Вход в Летний театр: кирпичная стена с надписью и ворота"><defs><pattern id="brk" width="64" height="28" patternUnits="userSpaceOnUse"><rect width="64" height="28" fill="#C9563F"/><path d="M0 13.5H64M0 27.5H64M16 0V13.5M48 0V13.5M0 14V28M32 14V28" stroke="#A9452F" stroke-width="2" opacity=".55"/><rect x="2" y="2" width="12" height="9" fill="#D2654C" opacity=".35"/><rect x="34" y="16" width="12" height="9" fill="#D2654C" opacity=".3"/></pattern><filter id="wht"><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"/></filter><linearGradient id="roofU" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E06A4F"/><stop offset="1" stop-color="#C24E3A"/></linearGradient></defs><g class="gw-fw"><path d="M230 330 L300 150 L370 330" fill="none" stroke="#D9D3C8" stroke-width="9" stroke-linejoin="round"/><g class="gw-wheel" style="transform-origin:300px 150px"><circle cx="300" cy="150" r="112" fill="none" stroke="#FBF8F1" stroke-width="7"/><circle cx="300" cy="150" r="96" fill="none" stroke="#FBF8F1" stroke-width="2.5"/><line x1="300" y1="150" x2="412.0" y2="150.0" stroke="#FBF8F1" stroke-width="2"/><line x1="300" y1="150" x2="403.5" y2="192.9" stroke="#FBF8F1" stroke-width="2"/><line x1="300" y1="150" x2="379.2" y2="229.2" stroke="#FBF8F1" stroke-width="2"/><line x1="300" y1="150" x2="342.9" y2="253.5" stroke="#FBF8F1" stroke-width="2"/><line x1="300" y1="150" x2="300.0" y2="262.0" stroke="#FBF8F1" stroke-width="2"/><line x1="300" y1="150" x2="257.1" y2="253.5" stroke="#FBF8F1" stroke-width="2"/><line x1="300" y1="150" x2="220.8" y2="229.2" stroke="#FBF8F1" stroke-width="2"/><line x1="300" y1="150" x2="196.5" y2="192.9" stroke="#FBF8F1" stroke-width="2"/><line x1="300" y1="150" x2="188.0" y2="150.0" stroke="#FBF8F1" stroke-width="2"/><line x1="300" y1="150" x2="196.5" y2="107.1" stroke="#FBF8F1" stroke-width="2"/><line x1="300" y1="150" x2="220.8" y2="70.8" stroke="#FBF8F1" stroke-width="2"/><line x1="300" y1="150" x2="257.1" y2="46.5" stroke="#FBF8F1" stroke-width="2"/><line x1="300" y1="150" x2="300.0" y2="38.0" stroke="#FBF8F1" stroke-width="2"/><line x1="300" y1="150" x2="342.9" y2="46.5" stroke="#FBF8F1" stroke-width="2"/><line x1="300" y1="150" x2="379.2" y2="70.8" stroke="#FBF8F1" stroke-width="2"/><line x1="300" y1="150" x2="403.5" y2="107.1" stroke="#FBF8F1" stroke-width="2"/><circle cx="412.0" cy="150.0" r="11" fill="#DA6150" stroke="#E4DED3" stroke-width="1.5"/><circle cx="397.0" cy="206.0" r="11" fill="#F2B45A" stroke="#E4DED3" stroke-width="1.5"/><circle cx="356.0" cy="247.0" r="11" fill="#FBF8F1" stroke="#E4DED3" stroke-width="1.5"/><circle cx="300.0" cy="262.0" r="11" fill="#DA6150" stroke="#E4DED3" stroke-width="1.5"/><circle cx="244.0" cy="247.0" r="11" fill="#F2B45A" stroke="#E4DED3" stroke-width="1.5"/><circle cx="203.0" cy="206.0" r="11" fill="#FBF8F1" stroke="#E4DED3" stroke-width="1.5"/><circle cx="188.0" cy="150.0" r="11" fill="#DA6150" stroke="#E4DED3" stroke-width="1.5"/><circle cx="203.0" cy="94.0" r="11" fill="#F2B45A" stroke="#E4DED3" stroke-width="1.5"/><circle cx="244.0" cy="53.0" r="11" fill="#FBF8F1" stroke="#E4DED3" stroke-width="1.5"/><circle cx="300.0" cy="38.0" r="11" fill="#DA6150" stroke="#E4DED3" stroke-width="1.5"/><circle cx="356.0" cy="53.0" r="11" fill="#F2B45A" stroke="#E4DED3" stroke-width="1.5"/><circle cx="397.0" cy="94.0" r="11" fill="#FBF8F1" stroke="#E4DED3" stroke-width="1.5"/><circle cx="300" cy="150" r="12" fill="#DA6150"/></g></g><g class="gw-trees"><path d="M0 230 Q120 200 260 215 Q400 120 560 100 Q720 40 880 95 Q1000 60 1100 120 L1100 330 L0 330Z" fill="#9CC48A"/><ellipse class="lf" cx="496" cy="193" rx="29" ry="24" fill="#9CC48A"/><ellipse class="lf" cx="191" cy="249" rx="24" ry="30" fill="#B6D89C"/><ellipse class="lf" cx="489" cy="101" rx="23" ry="32" fill="#B6D89C"/><ellipse class="lf" cx="659" cy="157" rx="21" ry="29" fill="#9CC48A"/><ellipse class="lf" cx="690" cy="253" rx="15" ry="17" fill="#9CC48A"/><ellipse class="lf" cx="664" cy="241" rx="19" ry="27" fill="#9CC48A"/><ellipse class="lf" cx="572" cy="211" rx="22" ry="28" fill="#A9CF91"/><ellipse class="lf" cx="726" cy="159" rx="23" ry="33" fill="#B6D89C"/><ellipse class="lf" cx="787" cy="139" rx="18" ry="21" fill="#B6D89C"/><ellipse class="lf" cx="622" cy="94" rx="16" ry="21" fill="#B6D89C"/><ellipse class="lf" cx="1072" cy="256" rx="14" ry="20" fill="#B6D89C"/><ellipse class="lf" cx="516" cy="286" rx="20" ry="17" fill="#9CC48A"/><ellipse class="lf" cx="868" cy="129" rx="15" ry="22" fill="#A9CF91"/><ellipse class="lf" cx="844" cy="96" rx="18" ry="18" fill="#B6D89C"/><ellipse class="lf" cx="510" cy="177" rx="25" ry="19" fill="#9CC48A"/><ellipse class="lf" cx="1103" cy="239" rx="21" ry="23" fill="#A9CF91"/><ellipse class="lf" cx="460" cy="223" rx="18" ry="33" fill="#86B776"/><ellipse class="lf" cx="1118" cy="74" rx="17" ry="34" fill="#B6D89C"/><ellipse class="lf" cx="28" cy="217" rx="21" ry="16" fill="#86B776"/><ellipse class="lf" cx="927" cy="155" rx="15" ry="20" fill="#9CC48A"/><ellipse class="lf" cx="-2" cy="236" rx="24" ry="18" fill="#A9CF91"/><ellipse class="lf" cx="929" cy="100" rx="20" ry="27" fill="#86B776"/><ellipse class="lf" cx="1016" cy="250" rx="18" ry="19" fill="#9CC48A"/><ellipse class="lf" cx="763" cy="155" rx="22" ry="17" fill="#B6D89C"/><ellipse class="lf" cx="98" cy="208" rx="29" ry="20" fill="#A9CF91"/><ellipse class="lf" cx="273" cy="275" rx="24" ry="21" fill="#9CC48A"/><ellipse class="lf" cx="1039" cy="285" rx="16" ry="25" fill="#B6D89C"/><ellipse class="lf" cx="299" cy="283" rx="17" ry="16" fill="#86B776"/><ellipse class="lf" cx="449" cy="226" rx="15" ry="21" fill="#9CC48A"/><ellipse class="lf" cx="85" cy="217" rx="21" ry="22" fill="#9CC48A"/><ellipse class="lf" cx="652" cy="273" rx="22" ry="22" fill="#86B776"/><ellipse class="lf" cx="1078" cy="75" rx="24" ry="25" fill="#86B776"/><ellipse class="lf" cx="344" cy="290" rx="15" ry="26" fill="#B6D89C"/><ellipse class="lf" cx="1006" cy="232" rx="25" ry="30" fill="#86B776"/><ellipse class="lf" cx="381" cy="263" rx="28" ry="32" fill="#A9CF91"/><ellipse class="lf" cx="1056" cy="77" rx="22" ry="16" fill="#A9CF91"/><ellipse class="lf" cx="412" cy="206" rx="15" ry="18" fill="#B6D89C"/><ellipse class="lf" cx="1112" cy="264" rx="26" ry="23" fill="#A9CF91"/><ellipse class="lf" cx="482" cy="254" rx="15" ry="30" fill="#B6D89C"/><ellipse class="lf" cx="334" cy="212" rx="14" ry="33" fill="#B6D89C"/><ellipse class="lf" cx="547" cy="205" rx="29" ry="21" fill="#B6D89C"/><ellipse class="lf" cx="399" cy="217" rx="24" ry="25" fill="#86B776"/><ellipse class="lf" cx="732" cy="167" rx="28" ry="22" fill="#86B776"/><ellipse class="lf" cx="206" cy="242" rx="27" ry="32" fill="#9CC48A"/><ellipse class="lf" cx="418" cy="255" rx="19" ry="18" fill="#A9CF91"/><ellipse class="lf" cx="380" cy="281" rx="15" ry="17" fill="#86B776"/><ellipse class="lf" cx="917" cy="95" rx="22" ry="33" fill="#A9CF91"/><ellipse class="lf" cx="416" cy="249" rx="25" ry="29" fill="#A9CF91"/><ellipse class="lf" cx="345" cy="275" rx="18" ry="27" fill="#86B776"/><ellipse class="lf" cx="630" cy="138" rx="27" ry="16" fill="#9CC48A"/><ellipse class="lf" cx="442" cy="221" rx="26" ry="21" fill="#9CC48A"/><ellipse class="lf" cx="888" cy="286" rx="16" ry="18" fill="#86B776"/><ellipse class="lf" cx="1073" cy="221" rx="17" ry="25" fill="#9CC48A"/><ellipse class="lf" cx="794" cy="236" rx="23" ry="17" fill="#9CC48A"/><ellipse class="lf" cx="290" cy="234" rx="25" ry="25" fill="#9CC48A"/><ellipse class="lf" cx="429" cy="272" rx="28" ry="18" fill="#A9CF91"/><ellipse class="lf" cx="128" cy="244" rx="24" ry="32" fill="#A9CF91"/><ellipse class="lf" cx="607" cy="214" rx="22" ry="31" fill="#86B776"/><ellipse class="lf" cx="509" cy="213" rx="17" ry="29" fill="#B6D89C"/><ellipse class="lf" cx="223" cy="281" rx="30" ry="34" fill="#86B776"/><ellipse class="lf" cx="279" cy="266" rx="14" ry="25" fill="#B6D89C"/><ellipse class="lf" cx="483" cy="191" rx="26" ry="25" fill="#B6D89C"/><ellipse class="lf" cx="229" cy="279" rx="21" ry="17" fill="#86B776"/><ellipse class="lf" cx="763" cy="272" rx="22" ry="34" fill="#A9CF91"/><ellipse class="lf" cx="1058" cy="178" rx="29" ry="18" fill="#9CC48A"/><ellipse class="lf" cx="481" cy="193" rx="27" ry="26" fill="#9CC48A"/><ellipse class="lf" cx="576" cy="256" rx="23" ry="22" fill="#A9CF91"/><ellipse class="lf" cx="1068" cy="261" rx="24" ry="21" fill="#9CC48A"/><ellipse class="lf" cx="1084" cy="185" rx="23" ry="20" fill="#B6D89C"/><ellipse class="lf" cx="554" cy="203" rx="14" ry="33" fill="#A9CF91"/><ellipse class="lf" cx="600" cy="288" rx="16" ry="18" fill="#9CC48A"/><ellipse class="lf" cx="55" cy="251" rx="21" ry="33" fill="#A9CF91"/><ellipse class="lf" cx="287" cy="245" rx="16" ry="24" fill="#A9CF91"/><ellipse class="lf" cx="578" cy="94" rx="21" ry="17" fill="#86B776"/><ellipse class="lf" cx="128" cy="271" rx="14" ry="19" fill="#9CC48A"/><ellipse class="lf" cx="-7" cy="229" rx="26" ry="20" fill="#A9CF91"/><ellipse class="lf" cx="100" cy="267" rx="16" ry="25" fill="#86B776"/><ellipse class="lf" cx="798" cy="224" rx="28" ry="16" fill="#A9CF91"/><ellipse class="lf" cx="921" cy="205" rx="23" ry="32" fill="#9CC48A"/><ellipse class="lf" cx="584" cy="257" rx="24" ry="31" fill="#9CC48A"/><ellipse class="lf" cx="1023" cy="208" rx="20" ry="19" fill="#86B776"/><ellipse class="lf" cx="995" cy="113" rx="26" ry="20" fill="#B6D89C"/><ellipse class="lf" cx="133" cy="225" rx="26" ry="21" fill="#B6D89C"/><ellipse class="lf" cx="476" cy="277" rx="23" ry="29" fill="#9CC48A"/><ellipse class="lf" cx="439" cy="263" rx="14" ry="20" fill="#86B776"/><ellipse class="lf" cx="1019" cy="283" rx="16" ry="25" fill="#86B776"/><ellipse class="lf" cx="553" cy="221" rx="17" ry="17" fill="#B6D89C"/><ellipse class="lf" cx="8" cy="270" rx="24" ry="32" fill="#A9CF91"/><ellipse class="lf" cx="147" cy="221" rx="17" ry="31" fill="#86B776"/><ellipse class="lf" cx="1037" cy="91" rx="15" ry="33" fill="#A9CF91"/><ellipse class="lf" cx="68" cy="213" rx="20" ry="24" fill="#86B776"/><ellipse class="lf" cx="470" cy="202" rx="14" ry="29" fill="#9CC48A"/><ellipse class="lf" cx="187" cy="244" rx="26" ry="23" fill="#9CC48A"/><ellipse class="lf" cx="670" cy="91" rx="27" ry="22" fill="#B6D89C"/><ellipse class="lf" cx="894" cy="225" rx="28" ry="27" fill="#A9CF91"/><ellipse class="lf" cx="629" cy="112" rx="23" ry="22" fill="#86B776"/><ellipse class="lf" cx="299" cy="215" rx="26" ry="19" fill="#A9CF91"/><ellipse class="lf" cx="132" cy="233" rx="23" ry="23" fill="#A9CF91"/><ellipse class="lf" cx="852" cy="159" rx="26" ry="17" fill="#86B776"/><ellipse class="lf" cx="324" cy="214" rx="28" ry="34" fill="#B6D89C"/><ellipse class="lf" cx="245" cy="285" rx="25" ry="22" fill="#A9CF91"/><ellipse class="lf" cx="629" cy="187" rx="20" ry="34" fill="#9CC48A"/><ellipse class="lf" cx="779" cy="238" rx="30" ry="16" fill="#B6D89C"/><ellipse class="lf" cx="822" cy="126" rx="20" ry="17" fill="#9CC48A"/><ellipse class="lf" cx="719" cy="72" rx="18" ry="21" fill="#86B776"/><ellipse class="lf" cx="607" cy="182" rx="29" ry="26" fill="#B6D89C"/><ellipse class="lf" cx="707" cy="248" rx="15" ry="27" fill="#B6D89C"/><ellipse class="lf" cx="421" cy="285" rx="20" ry="33" fill="#A9CF91"/><ellipse class="lf" cx="598" cy="201" rx="21" ry="25" fill="#86B776"/><ellipse class="lf" cx="581" cy="202" rx="20" ry="21" fill="#86B776"/><ellipse class="lf" cx="619" cy="132" rx="25" ry="21" fill="#B6D89C"/><ellipse class="lf" cx="861" cy="199" rx="24" ry="23" fill="#A9CF91"/><ellipse class="lf" cx="40" cy="232" rx="20" ry="26" fill="#86B776"/><ellipse class="lf" cx="64" cy="282" rx="21" ry="25" fill="#9CC48A"/><ellipse class="lf" cx="32" cy="213" rx="27" ry="32" fill="#9CC48A"/><ellipse class="lf" cx="1096" cy="250" rx="24" ry="18" fill="#A9CF91"/><ellipse class="lf" cx="499" cy="115" rx="15" ry="26" fill="#B6D89C"/><ellipse class="lf" cx="394" cy="217" rx="21" ry="27" fill="#A9CF91"/><ellipse class="lf" cx="395" cy="268" rx="27" ry="18" fill="#86B776"/><ellipse class="lf" cx="817" cy="122" rx="16" ry="32" fill="#86B776"/><ellipse class="lf" cx="293" cy="257" rx="26" ry="29" fill="#9CC48A"/><ellipse class="lf" cx="702" cy="236" rx="17" ry="20" fill="#9CC48A"/><ellipse class="lf" cx="982" cy="79" rx="15" ry="21" fill="#A9CF91"/><ellipse class="lf" cx="11" cy="208" rx="18" ry="21" fill="#B6D89C"/><ellipse class="lf" cx="1021" cy="105" rx="18" ry="34" fill="#A9CF91"/><ellipse class="lf" cx="526" cy="116" rx="19" ry="29" fill="#B6D89C"/><ellipse class="lf" cx="895" cy="168" rx="27" ry="31" fill="#9CC48A"/><ellipse class="lf" cx="487" cy="234" rx="20" ry="19" fill="#9CC48A"/><ellipse class="lf" cx="725" cy="288" rx="19" ry="26" fill="#9CC48A"/><ellipse class="lf" cx="468" cy="236" rx="16" ry="32" fill="#B6D89C"/><ellipse class="lf" cx="600" cy="165" rx="23" ry="31" fill="#A9CF91"/><ellipse class="lf" cx="321" cy="271" rx="15" ry="20" fill="#B6D89C"/><ellipse class="lf" cx="772" cy="179" rx="26" ry="22" fill="#9CC48A"/><ellipse class="lf" cx="229" cy="261" rx="19" ry="32" fill="#86B776"/><ellipse class="lf" cx="789" cy="195" rx="29" ry="33" fill="#86B776"/><ellipse class="lf" cx="479" cy="247" rx="19" ry="22" fill="#A9CF91"/><ellipse class="lf" cx="1083" cy="231" rx="22" ry="18" fill="#86B776"/><ellipse class="lf" cx="7" cy="263" rx="23" ry="30" fill="#86B776"/><ellipse class="lf" cx="889" cy="189" rx="27" ry="26" fill="#9CC48A"/><ellipse class="lf" cx="82" cy="244" rx="28" ry="31" fill="#9CC48A"/><ellipse class="lf" cx="568" cy="190" rx="23" ry="33" fill="#A9CF91"/><ellipse class="lf" cx="53" cy="251" rx="27" ry="18" fill="#B6D89C"/><ellipse class="lf" cx="292" cy="214" rx="19" ry="16" fill="#9CC48A"/><ellipse class="lf" cx="91" cy="274" rx="21" ry="29" fill="#A9CF91"/><ellipse class="lf" cx="853" cy="185" rx="26" ry="23" fill="#86B776"/><ellipse class="lf" cx="900" cy="143" rx="16" ry="25" fill="#B6D89C"/><ellipse class="lf" cx="787" cy="271" rx="21" ry="31" fill="#86B776"/><ellipse class="lf" cx="953" cy="247" rx="27" ry="32" fill="#B6D89C"/><ellipse class="lf" cx="577" cy="226" rx="27" ry="24" fill="#A9CF91"/><ellipse class="lf" cx="1024" cy="124" rx="17" ry="27" fill="#9CC48A"/><rect x="353" y="231" width="7" height="99" fill="#FBF8F1"/><rect x="353" y="318" width="3" height="3" fill="#4A3F38"/><rect x="353" y="269" width="3" height="3" fill="#4A3F38"/><rect x="353" y="294" width="6" height="3" fill="#4A3F38"/><rect x="353" y="259" width="3" height="3" fill="#4A3F38"/><rect x="501" y="186" width="9" height="144" fill="#FBF8F1"/><rect x="501" y="238" width="4" height="3" fill="#4A3F38"/><rect x="501" y="244" width="6" height="3" fill="#4A3F38"/><rect x="501" y="272" width="5" height="3" fill="#4A3F38"/><rect x="554" y="167" width="9" height="163" fill="#FBF8F1"/><rect x="554" y="206" width="7" height="3" fill="#4A3F38"/><rect x="554" y="225" width="6" height="3" fill="#4A3F38"/><rect x="554" y="295" width="5" height="3" fill="#4A3F38"/><rect x="554" y="218" width="7" height="3" fill="#4A3F38"/><rect x="988" y="154" width="7" height="176" fill="#FBF8F1"/><rect x="988" y="242" width="4" height="3" fill="#4A3F38"/><rect x="988" y="177" width="6" height="3" fill="#4A3F38"/><rect x="988" y="290" width="4" height="3" fill="#4A3F38"/><rect x="575" y="177" width="6" height="153" fill="#FBF8F1"/><rect x="575" y="276" width="3" height="3" fill="#4A3F38"/><rect x="575" y="193" width="4" height="3" fill="#4A3F38"/><rect x="575" y="240" width="5" height="3" fill="#4A3F38"/><rect x="773" y="189" width="6" height="141" fill="#FBF8F1"/><rect x="773" y="293" width="3" height="3" fill="#4A3F38"/><rect x="773" y="309" width="5" height="3" fill="#4A3F38"/><rect x="773" y="219" width="4" height="3" fill="#4A3F38"/><rect x="673" y="177" width="5" height="153" fill="#FBF8F1"/><rect x="673" y="291" width="2" height="3" fill="#4A3F38"/><rect x="673" y="297" width="4" height="3" fill="#4A3F38"/><rect x="673" y="297" width="2" height="3" fill="#4A3F38"/><rect x="673" y="227" width="4" height="3" fill="#4A3F38"/><rect x="673" y="205" width="3" height="3" fill="#4A3F38"/><rect x="511" y="234" width="7" height="96" fill="#FBF8F1"/><rect x="511" y="271" width="6" height="3" fill="#4A3F38"/><rect x="511" y="279" width="6" height="3" fill="#4A3F38"/><rect x="511" y="256" width="6" height="3" fill="#4A3F38"/><rect x="511" y="264" width="5" height="3" fill="#4A3F38"/><rect x="511" y="286" width="4" height="3" fill="#4A3F38"/><rect x="900" y="150" width="6" height="180" fill="#FBF8F1"/><rect x="900" y="251" width="6" height="3" fill="#4A3F38"/><rect x="900" y="269" width="3" height="3" fill="#4A3F38"/><rect x="900" y="177" width="3" height="3" fill="#4A3F38"/><rect x="724" y="198" width="8" height="132" fill="#FBF8F1"/><rect x="724" y="283" width="3" height="3" fill="#4A3F38"/><rect x="724" y="253" width="6" height="3" fill="#4A3F38"/><rect x="724" y="238" width="5" height="3" fill="#4A3F38"/><rect x="500" y="111" width="9" height="219" fill="#FBF8F1"/><rect x="500" y="166" width="6" height="3" fill="#4A3F38"/><rect x="500" y="183" width="5" height="3" fill="#4A3F38"/><rect x="500" y="231" width="5" height="3" fill="#4A3F38"/><rect x="500" y="192" width="5" height="3" fill="#4A3F38"/><rect x="500" y="255" width="5" height="3" fill="#4A3F38"/><rect x="224" y="236" width="6" height="94" fill="#FBF8F1"/><rect x="224" y="290" width="5" height="3" fill="#4A3F38"/><rect x="224" y="274" width="5" height="3" fill="#4A3F38"/><rect x="224" y="257" width="3" height="3" fill="#4A3F38"/><rect x="224" y="257" width="5" height="3" fill="#4A3F38"/><rect x="768" y="133" width="7" height="197" fill="#FBF8F1"/><rect x="768" y="250" width="3" height="3" fill="#4A3F38"/><rect x="768" y="187" width="3" height="3" fill="#4A3F38"/><rect x="768" y="170" width="4" height="3" fill="#4A3F38"/><rect x="768" y="161" width="6" height="3" fill="#4A3F38"/><rect x="467" y="233" width="8" height="97" fill="#FBF8F1"/><rect x="467" y="307" width="5" height="3" fill="#4A3F38"/><rect x="467" y="272" width="5" height="3" fill="#4A3F38"/><rect x="467" y="249" width="5" height="3" fill="#4A3F38"/><rect x="759" y="238" width="8" height="92" fill="#FBF8F1"/><rect x="759" y="319" width="5" height="3" fill="#4A3F38"/><rect x="759" y="270" width="4" height="3" fill="#4A3F38"/><rect x="759" y="273" width="5" height="3" fill="#4A3F38"/><rect x="759" y="290" width="4" height="3" fill="#4A3F38"/><rect x="759" y="275" width="4" height="3" fill="#4A3F38"/><rect x="120" y="236" width="6" height="94" fill="#FBF8F1"/><rect x="120" y="313" width="4" height="3" fill="#4A3F38"/><rect x="120" y="275" width="4" height="3" fill="#4A3F38"/><rect x="120" y="261" width="5" height="3" fill="#4A3F38"/><rect x="120" y="319" width="4" height="3" fill="#4A3F38"/><rect x="120" y="300" width="5" height="3" fill="#4A3F38"/><rect x="221" y="239" width="8" height="91" fill="#FBF8F1"/><rect x="221" y="305" width="4" height="3" fill="#4A3F38"/><rect x="221" y="286" width="5" height="3" fill="#4A3F38"/><rect x="221" y="276" width="3" height="3" fill="#4A3F38"/><rect x="944" y="145" width="9" height="185" fill="#FBF8F1"/><rect x="944" y="316" width="4" height="3" fill="#4A3F38"/><rect x="944" y="305" width="6" height="3" fill="#4A3F38"/><rect x="944" y="250" width="6" height="3" fill="#4A3F38"/><rect x="944" y="202" width="7" height="3" fill="#4A3F38"/><rect x="1072" y="216" width="7" height="114" fill="#FBF8F1"/><rect x="1072" y="314" width="3" height="3" fill="#4A3F38"/><rect x="1072" y="292" width="4" height="3" fill="#4A3F38"/><rect x="1072" y="299" width="4" height="3" fill="#4A3F38"/><rect x="187" y="234" width="8" height="96" fill="#FBF8F1"/><rect x="187" y="251" width="4" height="3" fill="#4A3F38"/><rect x="187" y="319" width="7" height="3" fill="#4A3F38"/><rect x="187" y="296" width="5" height="3" fill="#4A3F38"/><rect x="187" y="297" width="6" height="3" fill="#4A3F38"/><rect x="418" y="234" width="8" height="96" fill="#FBF8F1"/><rect x="418" y="260" width="5" height="3" fill="#4A3F38"/><rect x="418" y="251" width="5" height="3" fill="#4A3F38"/><rect x="418" y="257" width="5" height="3" fill="#4A3F38"/><rect x="370" y="227" width="6" height="103" fill="#FBF8F1"/><rect x="370" y="246" width="5" height="3" fill="#4A3F38"/><rect x="370" y="298" width="5" height="3" fill="#4A3F38"/><rect x="370" y="273" width="4" height="3" fill="#4A3F38"/><rect x="370" y="250" width="3" height="3" fill="#4A3F38"/><rect x="969" y="229" width="7" height="101" fill="#FBF8F1"/><rect x="969" y="301" width="5" height="3" fill="#4A3F38"/><rect x="969" y="320" width="6" height="3" fill="#4A3F38"/><rect x="969" y="309" width="4" height="3" fill="#4A3F38"/><rect x="969" y="277" width="5" height="3" fill="#4A3F38"/><rect x="979" y="178" width="7" height="152" fill="#FBF8F1"/><rect x="979" y="247" width="3" height="3" fill="#4A3F38"/><rect x="979" y="308" width="4" height="3" fill="#4A3F38"/><rect x="979" y="271" width="4" height="3" fill="#4A3F38"/><rect x="979" y="241" width="4" height="3" fill="#4A3F38"/><rect x="855" y="225" width="9" height="105" fill="#FBF8F1"/><rect x="855" y="250" width="5" height="3" fill="#4A3F38"/><rect x="855" y="280" width="5" height="3" fill="#4A3F38"/><rect x="855" y="244" width="6" height="3" fill="#4A3F38"/><rect x="573" y="141" width="6" height="189" fill="#FBF8F1"/><rect x="573" y="310" width="5" height="3" fill="#4A3F38"/><rect x="573" y="320" width="5" height="3" fill="#4A3F38"/><rect x="573" y="299" width="4" height="3" fill="#4A3F38"/><rect x="573" y="246" width="4" height="3" fill="#4A3F38"/><rect x="186" y="235" width="7" height="95" fill="#FBF8F1"/><rect x="186" y="313" width="3" height="3" fill="#4A3F38"/><rect x="186" y="305" width="3" height="3" fill="#4A3F38"/><rect x="186" y="288" width="6" height="3" fill="#4A3F38"/><rect x="11" y="229" width="6" height="101" fill="#FBF8F1"/><rect x="11" y="257" width="4" height="3" fill="#4A3F38"/><rect x="11" y="278" width="4" height="3" fill="#4A3F38"/><rect x="11" y="254" width="5" height="3" fill="#4A3F38"/><rect x="11" y="261" width="3" height="3" fill="#4A3F38"/><rect x="497" y="151" width="6" height="179" fill="#FBF8F1"/><rect x="497" y="310" width="6" height="3" fill="#4A3F38"/><rect x="497" y="239" width="3" height="3" fill="#4A3F38"/><rect x="497" y="211" width="5" height="3" fill="#4A3F38"/><rect x="970" y="135" width="8" height="195" fill="#FBF8F1"/><rect x="970" y="303" width="3" height="3" fill="#4A3F38"/><rect x="970" y="258" width="6" height="3" fill="#4A3F38"/><rect x="970" y="245" width="6" height="3" fill="#4A3F38"/><rect x="970" y="190" width="7" height="3" fill="#4A3F38"/><ellipse class="lf" cx="1074" cy="177" rx="16" ry="24" fill="#B6D89C"/><ellipse class="lf" cx="955" cy="188" rx="14" ry="22" fill="#B6D89C"/><ellipse class="lf" cx="451" cy="219" rx="22" ry="15" fill="#C3E0A8"/><ellipse class="lf" cx="289" cy="233" rx="18" ry="18" fill="#B6D89C"/><ellipse class="lf" cx="403" cy="232" rx="23" ry="21" fill="#C3E0A8"/><ellipse class="lf" cx="1075" cy="221" rx="14" ry="17" fill="#C3E0A8"/><ellipse class="lf" cx="700" cy="76" rx="24" ry="19" fill="#C3E0A8"/><ellipse class="lf" cx="579" cy="68" rx="19" ry="17" fill="#B6D89C"/><ellipse class="lf" cx="460" cy="229" rx="14" ry="26" fill="#C3E0A8"/><ellipse class="lf" cx="263" cy="222" rx="19" ry="16" fill="#C3E0A8"/><ellipse class="lf" cx="1086" cy="66" rx="18" ry="23" fill="#B6D89C"/><ellipse class="lf" cx="-7" cy="237" rx="13" ry="15" fill="#B6D89C"/><ellipse class="lf" cx="346" cy="227" rx="12" ry="17" fill="#C3E0A8"/><ellipse class="lf" cx="649" cy="199" rx="13" ry="19" fill="#B6D89C"/><ellipse class="lf" cx="598" cy="106" rx="21" ry="23" fill="#B6D89C"/><ellipse class="lf" cx="533" cy="100" rx="19" ry="20" fill="#C3E0A8"/><ellipse class="lf" cx="215" cy="239" rx="13" ry="19" fill="#C3E0A8"/><ellipse class="lf" cx="351" cy="230" rx="19" ry="24" fill="#B6D89C"/><ellipse class="lf" cx="793" cy="214" rx="12" ry="15" fill="#C3E0A8"/><ellipse class="lf" cx="621" cy="158" rx="21" ry="17" fill="#C3E0A8"/><ellipse class="lf" cx="50" cy="226" rx="20" ry="24" fill="#B6D89C"/><ellipse class="lf" cx="839" cy="150" rx="20" ry="20" fill="#B6D89C"/><ellipse class="lf" cx="273" cy="219" rx="20" ry="24" fill="#B6D89C"/><ellipse class="lf" cx="58" cy="225" rx="16" ry="17" fill="#C3E0A8"/><ellipse class="lf" cx="133" cy="234" rx="19" ry="16" fill="#B6D89C"/><ellipse class="lf" cx="569" cy="237" rx="12" ry="19" fill="#C3E0A8"/><ellipse class="lf" cx="91" cy="229" rx="18" ry="25" fill="#C3E0A8"/><ellipse class="lf" cx="745" cy="189" rx="24" ry="21" fill="#B6D89C"/><ellipse class="lf" cx="271" cy="229" rx="15" ry="20" fill="#C3E0A8"/><ellipse class="lf" cx="394" cy="223" rx="24" ry="21" fill="#C3E0A8"/><ellipse class="lf" cx="168" cy="230" rx="24" ry="23" fill="#C3E0A8"/><ellipse class="lf" cx="503" cy="131" rx="22" ry="19" fill="#C3E0A8"/><ellipse class="lf" cx="229" cy="224" rx="14" ry="21" fill="#C3E0A8"/><ellipse class="lf" cx="523" cy="132" rx="19" ry="23" fill="#B6D89C"/><ellipse class="lf" cx="486" cy="239" rx="20" ry="24" fill="#C3E0A8"/><ellipse class="lf" cx="590" cy="135" rx="13" ry="17" fill="#B6D89C"/><ellipse class="lf" cx="679" cy="153" rx="21" ry="20" fill="#C3E0A8"/><ellipse class="lf" cx="288" cy="224" rx="14" ry="25" fill="#B6D89C"/><ellipse class="lf" cx="142" cy="221" rx="22" ry="15" fill="#B6D89C"/><ellipse class="lf" cx="921" cy="141" rx="22" ry="19" fill="#B6D89C"/><ellipse class="lf" cx="845" cy="153" rx="13" ry="19" fill="#C3E0A8"/><ellipse class="lf" cx="532" cy="94" rx="18" ry="16" fill="#C3E0A8"/><ellipse class="lf" cx="337" cy="226" rx="19" ry="16" fill="#B6D89C"/><ellipse class="lf" cx="338" cy="226" rx="17" ry="25" fill="#B6D89C"/><ellipse class="lf" cx="584" cy="141" rx="14" ry="20" fill="#B6D89C"/><ellipse class="lf" cx="241" cy="222" rx="16" ry="17" fill="#C3E0A8"/><ellipse class="lf" cx="932" cy="194" rx="18" ry="14" fill="#B6D89C"/><ellipse class="lf" cx="723" cy="72" rx="22" ry="21" fill="#B6D89C"/><ellipse class="lf" cx="730" cy="232" rx="22" ry="17" fill="#B6D89C"/><ellipse class="lf" cx="90" cy="226" rx="17" ry="15" fill="#B6D89C"/><ellipse class="lf" cx="1023" cy="111" rx="20" ry="17" fill="#B6D89C"/><ellipse class="lf" cx="214" cy="234" rx="16" ry="23" fill="#C3E0A8"/><ellipse class="lf" cx="814" cy="223" rx="22" ry="20" fill="#B6D89C"/><ellipse class="lf" cx="769" cy="160" rx="20" ry="14" fill="#B6D89C"/><ellipse class="lf" cx="124" cy="238" rx="23" ry="17" fill="#B6D89C"/><ellipse class="lf" cx="540" cy="165" rx="18" ry="18" fill="#B6D89C"/><ellipse class="lf" cx="70" cy="216" rx="16" ry="18" fill="#B6D89C"/><ellipse class="lf" cx="281" cy="232" rx="14" ry="20" fill="#B6D89C"/><ellipse class="lf" cx="1050" cy="125" rx="19" ry="25" fill="#C3E0A8"/><ellipse class="lf" cx="686" cy="172" rx="17" ry="19" fill="#B6D89C"/></g><path d="M1130 150 L1600 150 L1600 330 L1110 330 Z" fill="#F4F2EC"/><path d="M1130 150 L1110 330 L1150 330 L1168 160Z" fill="#E4E1DA"/><line x1="1150" x2="1600" y1="165" y2="165" stroke="#E2DED6" stroke-width="1.5"/><line x1="1150" x2="1600" y1="179" y2="179" stroke="#E2DED6" stroke-width="1.5"/><line x1="1150" x2="1600" y1="193" y2="193" stroke="#E2DED6" stroke-width="1.5"/><line x1="1150" x2="1600" y1="207" y2="207" stroke="#E2DED6" stroke-width="1.5"/><line x1="1150" x2="1600" y1="221" y2="221" stroke="#E2DED6" stroke-width="1.5"/><line x1="1150" x2="1600" y1="235" y2="235" stroke="#E2DED6" stroke-width="1.5"/><line x1="1150" x2="1600" y1="249" y2="249" stroke="#E2DED6" stroke-width="1.5"/><line x1="1150" x2="1600" y1="263" y2="263" stroke="#E2DED6" stroke-width="1.5"/><line x1="1150" x2="1600" y1="277" y2="277" stroke="#E2DED6" stroke-width="1.5"/><line x1="1150" x2="1600" y1="291" y2="291" stroke="#E2DED6" stroke-width="1.5"/><line x1="1150" x2="1600" y1="305" y2="305" stroke="#E2DED6" stroke-width="1.5"/><line x1="1150" x2="1600" y1="319" y2="319" stroke="#E2DED6" stroke-width="1.5"/><path d="M1060 30 Q1080 120 1150 200 L1175 210 Q1150 150 1160 110 L1600 110 L1600 45 Q1300 10 1060 30Z" fill="url(#roofU)"/><path d="M1060 30 Q1300 10 1600 45 L1600 58 Q1300 26 1068 44Z" fill="#E98A79"/><rect x="1158" y="150" width="9" height="40" fill="#2B2A33"/><rect x="0" y="318" width="1600" height="106" fill="url(#brk)"/><rect x="0" y="305" width="1600" height="14" fill="#F6F3ED"/><rect x="0" y="318" width="1600" height="3" fill="#D9D2C6"/><rect x="0" y="422" width="1600" height="8" fill="#EEE9E1"/><rect x="0" y="430" width="1600" height="40" fill="#E6DED0"/><image class="gw-logo" href="img/Group%201143.png" x="1010" y="340" width="440" height="50" preserveAspectRatio="xMidYMid meet" filter="url(#wht)"/><clipPath id="gclip"><rect x="560" y="300" width="300" height="124"/></clipPath><linearGradient id="gpark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9CF91"/><stop offset=".62" stop-color="#C9DFB5"/><stop offset=".63" stop-color="#E6DED0"/></linearGradient><a class="gw-gate" href="#full" aria-label="Иду в театр"><rect x="560" y="300" width="300" height="124" fill="url(#gpark)"/><rect x="578" y="300" width="5" height="77" fill="#FBF8F1" opacity=".8" clip-path="url(#gclip)"/><rect x="628" y="300" width="5" height="77" fill="#FBF8F1" opacity=".8" clip-path="url(#gclip)"/><rect x="678" y="300" width="5" height="77" fill="#FBF8F1" opacity=".8" clip-path="url(#gclip)"/><rect x="728" y="300" width="5" height="77" fill="#FBF8F1" opacity=".8" clip-path="url(#gclip)"/><rect x="778" y="300" width="5" height="77" fill="#FBF8F1" opacity=".8" clip-path="url(#gclip)"/><rect x="828" y="300" width="5" height="77" fill="#FBF8F1" opacity=".8" clip-path="url(#gclip)"/><circle class="gc" cx="597.5" cy="340.9" r="33.8" style="--d:0.00s"/><circle class="gc b" cx="597.5" cy="421.5" r="33.8" clip-path="url(#gclip)" style="--d:0.32s"/><circle class="gc" cx="672.5" cy="340.9" r="33.8" style="--d:0.08s"/><circle class="gc b" cx="672.5" cy="421.5" r="33.8" clip-path="url(#gclip)" style="--d:0.40s"/><circle class="gc" cx="747.5" cy="340.9" r="33.8" style="--d:0.16s"/><circle class="gc b" cx="747.5" cy="421.5" r="33.8" clip-path="url(#gclip)" style="--d:0.48s"/><circle class="gc" cx="822.5" cy="340.9" r="33.8" style="--d:0.24s"/><circle class="gc b" cx="822.5" cy="421.5" r="33.8" clip-path="url(#gclip)" style="--d:0.56s"/><g stroke="#FFFFFF" fill="none"><line x1="585.0" x2="585.0" y1="300" y2="424" stroke-width="2"/><line x1="610.0" x2="610.0" y1="300" y2="424" stroke-width="2"/><line x1="635.0" x2="635.0" y1="300" y2="424" stroke-width="2"/><line x1="660.0" x2="660.0" y1="300" y2="424" stroke-width="2"/><line x1="685.0" x2="685.0" y1="300" y2="424" stroke-width="2"/><line x1="710.0" x2="710.0" y1="300" y2="424" stroke-width="2"/><line x1="735.0" x2="735.0" y1="300" y2="424" stroke-width="2"/><line x1="760.0" x2="760.0" y1="300" y2="424" stroke-width="2"/><line x1="785.0" x2="785.0" y1="300" y2="424" stroke-width="2"/><line x1="810.0" x2="810.0" y1="300" y2="424" stroke-width="2"/><line x1="835.0" x2="835.0" y1="300" y2="424" stroke-width="2"/><line x1="560" x2="860" y1="302" y2="302" stroke-width="4"/><line x1="560" x2="860" y1="381.8" y2="381.8" stroke-width="3"/><line x1="560" x2="860" y1="422" y2="422" stroke-width="4"/><line x1="710.0" x2="710.0" y1="300" y2="424" stroke-width="6"/></g><rect x="551" y="296" width="12" height="130" fill="#F6F3ED"/><rect x="857" y="296" width="12" height="130" fill="#F6F3ED"/><g class="gw-sign"><rect x="618.0" y="234" width="184" height="44" rx="22" fill="#DA6150"/><path d="M702.0 277 L710.0 287 L718.0 277Z" fill="#DA6150"/><text x="710.0" y="263" text-anchor="middle" fill="#fff" font-family="Mayak,Oswald,Arial Narrow,sans-serif" font-weight="600" font-size="19" letter-spacing="1">ИДУ В ТЕАТР →</text></g></a></svg></section>
+<section class="gatewall gate-photo" aria-label="Летний театр, вид сбоку">
+  <picture><img src="img/design/footer-theatre-white.webp" alt="Иллюстрация Летнего театра сбоку: кирпичная стена с надписью, красная крыша сцены, берёзы и сосны" width="2560" height="1024" loading="lazy" decoding="async"></picture>
+</section>
 <footer id="contacts">
   <div class="ft-top">
     <div class="ft-brand">
       <img src="img/Group 1143.png" alt="Летний театр">
       <p>Летний театр в парке Маяковского — концерты и спектакли под открытым небом, с мая по сентябрь.</p>
-      <div class="soc"><a href="https://vk.ru/letnyiteatr" target="_blank" rel="noopener" aria-label="ВКонтакте">ВК</a><a href="https://t.me/letnyiteatr" target="_blank" rel="noopener" aria-label="Телеграм">ТГ</a><a href="https://max.ru/id6662087597_gos" target="_blank" rel="noopener" aria-label="MAX">MAX</a><a href="#sub" aria-label="Подписаться на рассылку"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></a></div>
-      <form class="ft-sub" id="sub" onsubmit="event.preventDefault();const i=this.querySelector('input');i.value='';i.placeholder='Спасибо! Ждите анонсов'"><label for="emFooter">Анонсы на почту</label><div><input id="emFooter" type="email" required placeholder="E-mail"><button class="pill btn-red" type="submit">Подписаться</button></div></form>
+      <div class="soc"><a href="https://vk.com/letnyiteatr" target="_blank" rel="noopener" aria-label="ВКонтакте">ВК</a><a href="https://t.me/letnyiteatr" target="_blank" rel="noopener" aria-label="Телеграм">ТГ</a><a href="https://max.ru/id6662087597_gos" target="_blank" rel="noopener" aria-label="MAX">MAX</a><a href="mailto:theater@park-cpkio.ru" data-subscribe-open aria-label="Подписаться на рассылку"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></a></div>
+      <div class="ft-sub" id="sub"><button class="pill btn-line" type="button" data-subscribe-open>Анонсы на почту</button><small>Нажимая на кнопку, вы даёте согласие на обработку персональных данных и соглашаетесь с <a href="policy.html">политикой конфиденциальности</a></small></div>
     </div>
-    <div><h4 id="visitors">Зрителям</h4><a href="#full">Афиша</a><a href="#about">О театре</a><a href="tickets.html" rel="noopener">Как купить билет</a><a href="certificates.html" rel="noopener">Сертификаты</a><a href="#fGenre" data-promo-link>Акции</a><a href="faq.html" rel="noopener">Вопросы и ответы</a><a href="rules.html" rel="noopener">Правила посещения</a><a href="accessibility.html">Доступная среда</a><a href="policy.html" rel="noopener">Политика конфиденциальности</a></div>
-    <div><h4>Театр</h4><a href="#about">О театре</a><a href="archive.html">Архив событий</a><a href="news.html" rel="noopener">Новости</a><a href="accreditation.html" rel="noopener">Аккредитация СМИ</a><a href="partners.html" rel="noopener">Партнёры</a></div>
-    <div><h4>Организаторам</h4><a href="organizers.html#org">Заявка на мероприятие</a><a href="organizers.html#org">О площадке</a><a href="equipment.html" rel="noopener">Перечень оборудования</a><a href="index.html#about">Схемы зала</a><a href="brand.html">Гайдбук и лого</a></div>
+    <div><h4 id="visitors">Зрителям</h4><a href="#full">Афиша</a><a href="about.html">О театре</a><a href="tickets.html">Как купить билет</a><a href="certificates.html">Сертификаты</a><a href="#fGenre" data-promo-link>Акции</a><a href="faq.html">Вопросы и ответы</a><a href="rules.html">Правила посещения</a><a href="accessibility.html">Доступная среда</a><a href="policy.html">Политика конфиденциальности</a></div>
+    <div><h4>Театр</h4><a href="about.html">О театре</a><a href="archive.html">Архив событий</a><a href="news.html">Новости</a><a href="accreditation.html">Аккредитация СМИ</a><a href="partners.html">Партнёры</a></div>
+    <div><h4>Организаторам</h4><a href="organizers.html#org">Заявка на мероприятие</a><a href="organizers.html#org">О площадке</a><a href="equipment.html">Перечень оборудования</a><a href="#seats">Схемы зала</a><a href="brand.html">Гайдбук и лого</a></div>
     <div><h4>Контакты</h4><a href="#way">ул. Мичурина, 230, корп. 25</a><a href="tel:+79001985066">+7 (900) 198-50-66</a><a href="mailto:theater@park-cpkio.ru">theater@park-cpkio.ru</a></div>
   </div>
   <div class="ft-big">Летний театр</div>
   <div class="ft-bot"><a href="https://xn--e1agfrc5b.xn--p1ai/" target="_blank" rel="noopener">© 2026 МАУК ЕЦПКиО им. Маяковского</a><span>Екатеринбург, парк Маяковского</span><span class="ft-inn">ИНН 6662087597</span></div>
 </footer>
 
-<script>
-/* ---- полная афиша с фильтрами ---- */
-(async()=>{
- const all=await (await fetch('events2026.json')).json();
- const G={kids:/Сойер|Мультконцерт|волшебник|Алые паруса|ГИККОН/i,fest:/фестивал/i,theatre:/спектакл|мюзикл|театр|Провинциальные танцы|Сойера|Алые паруса/i,promo:/./};
- const tagOf=t=>/Lumisfera|свечах/i.test(t)?'при свечах':/RED SUMMER/i.test(t)?'RED SUMMER':G.kids.test(t)?'детям':/оркестр|симфони/i.test(t)?'с оркестром':'';
- const matchGenre=(e,g)=>!g||(g==='promo'?Array.isArray(e.badges)&&e.badges.length>0:g==='concert'?!G.fest.test(e.t)&&!G.theatre.test(e.t)&&!G.kids.test(e.t):G[g].test(e.t));
- const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- let m='',g='',lim=8;const grid=document.getElementById('grid'),more=document.getElementById('moreBtn');
- function render(){
-  const list=all.filter(e=>(!m||e.date.includes(m))&&matchGenre(e,g));
-  grid.innerHTML=list.slice(0,lim).map(e=>{const[d,mo]=e.date.split(' ');const tg=tagOf(e.t),idx=all.indexOf(e);
-   const badges=(e.badges||[]).map(b=>`<span class="badge ${esc(b.type||'fire')}">${b.type==='percent'?`<b>${esc(b.text)}</b>`:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2c1 5-4 6-4 10 0 2 1 3 3 3 3 0 4-3 3-6 3 2 5 5 5 8a8 8 0 0 1-16 0c0-5 4-8 9-15z"/></svg>${esc(b.text)}`}</span>`).join('');
-   return `<article class="tk"><a class="tk-main" href="#full" data-event-details="${idx}" aria-label="Подробнее: ${esc(e.t)}"><div class="ph">${e.img?`<img src="${esc(e.img)}" alt="" loading="lazy">`:''}<div class="dt"><b>${d}</b><small>${esc(mo==='Августа'?'Авг':mo==='Сентября'?'Сент':mo)}</small></div>${tg?`<span class="tag">${tg}</span>`:''}${badges?`<div class="badges">${badges}</div>`:''}</div>
-   <div class="bd"><b>${esc(e.t)}</b><p class="desc">${esc(e.text)}</p><span class="time">${e.wd?esc(e.wd)+' · ':''}${esc(e.time||'время уточняется')}</span>${e.age?`<div class="age">${esc(e.age)}</div>`:''}</div><div class="cut"></div></a>
-   <div class="ft"><a class="details" href="#full" data-event-details="${idx}">Подробнее</a><button type="button" class="pill btn-red tk-buy" data-event="${idx}">${esc(e.cta||'Купить билет')}</button></div></article>`}).join('')||'<div class="empty">В этом месяце таких событий нет — загляните в другой</div>';
-  more.style.display=list.length>lim?'':'none'}
- const bind=(id,set)=>document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
-  b.parentNode.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));set(b);lim=8;render()});
- bind('fMonth',b=>m=b.dataset.m);bind('fGenre',b=>g=b.dataset.g);
- more.onclick=()=>{lim+=8;render()};render();
-})();
-/* ---- появление и счётчики ---- */
-(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
-  e.target.querySelectorAll('[data-n]').forEach(n=>{const to=+n.dataset.n,s=n.dataset.s||'',t0=performance.now();
-   (function f(t){const k=Math.min((t-t0)/1400,1),v=Math.round(to*(1-Math.pow(1-k,3)));n.textContent=v.toLocaleString('ru-RU')+s;if(k<1)requestAnimationFrame(f)})(t0)})}),{threshold:0,rootMargin:'0px 0px -10% 0px'});
- document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
- document.querySelectorAll('a[href="#"]').forEach(a=>{if(/Вся афиша|Смотреть афишу|Афиша/.test(a.textContent))a.href='#full'});
-})();
-</script>
 
 
-<script>
-/* демо-афиша: реальные события сезона 2026 с сайта театра */
-const SLIDES=[
- {img:'img/ev/15.jpg',tag:'При свечах',t:'Lumisfera. Симфония в парке при свечах',day:19,mon:'июля',wd:'воскресенье',time:'21:00',
-  p:'Живое звучание оркестра и вокала, свет 3000 свечей и миллиарда звёзд летнего неба'},
- {img:'img/ev/02.jpg',tag:'Рок',t:'Евгений Цыганов и «МЕ4ТА»: Рок вне гравитации',day:13,mon:'июня',wd:'суббота',time:'21:00',
-  p:'Поистине неземной мультимедийный рок-концерт. Ваш выход в открытый космос!'},
- {img:'img/ev/04.jpg',tag:'Мюзикл',t:'«Алые паруса» Свердловской музкомедии',day:21,mon:'июня',wd:'воскресенье',time:'19:00',
-  p:'Легендарный мюзикл Максима Дунаевского на сцене под открытым небом'},
- {img:'img/ev/11.jpg',tag:'Red Summer',t:'Три дня дождя',day:12,mon:'июля',wd:'воскресенье',time:'20:00',
-  p:'Большой концерт под открытым небом одной из самых заметных рок-групп новой волны'},
- {img:'img/ev/35.jpg',tag:'Red Summer',t:'Эпидемия. Симфоническая рукопись',day:30,mon:'августа',wd:'воскресенье',time:'19:00',
-  p:'Грандиозный концерт с симфоническим оркестром — снова на сцене Летнего театра'}];
-const RECS=[['00','Приключения Тома Сойера','7 июня','вс · 14:00'],['01','Мельница. 20 лет «Невесте Полоза»','10 июня','ср · 20:00'],
- ['03','Рок-хиты. Симфоническое шоу «Модерн»','14 июня','вс · 20:00'],['05','Виталий Погосян и Дудук-бэнд','23 июня','вт · 20:00'],
- ['06','Виктор Добронравов и «ЛРК Трио»','30 июня','вт · 20:00'],['09','Queen с оркестром. One Vision','4 июля','сб · 20:00'],
- ['17','Волынка: от этники до рока','28 июля','вт · 20:00'],['27','Фестиваль волшебников','16 августа','вс · 19:30'],
- ['29','Три дивы','21 августа','пт · 20:00'],['31','Мультконцерт с оркестром','23 августа','вс · 16:00']];
-const B=document.getElementById('banner');
-document.getElementById('dusk').insertAdjacentHTML('afterend',SLIDES.map((s,i)=>{const idx=[15,2,4,11,35][i];return `<article class="slide ev"><img class="ph" src="${s.img}" alt="" loading="lazy">
- <div class="body"><div class="date"><b>${s.day}</b><span>${s.mon}<em>${s.wd} · ${s.time}</em></span></div>
- <div><span class="pill tag">${s.tag}</span></div><h2>${s.t}</h2><p>${s.p}</p>
- <div class="row" style="justify-content:flex-start"><button type="button" class="pill btn-red tk-buy" data-event="${idx}">Купить билет</button><a class="pill btn-glass" href="#full" data-event-details="${idx}">Подробнее</a></div></div></article>`}).join(''));
-fetch('events2026.json').then(r=>r.json()).then(events=>{document.getElementById('recs').innerHTML=RECS.map(r=>`<a class="card" href="#full" data-event-details="${+r[0]}"><div class="ph"><img src="img/ev/${r[0]}.jpg" alt="" loading="lazy"><span class="pill d">${r[2]}</span></div><b>${r[1]}</b><span>${r[3]}</span></a>`).join('')});
 
-/* карусель */
-const sl=[...B.querySelectorAll('.slide')],D=document.getElementById('dots'),NX=document.getElementById('next'),P=document.getElementById('prog');
-const INFO=[{img:'img/b_night.jpg',t:'Летний театр: лето, сосны, звёзды',m:'о театре'}].concat(SLIDES.map(s=>({img:s.img,t:s.t,m:`${s.day} ${s.mon} · ${s.time}`})));
-D.innerHTML=sl.map((_,i)=>`<button aria-label="Слайд ${i+1}"></button>`).join('');const dt=[...D.children];
-let cur=0,timer,paused=false;
-const dur=i=>i===0?10000:6500;
-function progress(i){P.classList.remove('run');P.style.width='0';void P.offsetWidth;if(paused)return;P.style.transitionDuration=dur(i)+'ms';P.classList.add('run');P.style.width='100%'}
-function renderNext(){NX.innerHTML=[1,2,3].map(k=>{const j=(cur+k)%sl.length,x=INFO[j];return `<button class="nx" data-i="${j}"><img src="${x.img}" alt=""><b>${x.t}</b><span>${x.m}</span></button>`}).join('');
- NX.querySelectorAll('.nx').forEach(b=>b.onclick=()=>go(+b.dataset.i))}
-function go(n){sl[cur].classList.remove('on');dt[cur].classList.remove('on');cur=(n+sl.length)%sl.length;sl[cur].classList.add('on');dt[cur].classList.add('on');
- B.classList.toggle('is-brand',cur===0);
- clearTimeout(timer);if(!paused)timer=setTimeout(()=>go(cur+1),dur(cur));progress(cur);renderNext();if(cur===0)playDusk()}
-dt.forEach((b,i)=>b.onclick=()=>go(i));prev.onclick=()=>go(cur-1);fwd.onclick=()=>go(cur+1);
-let x0=null;B.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
-B.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(cur+(dx<0?1:-1));x0=null});
-B.addEventListener('mouseenter',()=>{paused=true;clearTimeout(timer);P.classList.remove('run');P.style.width='0'});
-B.addEventListener('mouseleave',()=>{paused=false;clearTimeout(timer);timer=setTimeout(()=>go(cur+1),3500)});
-addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
 
-/* закат → ночь */
-const dusk=document.getElementById('dusk');let duskT,nightAt=0;
-function setNight(on){dusk.classList.toggle('dark',on);bNight.classList.toggle('on',on);bDay.classList.toggle('on',!on);if(on)nightAt=performance.now()}
-function playDusk(){clearTimeout(duskT);setNight(false);duskT=setTimeout(()=>setNight(true),2800)}
-bDay.onclick=()=>{clearTimeout(duskT);setNight(false)};bNight.onclick=()=>{clearTimeout(duskT);setNight(true)};
-
-/* солнечный блик следует за курсором */
-const sun=document.getElementById('sun');let tx=.5,ty=.12,sx=tx,sy=ty,mouse=false;
-dusk.addEventListener('mousemove',e=>{const r=B.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height;mouse=true});
-dusk.addEventListener('mouseleave',()=>mouse=false);
-
-/* звёзды загораются по одной + светлячки у деревьев */
-const cs=document.getElementById('stars'),xs=cs.getContext('2d'),cf=document.getElementById('flies'),xf=cf.getContext('2d');
-let W,H,st=[],fl=[],sh=null;const R=(a,b)=>a+Math.random()*(b-a);
-function size(){const r=B.getBoundingClientRect(),p=Math.min(devicePixelRatio,2);W=r.width;H=r.height;
- for(const [c,x] of [[cs,xs],[cf,xf]]){c.width=W*p;c.height=H*p;x.setTransform(p,0,0,p,0,0)}
- st=Array.from({length:Math.round(W*H/1500)},()=>({x:R(0,W),y:R(0,H*.6),r:Math.random()<.08?R(1.4,2.4):R(.4,1.1),a:R(.45,1),s:R(.6,2),p:R(0,6.3),on:R(0,3200)}));
- fl=Array.from({length:Math.round(W/38)},()=>({x:R(0,W),y:R(H*.45,H*.9),vx:R(-.25,.25),vy:R(-.15,.15),p:R(0,6.3),s:R(.6,1.4),r:R(1.2,2.4)}))}
-let bannerVis=true;new IntersectionObserver(e=>bannerVis=e[0].isIntersecting).observe(B);
-function draw(t){
- if(!bannerVis||cur!==0){requestAnimationFrame(draw);return}   // рисуем только видимый первый слайд
- if(!mouse){tx=.5+Math.sin(t/4200)*.16;ty=.12+Math.cos(t/5200)*.05}sx+=(tx-sx)*.05;sy+=(ty-sy)*.05;sun.style.left=sx*100+'%';sun.style.top=sy*100+'%';
- const dark=cur===0&&dusk.classList.contains('dark'),since=t-nightAt,T=t/1000;
- xs.clearRect(0,0,W,H);xf.clearRect(0,0,W,H);
- if(dark){for(const s of st){const k=Math.min(Math.max((since-1000-s.on)/900,0),1);if(!k)continue;
-   const a=k*s.a*(.5+.5*Math.sin(T*s.s+s.p));xs.globalAlpha=a;xs.fillStyle='#fff';xs.beginPath();xs.arc(s.x,s.y,s.r,0,6.283);xs.fill();
-   if(s.r>1.6){xs.globalAlpha=a*.3;xs.fillRect(s.x-s.r*4,s.y-.4,s.r*8,.8);xs.fillRect(s.x-.4,s.y-s.r*4,.8,s.r*8)}}
-  if(since>4000&&!sh&&Math.random()<.006)sh={x:R(W*.15,W*.85),y:R(0,H*.2),vx:R(5,8)*(Math.random()<.5?-1:1),vy:R(1.6,3),l:1};
-  if(sh){xs.globalAlpha=sh.l;const g=xs.createLinearGradient(sh.x,sh.y,sh.x-sh.vx*14,sh.y-sh.vy*14);g.addColorStop(0,'#fff');g.addColorStop(1,'rgba(255,255,255,0)');
-   xs.strokeStyle=g;xs.lineWidth=1.5;xs.beginPath();xs.moveTo(sh.x,sh.y);xs.lineTo(sh.x-sh.vx*14,sh.y-sh.vy*14);xs.stroke();sh.x+=sh.vx;sh.y+=sh.vy;sh.l-=.02;if(sh.l<=0)sh=null}
-  const fk=Math.min(Math.max((since-2200)/2000,0),1);
-  for(const f of fl){f.x+=f.vx+Math.sin(T*.7+f.p)*.2;f.y+=f.vy+Math.cos(T*.5+f.p)*.15;if(f.x<0)f.x=W;if(f.x>W)f.x=0;if(f.y<H*.4||f.y>H*.95)f.vy*=-1;
-   const a=fk*Math.max(0,Math.sin(T*f.s+f.p));if(a<.02)continue;const g=xf.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*6);
-   g.addColorStop(0,`rgba(255,226,140,${a})`);g.addColorStop(.25,`rgba(255,200,90,${a*.45})`);g.addColorStop(1,'rgba(255,190,80,0)');
-   xf.globalAlpha=1;xf.fillStyle=g;xf.beginPath();xf.arc(f.x,f.y,f.r*6,0,6.283);xf.fill()}}
- requestAnimationFrame(draw)}
-addEventListener('resize',size);size();requestAnimationFrame(draw);
-addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>4),{passive:true});
-
-/* зерно — один раз */
-(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),d=x.createImageData(128,128);
- for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}x.putImageData(d,0,0);
- document.querySelector('.grain').style.backgroundImage=`url(${c.toDataURL()})`})();
-/* старт */
-document.querySelectorAll('.circles i').forEach((c,i)=>c.style.transitionDelay=(.15+i%4*.1)+'s');
-const q=location.search,skip=/[?&]skip/.test(q),night=/[?&]night/.test(q),slide=(q.match(/[?&]slide=(\d)/)||[])[1];
-setTimeout(()=>{document.body.classList.add('ready');go(slide?+slide:0);if(night){clearTimeout(duskT);setNight(true);nightAt-=6000}},skip?0:300);
-</script>
 <!-- ===== летний стиль на всю страницу (вариант 3) ===== -->
 <style>
 /* ночной баннер не нужен: первый экран — сцена */
@@ -1447,24 +1118,25 @@ footer{margin-top:0;border-radius:0}
 
 <!-- Летящие одуванчики убраны по замечанию заказчика. -->
 
-<script>
-/* декор: облака и солнце в «уже выступали», наклейки */
-(()=>{const st=document.querySelector('.st');if(st){
-  st.insertAdjacentHTML('afterbegin','<div class="st-sun"></div>'+
-   '<svg class="st-cloud" style="top:12%;width:180px;animation-delay:-20s" viewBox="0 0 180 60"><ellipse cx="60" cy="40" rx="60" ry="20"/><ellipse cx="100" cy="28" rx="40" ry="26"/><ellipse cx="140" cy="42" rx="40" ry="16"/></svg>'+
-   '<svg class="st-cloud" style="top:55%;width:120px;animation-duration:95s;animation-delay:-60s;opacity:.8" viewBox="0 0 180 60"><ellipse cx="60" cy="40" rx="60" ry="20"/><ellipse cx="100" cy="28" rx="40" ry="26"/></svg>')}
- const ab=document.getElementById('about');if(ab)ab.insertAdjacentHTML('beforeend','<svg class="stk sun spin" viewBox="0 0 100 100"><g fill="#F5C26B"><circle cx="50" cy="50" r="22"/>'+Array.from({length:12},(_,i)=>`<rect x="47" y="4" width="6" height="16" rx="3" transform="rotate(${i*30} 50 50)"/>`).join('')+'</g></svg>');
- /* Надпись «выбирайте вечер» убрана по замечанию заказчика. */
-})();
-
-</script>
 
 
-<button type="button" class="map-fab" id="mapFab" aria-label="Открыть карту всего парка"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6zm6-3v15m6-12v15"/></svg><span>Карта парка</span></button>
-<div id="mapModal" role="dialog" aria-modal="true" aria-label="Карта парка Маяковского">
+
+
+<div id="mapModal" role="dialog" aria-modal="true" aria-label="Интерактивная карта парка Маяковского">
  <div class="box">
-  <div class="bar">Карта парка <small>колёсико или два пальца — приблизить, тянуть — двигать</small></div>
-  <div class="ctl"><button class="x" data-a="x" aria-label="Закрыть">×</button><button data-a="+" aria-label="Приблизить">+</button><button data-a="-" aria-label="Отдалить">−</button></div>
+  <div class="bar"><div><span>Карта парка</span><small>Выбирайте ориентиры · колёсико или два пальца — приблизить · тянуть — двигать</small></div></div>
+  <div class="ctl"><button class="x" data-a="x" aria-label="Закрыть карту">×</button><button data-a="+" aria-label="Приблизить карту">+</button><button data-a="-" aria-label="Отдалить карту">−</button><button class="mm-home" data-a="reset" aria-label="Показать всю карту">ВСЯ</button></div>
+  <aside class="mm-panel" aria-label="Ориентиры парка">
+   <div class="mm-panel-head"><span>Ориентиры</span><b>7 мест на карте</b></div>
+   <div class="mm-place-list" id="mmPlaceList" aria-label="Выбрать ориентир"></div>
+   <div class="mm-info" aria-live="polite">
+    <span class="mm-info-type" id="mmInfoType">Главная точка</span>
+    <h3 id="mmInfoTitle">Летний театр</h3>
+    <p id="mmInfoText">Сцена под открытым небом в глубине парка Маяковского.</p>
+    <button type="button" id="mmInfoAction">Показать схему зала</button>
+   </div>
+  </aside>
+  <div class="mm-route-chip">Маршрут: <b id="mmRouteName">Центральный вход</b></div>
   <div class="vp" id="mmVp"><div class="mz" id="mmZ">
    <svg viewBox="0 0 1176 1743" width="1176" height="1743">
     <image href="img/park_map_ours.svg" width="1176" height="1743"/>
@@ -1478,9 +1150,10 @@ footer{margin-top:0;border-radius:0}
      <rect x="390" y="470" width="136" height="30" rx="10" fill="#DA6150"/><text x="458" y="490" fill="#fff" text-anchor="middle">ЛЕТНИЙ ТЕАТР</text>
     </g>
    </svg>
-  </div></div>
+  </div><div class="mm-pins" id="mmPins"></div></div>
  </div>
 </div>
+<script type="module" src="map.js"></script>
 <script>
 (()=>{/* вращение карты и выбор маршрута кнопками слева */
  const W=document.getElementById('way'),st=W.querySelector('.stage'),pl=W.querySelector('.plane');let rx=50,rz=-16,d=null;
@@ -1494,21 +1167,22 @@ footer{margin-top:0;border-radius:0}
  /* полноэкранная карта */
  const M=document.getElementById('mapModal');document.body.appendChild(M);const vp=document.getElementById('mmVp'),z=document.getElementById('mmZ');
  window.initTheatreModalRoutes?.();
- let s=1,tx=0,ty=0,min=1;const P=new Map();let last=null;
- const apply=()=>{z.style.transform=`translate(${tx}px,${ty}px) scale(${s})`};
+ let s=1,tx=0,ty=0,min=1,mapOpener=null;const P=new Map();let last=null;
+ const apply=()=>{z.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;document.dispatchEvent(new CustomEvent('theatre-map-view',{detail:{s,tx,ty}}))};
  const clamp=()=>{const w=vp.clientWidth,h=vp.clientHeight,cw=1176*s,ch=1743*s;
   const free=(value,size,view)=>{if(size>=view)return Math.min(0,Math.max(view-size,value));const center=(view-size)/2;return Math.min(center+120,Math.max(center-120,value))};
   tx=free(tx,cw,w);ty=free(ty,ch,h)};
+ const resetView=()=>{const w=vp.clientWidth,h=vp.clientHeight;min=Math.min(w/1176,h/1743);s=min;tx=(w-1176*s)/2;ty=(h-1743*s)/2;clamp();apply()};
  const zoomAt=(k,cx,cy)=>{const ns=Math.min(min*6,Math.max(min,s*k));tx=cx-(cx-tx)*ns/s;ty=cy-(cy-ty)*ns/s;s=ns;clamp();apply()};
- const open=()=>{M.classList.add('mm-open');document.body.style.overflow='hidden';
-  const w=vp.clientWidth,h=vp.clientHeight;min=Math.min(w/1176,h/1743);
-  s=min;tx=(w-1176*s)/2;ty=(h-1743*s)/2;clamp();apply()};
+ const open=()=>{if(M.classList.contains('mm-open'))return;mapOpener=document.activeElement;M.classList.add('mm-open');document.body.style.overflow='hidden';
+  resetView();document.dispatchEvent(new CustomEvent('theatre-map-open'));M.querySelector('.ctl .x')?.focus({preventScroll:true})};
  window.openTheatreMap=open;
- const close=()=>{M.classList.remove('mm-open');document.body.style.overflow=''};
+ const close=()=>{if(!M.classList.contains('mm-open'))return;M.classList.remove('mm-open');document.body.style.overflow='';mapOpener?.focus({preventScroll:true})};
  document.querySelectorAll('#parkMapOpen,#mapFab').forEach(mini=>{mini.addEventListener('click',open);mini.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
  M.addEventListener('click',e=>{if(e.target===M)close()});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&M.classList.contains('mm-open'))close()});
- M.querySelector('.ctl').addEventListener('click',e=>{const a=e.target.dataset.a;if(a==='x')close();
+ M.querySelector('.ctl').addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a;if(a==='x')close();
+  else if(a==='reset')resetView();
   else if(a){const r=vp.getBoundingClientRect();zoomAt(a==='+'?1.4:1/1.4,r.width/2,r.height/2)}});
  vp.addEventListener('wheel',e=>{e.preventDefault();const r=vp.getBoundingClientRect();zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top)},{passive:false});
  vp.addEventListener('selectstart',e=>e.preventDefault());vp.addEventListener('dragstart',e=>e.preventDefault());
@@ -1629,69 +1303,6 @@ footer{margin-top:0;border-radius:0}
   mq.addEventListener&&mq.addEventListener('change',upd);
 })();
 </script>
-<!-- ===== Фон сайта: бежевый (по умолчанию) / белый / синий / погода (переключатель) ===== -->
-<style>
-html[data-bg="white"]{--page:#FFFFFF;--white:#F6F4F0;--grey:#ECEAE5}
-html[data-bg="blue"]{--page:#8EC5EE;--white:#FFFFFF;--grey:#CFE4F5}
-html[data-wx="snow"]{--page:#FFFFFF;--white:#F6F4F0;--grey:#ECEAE5}
-html[data-wx="cloud"]{--page:#EAEBEA;--white:#FFFFFF;--grey:#DCDDDC}
-html[data-wx="sun"]{--page:#F6EED9;--white:#FFFBF3;--grey:#E6DED0}
-html[data-wx="wind"]{--page:#DCEEFA;--white:#FFFFFF;--grey:#C8E1F2}
-header.scrolled{background:color-mix(in srgb,var(--page) 88%,transparent)}
-html[data-bg="blue"] .rb:not(.on),html[data-wx="wind"] .rb:not(.on){box-shadow:none}
-html.wx-anim,html.wx-anim *{transition:background-color .6s ease,border-color .6s ease!important}
-/* переключатель погоды */
-.wx{display:none;gap:4px;padding:4px;border-radius:999px;background:var(--white);box-shadow:inset 0 0 0 1px rgba(43,32,25,.1)}
-html[data-bg="weather"] .wx{display:flex}
-.wx button{width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:#2B2019;display:grid;place-items:center;cursor:pointer;transition:background .25s,color .25s,transform .25s var(--ease)}
-.wx button:hover{transform:rotate(-8deg)}
-.wx button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.wx button[aria-pressed="true"]{background:var(--coral);color:#fff}
-.wx-m{position:absolute;left:14px;top:14px;z-index:3}
-.wx-m button{width:36px;height:36px}
-@media (min-width:901px){.wx-m{display:none!important}}
-@media (max-width:900px){#hdr .wx{display:none!important}}
-/* панель выбора стиля (для показа заказчику) */
-.sty{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;
-  background:#2B2019;color:#fff;box-shadow:0 14px 34px -12px rgba(30,15,5,.55);font:500 13px var(--text);white-space:nowrap}
-.sty span{padding:0 10px 0 12px;opacity:.6}
-.sty button{display:flex;align-items:center;gap:7px;height:34px;padding:0 13px 0 8px;border:0;border-radius:999px;background:transparent;color:#fff;cursor:pointer;font:inherit;transition:background .2s}
-.sty button:hover{background:rgba(255,255,255,.12)}
-.sty button[aria-pressed="true"]{background:#fff;color:#2B2019}
-.sty i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
-.demo{display:none}
-@media (max-width:560px){.sty{bottom:10px;max-width:calc(100% - 20px)}.sty span{display:none}.sty button{padding:0 10px 0 7px;font-size:12px;gap:5px}}
-</style>
-<script>
-(()=>{const H=document.documentElement;
- const I={snow:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2.5L15 4M9 20l3-2.5 3 2.5"/>',
-  cloud:'<path d="M7 18h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.5 4.5 0 0 0 7 18z"/>',
-  sun:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>',
-  wind:'<path d="M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 19h7"/>'};
- const T={snow:'Снежинка — белый фон',cloud:'Облачко — светло-серый фон',sun:'Жаркое солнце — бежевый фон',wind:'Ветер — голубой фон'};
- const mk=cls=>{const d=document.createElement('div');d.className='wx '+cls;d.setAttribute('role','group');d.setAttribute('aria-label','Погода на сайте');
-  d.innerHTML=Object.keys(I).map(k=>`<button type="button" data-wx="${k}" title="${T[k]}" aria-label="${T[k]}" aria-pressed="false"><svg viewBox="0 0 24 24">${I[k]}</svg></button>`).join('');return d};
- const a=mk(''),b=mk('wx-m');document.querySelector('#hdr .hdr-cta').prepend(a);(document.getElementById('gl')||document.body).appendChild(b);
- const set=(k,anim)=>{if(anim){H.classList.add('wx-anim');clearTimeout(set.t);set.t=setTimeout(()=>H.classList.remove('wx-anim'),700)}
-  H.dataset.wx=k;document.querySelectorAll('.wx button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.wx===k))};
- document.addEventListener('click',e=>{const x=e.target.closest('.wx button');if(x)set(x.dataset.wx,true)});
- if(H.dataset.bg==='weather')set(H.dataset.wx||'snow',false);
- // панель «Стиль сайта»: все варианты на одной ссылке
- const S=[['beige','Бежевый','#F6EED9'],['white','Белый','#FFFFFF'],['blue','Синий','#8EC5EE'],['weather','Погода','conic-gradient(#fff 0 25%,#EAEBEA 0 50%,#F6EED9 0 75%,#DCEEFA 0)']];
- const p=document.createElement('div');p.className='sty';p.setAttribute('role','group');p.setAttribute('aria-label','Стиль сайта');
- p.innerHTML='<span>Стиль сайта</span>'+S.map(([k,n,c])=>`<button type="button" data-bg="${k}" aria-pressed="false"><i style="background:${c}"></i>${n}</button>`).join('');
- document.body.appendChild(p);
- const style=(k,anim)=>{if(anim){H.classList.add('wx-anim');clearTimeout(style.t);style.t=setTimeout(()=>H.classList.remove('wx-anim'),700)}
-  if(k==='beige'){delete H.dataset.bg}else H.dataset.bg=k;
-  if(k==='weather')set('snow',false);else delete H.dataset.wx;
-  p.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.bg===k));
-  try{const u=new URL(location.href);k==='beige'?u.searchParams.delete('bg'):u.searchParams.set('bg',k);history.replaceState(null,'',u)}catch(e){}};
- p.addEventListener('click',e=>{const x=e.target.closest('button');if(x)style(x.dataset.bg,true)});
- style(H.dataset.bg||'beige',false);
-})();
-</script>
-
-
 <!-- ===== Правки заказчика: интерфейс, карточки, билеты и контакты ===== -->
 <style>
 .mnu-mobile{display:none}.mnu a[data-promo-link]{cursor:pointer}
@@ -1775,7 +1386,7 @@ footer .ft-top{grid-template-columns:1.25fr repeat(4,1fr);gap:26px}footer .ft-br
    <div class="ticket-widget" id="ticketWidget"></div>
    <div class="ticket-aside">
     <div class="ticket-event"><div class="ticket-event-photo" id="ticketEventPhoto"><img id="ticketEventImage" src="" alt=""><span class="ticket-age" id="ticketAge"></span></div><div class="ticket-event-info"><b id="ticketEventDate"></b><span>В парке Маяковского</span></div></div>
-    <div class="ticket-seat"><h3>Схема зала</h3><div id="ticketSeatPlan"></div><a class="pill btn-red" id="ticketToSeats" href="#about">Выбрать места</a><p class="ticket-note">Схема демонстрационная. Актуальный выбор мест доступен при оформлении билета.</p></div>
+    <div class="ticket-seat"><h3>Схема зала</h3><div id="ticketSeatPlan"></div><a class="pill btn-red" id="ticketToSeats" href="#seats">Смотреть схему зала</a><p class="ticket-note">Оригинальная схема поможет сориентироваться. Актуальные места доступны при оформлении билета.</p></div>
    </div>
   </div>
  </div>
@@ -1788,7 +1399,7 @@ footer .ft-top{grid-template-columns:1.25fr repeat(4,1fr);gap:26px}footer .ft-br
  const dealerName='YandexTicketsDealer',dealer=window[dealerName]=window[dealerName]||[];let dealerLoaded=false;
  dealer.push(['setDefaultClientKey','886ffe1f-c649-4316-9089-1f8971c3bb7e']);dealer.push(['setDefaultRegionId',54]);
  function getEvents(){if(!eventsPromise)eventsPromise=fetch('events2026.json').then(r=>r.json());return eventsPromise}
- function syncBodyLock(){const locked=!modal.hidden||!eventModal.hidden;document.body.style.overflow=locked?'hidden':'';const notes=document.querySelector('review-notes-root');if(notes){if(locked)notes.style.setProperty('visibility','hidden','important');else notes.style.removeProperty('visibility')}}
+ function syncBodyLock(){const locked=!modal.hidden||!eventModal.hidden;document.body.style.overflow=locked?'hidden':''}
  function loadDealer(){if(dealerLoaded)return;dealerLoaded=true;const sc=document.createElement('script');sc.async=true;sc.src='https://widget.afisha.yandex.ru/dealer/dealer.js';document.head.appendChild(sc)}
  function saleAvailable(id){return new Promise(resolve=>{const cb='__yandexSale'+Date.now()+Math.random().toString(36).slice(2),sc=document.createElement('script');let done=false;const finish=value=>{if(done)return;done=true;clearTimeout(timer);delete window[cb];sc.remove();resolve(value)};const timer=setTimeout(()=>finish(null),10000);window[cb]=data=>{const sessions=data&&data.result&&Array.isArray(data.result.sessions)?data.result.sessions:[];finish(sessions.some(s=>s.saleAvailable===true))};sc.onerror=()=>finish(null);sc.src='https://widget.afisha.yandex.ru/api/tickets/v1/sessions/sale-available?sessions_ids='+encodeURIComponent(id)+'&clientKey=886ffe1f-c649-4316-9089-1f8971c3bb7e&callback='+cb;document.head.appendChild(sc)})}
  function destroyWidget(){if(activeWidget){try{activeWidget.unmount();activeWidget.destroy()}catch(_){}}activeWidget=null;widgetBox.textContent=''}
@@ -1825,6 +1436,11 @@ footer .ft-top{grid-template-columns:1.25fr repeat(4,1fr);gap:26px}footer .ft-br
 })();
 </script>
 
-<script src="review-notes.js?v=11191724" defer></script>
+<link rel="stylesheet" href="corrections.css">
+<link rel="stylesheet" href="experience.css">
+<script type="module" src="seat.js"></script>
+<script src="content.js" defer></script>
+<script src="common.js" defer></script>
+<script type="module" src="experience.js"></script>
 </body>
 </html>
