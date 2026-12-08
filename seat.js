@@ -219,7 +219,7 @@ function buildInteraction(svg) {
     offsets.forEach((offset, part) => {
       const [x, y] = rotatedPoint(s, offset);
       const item = offsets.length === 1 ? s : { ...s, id: `${s.id}-${part + 1}`, sx: x, sy: y, x: (x - 1150) / 27, z: (1165 - y) / 27 + 4 };
-      item.y = .12 + Math.max(0, item.z - 9) * .065;
+      item.y = .12;
       seats.push(item);
     });
   });
@@ -507,8 +507,8 @@ async function createScene() {
     }
   });
   const skyDay = sky(false), skyEve = sky(true);
-  const scene = new THREE.Scene(); scene.background = skyDay; scene.fog = new THREE.Fog('#D4DFDE', 82, 190);
-  const camera = new THREE.PerspectiveCamera(54, 1, .08, 360);
+  const scene = new THREE.Scene(); scene.background = skyDay; scene.fog = new THREE.Fog('#CBD8D2', 90, 280);
+  const camera = new THREE.PerspectiveCamera(54, 1, .08, 900);
   const hemi = new THREE.HemisphereLight('#FFF6E6', '#89977C', .88); scene.add(hemi);
   const sun = new THREE.DirectionalLight('#FFF1D6', 1.42); sun.position.set(-28, 38, 28); sun.castShadow = true;
   sun.shadow.mapSize.set(innerWidth < 720 ? 1024 : 2048, innerWidth < 720 ? 1024 : 2048);
@@ -524,13 +524,18 @@ async function createScene() {
   const meshBox = (w, h, d, material, x, y, z, parent = scene) => {
     const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material); mesh.position.set(x, y, z); mesh.castShadow = mesh.receiveShadow = true; parent.add(mesh); return mesh;
   };
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(360, 360), new THREE.MeshStandardMaterial({ map: grassTex, color: '#A9B399', roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200), new THREE.MeshStandardMaterial({ map: grassTex, color: '#96A587', roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
   const HALL_W = 27, HALL_END = 43;
-  const hall = meshBox(HALL_W * 2, .16, 47, new THREE.MeshLambertMaterial({ map: paveTex }), 0, .04, 20.5); hall.castShadow = false;
+  const hall = meshBox(HALL_W * 2, .16, 47, new THREE.MeshLambertMaterial({ map: paveTex, color: '#C9CDCB' }), 0, .04, 20.5); hall.castShadow = false;
   // Все места стоят на общем ровном полу; никаких искусственных насыпей и торцевых стен.
   const stage = new THREE.Group(); scene.add(stage);
-  const { buildTheatreArchitecture } = await import('./theatre-architecture.js');
-  const { stageGlow, beams } = buildTheatreArchitecture({ stage, cvTex, meshBox, mat, flat, rnd });
+  const logoTexture = await new THREE.TextureLoader().loadAsync('img/logo-horizontal-white.png');
+  logoTexture.colorSpace = THREE.SRGBColorSpace;
+  const [{ buildTheatreArchitecture }, { GLTFLoader }] = await Promise.all([
+    import('./theatre-architecture.js'), import('./vendor/GLTFLoader.js')
+  ]);
+  const coreScene = (await new GLTFLoader().loadAsync(new URL('./models/theatre-core.glb', import.meta.url).href)).scene;
+  const { stageGlow, beams } = buildTheatreArchitecture({ stage, cvTex, meshBox, mat, flat, rnd, logoTexture, coreScene });
   const textureReady = Promise.resolve();
 
   // Геометрия каждой скамейки строится от средней точки ТРЁХ мест.
@@ -576,45 +581,65 @@ async function createScene() {
       }
     }
   }, 1.2, 2.8);
-  const wood = new THREE.MeshStandardMaterial({ map: seatWoodTex, bumpMap: seatWoodTex, bumpScale: .018, color: '#C2A78E', roughness: .78 });
-  const woodDark = new THREE.MeshStandardMaterial({ map: seatWoodTex, bumpMap: seatWoodTex, bumpScale: .016, color: '#AF9279', roughness: .82 });
-  const frame = new THREE.MeshStandardMaterial({ color: '#BFC5C4', roughness: .38, metalness: .58 });
-  const slats = new THREE.InstancedMesh(new THREE.BoxGeometry(BENCH / SL - .012, .048, .48), wood, benchCenters.length * SL);
-  const backs = new THREE.InstancedMesh(new THREE.BoxGeometry(BENCH / BK - .012, .59, .042), woodDark, benchCenters.length * BK);
-  const sides = new THREE.InstancedMesh(new THREE.BoxGeometry(.065, .78, .54), frame, benchCenters.length * 2);
-  const rails = new THREE.InstancedMesh(new THREE.BoxGeometry(BENCH + .07, .085, .065), frame, benchCenters.length * 2);
-  const feet = new THREE.InstancedMesh(new THREE.BoxGeometry(.18, .055, .65), frame, benchCenters.length * 2);
-  const bolts = new THREE.InstancedMesh(new THREE.SphereGeometry(.022, 7, 5), frame, benchCenters.length * 8);
+  const wood = new THREE.MeshStandardMaterial({ map: seatWoodTex, bumpMap: seatWoodTex, bumpScale: .018, color: '#F0C0A0', roughness: .76 });
+  const woodDark = new THREE.MeshStandardMaterial({ map: seatWoodTex, bumpMap: seatWoodTex, bumpScale: .016, color: '#E7AE90', roughness: .80 });
+  const frame = new THREE.MeshStandardMaterial({ color: '#B9C1BF', roughness: .38, metalness: .62 });
+  const slats = new THREE.InstancedMesh(new THREE.BoxGeometry(BENCH / SL - .010, .048, .54), wood, benchCenters.length * SL);
+  const backs = new THREE.InstancedMesh(new THREE.BoxGeometry(BENCH / BK - .010, .59, .042), woodDark, benchCenters.length * BK);
+  const benchFrames = new THREE.InstancedMesh(new THREE.BoxGeometry(.060, 1, .060), frame, benchCenters.length * 10);
+  const benchArms = new THREE.InstancedMesh(new THREE.BoxGeometry(.11, .055, .60), wood, benchCenters.length * 2);
+  const rails = new THREE.InstancedMesh(new THREE.BoxGeometry(BENCH + .07, .065, .055), frame, benchCenters.length * 2);
+  const feet = new THREE.InstancedMesh(new THREE.BoxGeometry(.20, .045, .17), frame, benchCenters.length * 4);
+  const bolts = new THREE.InstancedMesh(new THREE.SphereGeometry(.018, 7, 5), frame, benchCenters.length * 8);
   benchCenters.forEach((s, i) => {
-    for (let j = 0; j < SL; j++) localInstance(slats, i * SL + j, s, -BENCH / 2 + (j + .5) * BENCH / SL, .5, 0);
-    for (let j = 0; j < BK; j++) localInstance(backs, i * BK + j, s, -BENCH / 2 + (j + .5) * BENCH / BK, .86, .26, 1, 1, 1, -.14);
+    for (let j = 0; j < SL; j++) localInstance(slats, i * SL + j, s, -BENCH / 2 + (j + .5) * BENCH / SL, .50, -.015);
+    for (let j = 0; j < BK; j++) localInstance(backs, i * BK + j, s, -BENCH / 2 + (j + .5) * BENCH / BK, .87, .285, 1, 1, 1, .12);
     [-1, 1].forEach((side, j) => {
-      localInstance(sides, i * 2 + j, s, side * BENCH / 2, .48, .02);
-      localInstance(feet, i * 2 + j, s, side * (BENCH / 2 - .04), .09, .015);
+      const x = side * (BENCH / 2 + .015), base = i * 10 + j * 5;
+      localInstance(benchFrames, base, s, x, .27, -.24, 1, .48, 1, .21);
+      localInstance(benchFrames, base + 1, s, x, .27, .28, 1, .49, 1, -.25);
+      localInstance(benchFrames, base + 2, s, x, .82, .29, 1, .75, 1, .12);
+      localInstance(benchFrames, base + 3, s, x, .445, -.01, 1, .60, 1, Math.PI / 2);
+      localInstance(benchFrames, base + 4, s, x, .61, -.20, 1, .33, 1);
+      localInstance(benchArms, i * 2 + j, s, x, .79, .015);
+      localInstance(feet, i * 4 + j * 2, s, x, .035, -.29);
+      localInstance(feet, i * 4 + j * 2 + 1, s, x, .035, .34);
       [-.19, .19].forEach((z, k) => {
-        localInstance(bolts, i * 8 + j * 4 + k * 2, s, side * (BENCH / 2 + .035), .25, z);
-        localInstance(bolts, i * 8 + j * 4 + k * 2 + 1, s, side * (BENCH / 2 + .035), 1.03, z);
+        localInstance(bolts, i * 8 + j * 4 + k * 2, s, side * (BENCH / 2 + .052), .44, z);
+        localInstance(bolts, i * 8 + j * 4 + k * 2 + 1, s, side * (BENCH / 2 + .052), 1.04, .31);
       });
     });
-    localInstance(rails, i * 2, s, 0, 1.17, .305);
-    localInstance(rails, i * 2 + 1, s, 0, .56, .245);
+    localInstance(rails, i * 2, s, 0, .435, .26);
+    localInstance(rails, i * 2 + 1, s, 0, .585, .245, 1, 1, 1, .12);
   });
   const chairs = seats.filter(s => s.type === 'chair' || s.type === 'mobile');
-  const CS = 6, CB = 8;
-  const chairSeats = new THREE.InstancedMesh(new THREE.BoxGeometry(.48, .055, .075), wood, chairs.length * CS);
-  const chairBacks = new THREE.InstancedMesh(new THREE.BoxGeometry(.058, .50, .042), woodDark, chairs.length * CB);
-  const chairLegs = new THREE.InstancedMesh(new THREE.BoxGeometry(.045, .48, .45), frame, chairs.length * 2);
-  const chairRails = new THREE.InstancedMesh(new THREE.BoxGeometry(.56, .075, .06), frame, chairs.length);
+  const CS = 7;
+  const chairSeats = new THREE.InstancedMesh(new THREE.BoxGeometry(.48, .052, .069), wood, chairs.length * CS);
+  const chairBacks = new THREE.InstancedMesh(new THREE.BoxGeometry(.48, .39, .042), woodDark, chairs.length);
+  const chairFrames = new THREE.InstancedMesh(new THREE.BoxGeometry(.038, 1, .038), frame, chairs.length * 10);
+  const chairArms = new THREE.InstancedMesh(new THREE.BoxGeometry(.065, .045, .52), wood, chairs.length * 2);
+  const chairFeet = new THREE.InstancedMesh(new THREE.BoxGeometry(.13, .035, .12), frame, chairs.length * 4);
+  const chairRails = new THREE.InstancedMesh(new THREE.BoxGeometry(.54, .05, .04), frame, chairs.length);
   chairs.forEach((s, i) => {
-    for (let j = 0; j < CS; j++) localInstance(chairSeats, i * CS + j, s, 0, .48, -.19 + j * .076);
-    for (let j = 0; j < CB; j++) localInstance(chairBacks, i * CB + j, s, -.217 + j * .062, .79, .22, 1, 1, 1, -.1);
-    localInstance(chairRails, i, s, 0, 1.055, .265, 1, 1, 1, -.1);
-    [-1, 1].forEach((side, j) => localInstance(chairLegs, i * 2 + j, s, side * .24, .25, 0));
+    for (let j = 0; j < CS; j++) localInstance(chairSeats, i * CS + j, s, 0, .48, -.22 + j * .073);
+    localInstance(chairBacks, i, s, 0, .84, .245, 1, 1, 1, .10);
+    localInstance(chairRails, i, s, 0, .60, .215, 1, 1, 1, .10);
+    [-1, 1].forEach((side, j) => {
+      const x = side * .265, base = i * 10 + j * 5;
+      localInstance(chairFrames, base, s, x, .25, -.24, 1, .47, 1, .18);
+      localInstance(chairFrames, base + 1, s, x, .25, .25, 1, .47, 1, -.20);
+      localInstance(chairFrames, base + 2, s, x, .72, .25, 1, .91, 1, .10);
+      localInstance(chairFrames, base + 3, s, x, .43, 0, 1, .53, 1, Math.PI / 2);
+      localInstance(chairFrames, base + 4, s, x, .58, -.18, 1, .30, 1);
+      localInstance(chairArms, i * 2 + j, s, x, .745, .015);
+      localInstance(chairFeet, i * 4 + j * 2, s, x, .03, -.28);
+      localInstance(chairFeet, i * 4 + j * 2 + 1, s, x, .03, .29);
+    });
   });
-  [slats, backs, sides, rails, feet, bolts, chairSeats, chairBacks, chairLegs, chairRails].forEach(mesh => { mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false; scene.add(mesh); });
+  [slats, backs, benchFrames, benchArms, rails, feet, bolts, chairSeats, chairBacks, chairFrames, chairArms, chairFeet, chairRails].forEach(mesh => { mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false; scene.add(mesh); });
 
   // Зрители и музыканты — фотографические силуэты с прозрачным фоном.
-  const people = seats.filter(s => !s.service && s.index % 9 === 0);
+  const people = seats.filter(s => !s.service && s.index % 5 !== 0);
   const actors = [
     { x: 0, y: .48, z: .90, angle: 0, actor: true, role: 'vocal' },
     { x: -2.65, y: .48, z: .45, angle: 0, actor: true, role: 'guitar' },
@@ -650,7 +675,7 @@ async function createScene() {
     const height = role === 'drums' ? 1.38 : 1.78;
     performerSprites[role] = new THREE.InstancedMesh(
       new THREE.PlaneGeometry(height * map.image.width / map.image.height, height),
-      new THREE.MeshBasicMaterial({ map, alphaTest: .06, side: THREE.DoubleSide, toneMapped: false }),
+      new THREE.MeshStandardMaterial({ map, alphaTest: .08, roughness: .82, side: THREE.DoubleSide, emissive: '#2A1510', emissiveIntensity: .06 }),
       actors.filter(actor => actor.role === role).length
     );
   });
@@ -666,80 +691,138 @@ async function createScene() {
 
   // Реальная мелкая листва на alpha-картах: фотографическая фактура без тяжёлых крон.
   const leafTex = foliageTexture;
-  const pineTex = cvTex(256, 256, (g, w, h) => {
+  const pineTex = cvTex(512, 512, (g, w, h) => {
     g.clearRect(0, 0, w, h);
-    for (let branch = 0; branch < 25; branch++) {
-      const angle = branch * 2.399, length = 42 + rnd() * 76, x0 = w / 2, y0 = h * .78;
+    g.lineCap = 'round';
+    for (let branch = 0; branch < 72; branch++) {
+      const angle = branch * 2.399 + rnd() * .35;
+      const spread = Math.sqrt(rnd()) * w * .27;
+      const x0 = w / 2 + Math.cos(angle + .8) * spread;
+      const y0 = h / 2 + Math.sin(angle + .8) * spread;
+      const length = 42 + rnd() * 82;
       const x1 = x0 + Math.cos(angle) * length, y1 = y0 + Math.sin(angle) * length;
-      g.strokeStyle = '#5C4B35'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
-      for (let needle = 0; needle < 34; needle++) {
-        const t = rnd(), x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t;
-        g.strokeStyle = `hsl(${112 + rnd() * 20} 25% ${18 + rnd() * 18}%)`; g.lineWidth = .65;
-        [-1, 1].forEach(side => { g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(angle + side * 1.0) * (5 + rnd() * 7), y + Math.sin(angle + side * 1.0) * (5 + rnd() * 7)); g.stroke(); });
+      g.strokeStyle = '#756047'; g.lineWidth = 1.8;
+      g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+      for (let needle = 0; needle < 30; needle++) {
+        const t = .08 + needle / 32, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t;
+        g.strokeStyle = `hsl(${108 + rnd() * 22} 28% ${30 + rnd() * 20}%)`;
+        g.lineWidth = 1.15 + rnd() * .65;
+        [-1, 1].forEach(side => {
+          const a = angle + side * (.72 + rnd() * .28), needleLength = 9 + rnd() * 17;
+          g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * needleLength, y + Math.sin(a) * needleLength); g.stroke();
+        });
       }
     }
   });
-  const leafMaterial = new THREE.MeshLambertMaterial({ map: leafTex, color: '#FFFFFF', emissive: '#26301B', emissiveIntensity: .16, alphaTest: .24, side: THREE.DoubleSide });
-  // Та же живая фотографическая листва, что у берёз, а не редкая схематичная хвоя.
-  const pineMaterial = leafMaterial;
-  // Две небольшие сосны, различимые на фотографии у дальней стороны площадки.
+  const leafMaterial = new THREE.MeshStandardMaterial({ map: leafTex, color: '#DCE8DF', emissive: '#304B36', emissiveIntensity: .24, roughness: .94, alphaTest: .30, side: THREE.DoubleSide });
+  // У сосен собственная хвоя: берёзовая листва здесь давала неверный силуэт.
+  const pineMaterial = new THREE.MeshLambertMaterial({
+    map: pineTex, color: '#F2F5E9', emissive: '#263A20', emissiveIntensity: .18,
+    alphaTest: .10, side: THREE.DoubleSide
+  });
+  // Четыре молодые сосны внутри периметра у задней стены — как на фото пустого зала.
   const pinePositions = [
-    { x: -24.1, z: 39, h: 5.0 },
-    { x: 24.2, z: 39, h: 5.4 }
+    { x: -21.0, z: 41.1, h: 3.8 },
+    { x: -13.2, z: 41.0, h: 3.5 },
+    { x: 13.2, z: 41.0, h: 3.6 },
+    { x: 21.0, z: 41.1, h: 4.0 }
   ];
-  const trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(.07, .12, 1, 9), mat('#70503A'), pinePositions.length);
-  const crowns = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.7, 1.7), pineMaterial, pinePositions.length * 24);
+  const trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(.055, .10, 1, 9), mat('#70503A'), pinePositions.length);
+  const crowns = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.35, 1.35), pineMaterial, pinePositions.length * 12);
   pinePositions.forEach((p, i) => {
     const y = .12, crownScale = p.h / 5.5;
     setInstance(trunks, i, p.x, y + p.h / 2, p.z, .72, p.h, .72);
-    for (let level = 0; level < 8; level++) {
-      const t = level / 7, radius = (1.18 - t * .62) * crownScale;
-      for (let cross = 0; cross < 3; cross++) {
-        const index = i * 24 + level * 3 + cross;
-        setInstance(crowns, index, p.x, y + p.h * (.30 + t * .62), p.z, radius, (1.02 - t * .22) * crownScale, 1, (cross - 1) * .12, cross * Math.PI / 3 + level * .47);
+    for (let level = 0; level < 6; level++) {
+      const t = level / 5, radius = (1.40 - t * .65) * crownScale;
+      for (let cross = 0; cross < 2; cross++) {
+        const index = i * 12 + level * 2 + cross;
+        setInstance(crowns, index, p.x, y + p.h * (.32 + t * .60), p.z, radius, (.85 - t * .15) * crownScale, 1, (cross - .5) * .15, cross * Math.PI / 2 + level * .47);
       }
     }
   });
   trunks.castShadow = crowns.castShadow = true; scene.add(trunks, crowns);
 
-  const treeCount = 150;
-  const treeTrunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(.10, .22, 1, 10), new THREE.MeshStandardMaterial({ map: barkTex, bumpMap: barkTex, bumpScale: .035, roughness: .96 }), treeCount);
+  const treeCount = 110;
+  const treeTrunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(.085, .19, 1, 10), new THREE.MeshStandardMaterial({ map: barkTex, bumpMap: barkTex, bumpScale: .035, roughness: .96 }), treeCount);
   const branches = new THREE.InstancedMesh(new THREE.CylinderGeometry(1, 1, 1, 7), new THREE.MeshStandardMaterial({ map: barkTex, roughness: .96 }), treeCount * 6);
-  const treeCrowns = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), leafMaterial, treeCount * 72);
-  const leafColors = ['#F2F5E9', '#E2EBD8', '#F7F6EA', '#D9E5D0', '#F2F1DF', '#E7EFDE'];
+  const nearLeafCount = 180;
+  const treeCrowns = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), leafMaterial, treeCount * nearLeafCount);
+  const leafColors = ['#F4F8F5', '#E4EFE8', '#F7F9F3', '#DCE9E1', '#EFF5EF', '#E5EFE6'];
   const color = new THREE.Color();
   const branchUp = new THREE.Vector3(0, 1, 0), branchDirection = new THREE.Vector3();
   for (let i = 0; i < treeCount; i++) {
     let x, z; const side = rnd();
-    if (side < .3) { x = -(HALL_W + 4 + rnd() * 25); z = -10 + rnd() * 80; }
-    else if (side < .6) { x = HALL_W + 4 + rnd() * 25; z = -10 + rnd() * 80; }
-    else if (side < .9) { x = -65 + rnd() * 130; z = -12 - rnd() * 35; }
-    else { x = -50 + rnd() * 100; z = HALL_END + 4 + rnd() * 25; }
+    if (side < .25) { x = -(HALL_W + 4 + rnd() * 25); z = -10 + rnd() * 80; }
+    else if (side < .50) { x = HALL_W + 4 + rnd() * 25; z = -10 + rnd() * 80; }
+    else if (side < .75) { x = -65 + rnd() * 130; z = -12 - rnd() * 35; }
+    else { x = -58 + rnd() * 116; z = HALL_END + 4 + rnd() * 30; }
     if (Math.abs(x) < 15 && z < 2) z -= 16;
-    const height = 12 + rnd() * 5, slender = .80 + rnd() * .35;
+    const height = 13 + rnd() * 5, slender = .72 + rnd() * .32;
     setInstance(treeTrunks, i, x, height / 2, z, slender, height, slender);
     for (let q = 0; q < 6; q++) {
-      const angle = q * 2.18 + rnd() * .8, length = 1.5 + rnd() * 2.0;
-      const start = new THREE.Vector3(x, height * (.36 + q * .085), z);
-      const end = new THREE.Vector3(x + Math.cos(angle) * length, start.y + .7 + rnd() * 1.1, z + Math.sin(angle) * length);
+      const angle = q * 2.18 + rnd() * 1.1, length = 1.2 + rnd() * 1.8;
+      const start = new THREE.Vector3(x, height * (.32 + q * .105), z);
+      const end = new THREE.Vector3(x + Math.cos(angle) * length, start.y + .55 + rnd() * 1.15, z + Math.sin(angle) * length);
       branchDirection.copy(end).sub(start);
       o.position.copy(start).add(end).multiplyScalar(.5);
       o.quaternion.setFromUnitVectors(branchUp, branchDirection.clone().normalize());
-      o.scale.set(.025 + (5 - q) * .004, branchDirection.length(), .025 + (5 - q) * .004); o.updateMatrix();
+      o.scale.set(.020 + (5 - q) * .003, branchDirection.length(), .020 + (5 - q) * .003); o.updateMatrix();
       branches.setMatrixAt(i * 6 + q, o.matrix);
-      for (let leaf = 0; leaf < 12; leaf++) {
-        const t = .18 + leaf * .073, index = i * 72 + q * 12 + leaf, scale = 2.1 + rnd() * 1.4;
-        setInstance(treeCrowns, index,
-          x + (end.x - x) * t + (rnd() - .5) * 1.05,
-          start.y + (end.y - start.y) * t + (rnd() - .5) * .95,
-          z + (end.z - z) * t + (rnd() - .5) * 1.05,
-          scale * 1.12, scale, 1, (rnd() - .5) * .65, angle + leaf * 1.37, (rnd() - .5) * .45);
-        treeCrowns.setColorAt(index, color.set(leafColors[(i + q + leaf) % leafColors.length]));
-      }
+    }
+    // Листья распределены по всему объёму кроны, а не выстроены вдоль одной линии.
+    for (let leaf = 0; leaf < nearLeafCount; leaf++) {
+      const vertical = rnd(), angle = rnd() * Math.PI * 2;
+      const envelope = Math.sin(Math.PI * (.08 + vertical * .84));
+      const radius = Math.sqrt(rnd()) * (2.00 + height * .12) * envelope;
+      const scale = 1.00 + rnd() * .85, index = i * nearLeafCount + leaf;
+      setInstance(treeCrowns, index,
+        x + Math.cos(angle) * radius,
+        height * (.32 + vertical * .62) + (rnd() - .5) * .42,
+        z + Math.sin(angle) * radius,
+        scale, scale * (.92 + rnd() * .32), 1,
+        (rnd() - .5) * 1.2, rnd() * Math.PI * 2, (rnd() - .5) * .7);
+      treeCrowns.setColorAt(index, color.set(leafColors[(i + leaf) % leafColors.length]));
     }
   }
   treeTrunks.castShadow = branches.castShadow = treeCrowns.castShadow = true;
   scene.add(treeTrunks, branches, treeCrowns);
+
+  // Непрерывный дальний лес закрывает край земли и повторяет плотный парк на фото.
+  const distantCount = 240;
+  const distantTrunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(.08, .16, 1, 6), mat('#665C48'), distantCount);
+  const distantCrowns = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), leafMaterial, distantCount * 40);
+  for (let i = 0; i < distantCount; i++) {
+    const angle = i / distantCount * Math.PI * 2 + (rnd() - .5) * .035;
+    const rx = 65 + rnd() * 44, rz = 58 + rnd() * 40;
+    const x = Math.cos(angle) * rx, z = 6 + Math.sin(angle) * rz, height = 12 + rnd() * 7;
+    setInstance(distantTrunks, i, x, height / 2, z, 1, height, 1);
+    for (let leaf = 0; leaf < 40; leaf++) {
+      const vertical = leaf / 39, a = rnd() * Math.PI * 2;
+      const radius = Math.sqrt(rnd()) * 4.8 * Math.sin(Math.PI * (.08 + vertical * .84));
+      const scale = 2.6 + rnd() * 1.3, index = i * 40 + leaf;
+      setInstance(distantCrowns, index, x + Math.cos(a) * radius, height * (.18 + vertical * .76), z + Math.sin(a) * radius,
+        scale, scale * (1.02 + rnd() * .20), 1, (rnd() - .5) * .7, rnd() * Math.PI * 2, (rnd() - .5) * .4);
+      distantCrowns.setColorAt(index, color.set(leafColors[(i + leaf) % leafColors.length]));
+    }
+  }
+  scene.add(distantTrunks, distantCrowns);
+
+  // Второй, более дальний ярус закрывает светлую полосу тумана у горизонта.
+  const farCount = 160;
+  const farCrowns = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), leafMaterial, farCount * 8);
+  for (let i = 0; i < farCount; i++) {
+    const angle = i / farCount * Math.PI * 2;
+    const x = Math.cos(angle) * (115 + rnd() * 30), z = 6 + Math.sin(angle) * (108 + rnd() * 28);
+    const height = 16 + rnd() * 7;
+    for (let leaf = 0; leaf < 8; leaf++) {
+      const vertical = leaf / 7, a = rnd() * Math.PI * 2, radius = Math.sqrt(rnd()) * 6;
+      const scale = 4.8 + rnd() * 2.0, index = i * 8 + leaf;
+      setInstance(farCrowns, index, x + Math.cos(a) * radius, height * (.18 + vertical * .74), z + Math.sin(a) * radius,
+        scale, scale * 1.1, 1, (rnd() - .5) * .4, rnd() * Math.PI * 2, (rnd() - .5) * .3);
+      farCrowns.setColorAt(index, color.set(leafColors[(i + leaf) % leafColors.length]));
+    }
+  }
+  scene.add(farCrowns);
 
   // Камера: быстрый перелёт к месту, свободный осмотр и рендер только при изменениях.
   const camPos = new THREE.Vector3(31, 24, 46), camTo = new THREE.Vector3(), lookCur = new THREE.Vector3(0, 3, 16), lookTo = new THREE.Vector3();
@@ -747,7 +830,7 @@ async function createScene() {
   let t0 = 0, flying = false, yaw = 0, pitch = 0, visible = true, frozen = captureMode, mode = 0, modeTo = 0, modeFrom = 0, modeStart = 0, lastFrame = performance.now(), fps = 60, lastRender = 0, planActive = false;
   let needsRender = true, renderCount = 0, viewportW = 0, viewportH = 0;
   const C = value => new THREE.Color(value);
-  const DAY = { sun: C('#FFF1D6'), hemi: C('#FFF6E6'), fog: C('#D4DFDE') }, EVE = { sun: C('#FFB070'), hemi: C('#FFD6B0'), fog: C('#D2B79C') };
+  const DAY = { sun: C('#FFF1D6'), hemi: C('#FFF6E6'), fog: C('#CBD8D2') }, EVE = { sun: C('#FFB070'), hemi: C('#FFD6B0'), fog: C('#BDA58F') };
   function applyMode(k) {
     sun.color.copy(DAY.sun).lerp(EVE.sun, k); sun.intensity = 1.42 - .66 * k; sun.position.set(-28 - 15 * k, 38 - 27 * k, 28 - 65 * k);
     hemi.color.copy(DAY.hemi).lerp(EVE.hemi, k); hemi.intensity = .88 - .40 * k; front.intensity = .36 - .22 * k;
@@ -758,7 +841,7 @@ async function createScene() {
   }
   function aim(s) {
     // Глаза сидящего человека: немного выше прежней камеры, без взгляда снизу вверх.
-    camTo.copy(localPoint(s, 0, 1.58, .10));
+    camTo.copy(localPoint(s, 0, 1.64, .10));
     lookTo.set(s.x * .06, 2.05, 1.1);
   }
   function drawImmediate() {
@@ -798,7 +881,7 @@ async function createScene() {
       if (k >= 1) mode = modeTo;
       applyMode(mode);
     }
-    beams.forEach(beam => { const t = now / 1000 + beam.userData.phase; beam.rotation.z = Math.sin(t * .7) * .24; beam.rotation.x = -.28 + Math.sin(t * .5) * .06; beam.material.opacity = .042 + mode * .075; });
+    beams.forEach(beam => { const t = now / 1000 + beam.userData.phase; beam.rotation.z = Math.sin(t * .7) * .24; beam.rotation.x = -.28 + Math.sin(t * .5) * .06; beam.material.opacity = mode * .11; });
     if (flying && !captureMode) {
       const k = Math.min(1, (now - t0) / (reducedMotion ? 1 : 260)), e = 1 - Math.pow(1 - k, 3);
       camPos.lerpVectors(from, camTo, e); camPos.y += Math.sin(Math.PI * e) * 1.35; lookCur.lerpVectors(fromLook, lookTo, e); if (k >= 1) flying = false;
@@ -868,7 +951,7 @@ async function createScene() {
       get selected() { return curSeat ? { id: curSeat.id, row: curSeat.row, num: curSeat.num, side: curSeat.sec } : null; },
       get camera() { return [...camera.position.toArray(), ...lookCur.toArray()]; },
       get yaw() { return yaw; },
-      get stats() { return { seats: seats.length, selectable: seats.filter(s => !s.service).length, service: seats.filter(s => s.service).length, benches: benchCenters.length, chairs: chairs.length, people: allPeople.length, trees: treeCount + pinePositions.length, drawCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles, fps: Math.round(fps), renderCount, animating: flying }; },
+      get stats() { return { seats: seats.length, selectable: seats.filter(s => !s.service).length, service: seats.filter(s => s.service).length, benches: benchCenters.length, chairs: chairs.length, people: allPeople.length, trees: treeCount + distantCount + farCount + pinePositions.length, drawCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles, fps: Math.round(fps), renderCount, animating: flying }; },
       get orientationAudit() {
         const dots = [...benchCenters, ...chairs].map(s => {
           const yaw = physicalYaw(s), dx = STAGE_FOCUS.x - s.x, dz = STAGE_FOCUS.z - s.z;

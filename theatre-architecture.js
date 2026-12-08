@@ -2,7 +2,7 @@ import * as THREE from './vendor/three.module.min.js';
 
 // Архитектурная реконструкция по фотографиям площадки. Все размеры параметрические;
 // интерактивные места остаются в seat.js и не зависят от декоративной геометрии.
-export function buildTheatreArchitecture({ stage, cvTex, meshBox, mat, flat, rnd }) {
+export function buildTheatreArchitecture({ stage, cvTex, meshBox, mat, flat, rnd, logoTexture, coreScene }) {
   const dummy = new THREE.Object3D();
   const up = new THREE.Vector3(0, 1, 0);
   const setInstance = (mesh, i, x, y, z, sx = 1, sy = 1, sz = 1, rx = 0, ry = 0, rz = 0) => {
@@ -32,7 +32,7 @@ export function buildTheatreArchitecture({ stage, cvTex, meshBox, mat, flat, rnd
         g.fillRect(col * 64 + (row % 2) * 32 + 3, row * bh + 3, 57, 2);
       }
     }
-  }, 2.2, 3.2);
+  }, 1.3, 1.4);
   const panelTex = cvTex(512, 512, (g, w, h) => {
     g.fillStyle = '#F3F3EF';
     g.fillRect(0, 0, w, h);
@@ -80,45 +80,27 @@ export function buildTheatreArchitecture({ stage, cvTex, meshBox, mat, flat, rnd
   }, 2.6, 1.3);
 
   const whitePanel = new THREE.MeshStandardMaterial({ map: panelTex, bumpMap: panelTex, bumpScale: .022, color: '#FAFAF6', roughness: .78, metalness: .03 });
-  const whiteBrick = new THREE.MeshStandardMaterial({ map: whiteBrickTex, bumpMap: whiteBrickTex, bumpScale: .045, color: '#FFFFFF', roughness: .91 });
+  const whiteBrick = new THREE.MeshStandardMaterial({ map: whiteBrickTex, bumpMap: whiteBrickTex, bumpScale: .035, color: '#FFFFFF', roughness: .91, side: THREE.DoubleSide });
   const whiteEdge = new THREE.MeshStandardMaterial({ color: '#F3F3EE', roughness: .74 });
   const concrete = new THREE.MeshStandardMaterial({ color: '#DBDEDA', roughness: .94 });
   const stageDark = new THREE.MeshStandardMaterial({ color: '#101418', roughness: .96 });
   const stageBlack = new THREE.MeshStandardMaterial({ color: '#171B1F', roughness: .72, metalness: .16 });
-  const coralRoof = new THREE.MeshStandardMaterial({ color: '#C83B35', roughness: .52, metalness: .12, side: THREE.DoubleSide });
+  const coralRoof = new THREE.MeshStandardMaterial({ color: '#C94B42', roughness: .58, metalness: .08, side: THREE.DoubleSide });
   const floorMat = new THREE.MeshStandardMaterial({ map: woodTex, bumpMap: woodTex, bumpScale: .026, color: '#B09A89', roughness: .81 });
   const silver = new THREE.MeshStandardMaterial({ color: '#90999D', roughness: .38, metalness: .72 });
   const darkMetal = new THREE.MeshStandardMaterial({ color: '#30373B', roughness: .43, metalness: .68 });
   const brick = new THREE.MeshStandardMaterial({ map: brickTex, bumpMap: brickTex, bumpScale: .04, color: '#E3B39B', roughness: .91 });
 
   // Глубокий портал и настоящий деревянный настил сцены.
-  meshBox(20.2, 7.45, .42, whitePanel, 0, 4.02, -5.75);
-  meshBox(15.8, 5.85, .18, stageDark, 0, 3.4, -5.48);
+  meshBox(13.4, 6.16, .42, whitePanel, 0, 3.38, -5.75);
+  meshBox(13.4, 5.85, .18, stageDark, 0, 3.4, -5.48);
   meshBox(18.8, .46, 8.0, floorMat, 0, .25, -1.52);
-  meshBox(13.4, 1.36, .55, whitePanel, 0, 6.84, 2.02);
-  meshBox(13.25, .18, 7.4, stageDark, 0, 6.12, -1.52);
+  meshBox(13.4, 1.55, .55, whitePanel, 0, 7.00, 2.02);
   [-1, 1].forEach(side => {
-    meshBox(3.25, 7.10, .52, whitePanel, side * 8.31, 4.03, 2.0);
     meshBox(.18, 5.85, 7.6, stageDark, side * 6.67, 3.38, -1.55);
     meshBox(.13, 5.85, .13, silver, side * 6.69, 3.43, 2.32);
   });
-  const panelJoints = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: '#AEB5B4', roughness: .82 }), 16);
-  let pj = 0;
-  [-1, 1].forEach(side => {
-    for (let row = 1; row <= 7; row++) setInstance(panelJoints, pj++, side * 8.31, .53 + row * .94, 2.274, 3.18, .016, .014);
-    setInstance(panelJoints, pj++, side * 8.31, 4.03, 2.274, .016, 7.0, .014);
-  });
-  addInstances(panelJoints, stage, false);
-
-  // Крепёж панелей, складки заднего занавеса и служебные двери видны при приближении.
-  const rivets = new THREE.InstancedMesh(new THREE.SphereGeometry(.028, 6, 4), silver, 64);
-  let rivetIndex = 0;
-  [-1, 1].forEach(side => {
-    for (let row = 0; row < 8; row++) for (let column = 0; column < 4; column++) {
-      setInstance(rivets, rivetIndex++, side * 8.31 + (column - 1.5) * .96, .53 + row * .94, 2.294);
-    }
-  });
-  addInstances(rivets, stage, false);
+  // Кирпичная фактура опор уже содержит швы; отдельные декоративные заклёпки не нужны.
   const curtain = new THREE.InstancedMesh(new THREE.BoxGeometry(.45, 5.32, .13), new THREE.MeshStandardMaterial({ color: '#242A2F', roughness: .99 }), 30);
   for (let fold = 0; fold < 30; fold++) {
     setInstance(curtain, fold, -6.53 + fold * .45, 3.38, -5.30 + (fold % 2) * .045);
@@ -134,27 +116,34 @@ export function buildTheatreArchitecture({ stage, cvTex, meshBox, mat, flat, rnd
   });
   meshBox(18.85, .075, .10, darkMetal, 0, .50, 2.49);
 
-  // Белые кирпичные пилоны: наружная грань наклонена, основание шире вершины.
+  // Опоры, боковые стены и тонкая крыша смоделированы в Blender по фотографиям.
+  // В браузер переносится сама геометрия, а не изображение рендера.
+  const CANOPY = Object.freeze({ rearZ: -5.72, run: 9.76, rearBottom: 6.70, frontBottom: 8.00, thickness: .24 });
+  const canopyCrown = u => .10 * (1 - u * u);
+  const canopyHalfWidth = v => 10.42 + .18 * v;
+  const canopyDepth = u => CANOPY.run + .58 * (1 - u * u);
+  const canopyBottom = (v, u) => CANOPY.rearBottom + (CANOPY.frontBottom - CANOPY.rearBottom) * v + canopyCrown(u);
+  const canopyPoint = (u, v, upper = false, lift = 0) => new THREE.Vector3(
+    u * canopyHalfWidth(v),
+    canopyBottom(v, u) + (upper ? CANOPY.thickness : 0) + lift,
+    CANOPY.rearZ + v * canopyDepth(u)
+  );
+  coreScene.traverse(item => {
+    if (!item.isMesh) return;
+    const canopyPart = `${item.name} ${item.material?.name || ''}`.toLowerCase().includes('canopy');
+    item.material = canopyPart ? coralRoof : whiteBrick;
+    item.castShadow = item.receiveShadow = true;
+  });
+  stage.add(coreScene);
   [-1, 1].forEach(side => {
-    const profile = [[9.75, .46], [11.12, .46], [10.03, 8.12], [9.74, 8.12]];
-    const shape = new THREE.Shape();
-    profile.forEach(([x, y], index) => {
-      const px = x * side;
-      if (index === 0) shape.moveTo(px, y); else shape.lineTo(px, y);
-    });
-    shape.closePath();
-    const geometry = new THREE.ExtrudeGeometry(shape, { depth: 7.85, bevelEnabled: false });
-    const pylon = new THREE.Mesh(geometry, whiteBrick);
-    pylon.position.z = -5.55;
-    pylon.castShadow = pylon.receiveShadow = true;
-    stage.add(pylon);
-    meshBox(1.7, .15, 8.03, whiteEdge, side * 10.39, .49, -1.62);
+    meshBox(3.25, .15, 1.05, whiteEdge, side * 8.20, .49, 1.58);
+    meshBox(1.18, .15, 8.03, whiteEdge, side * 9.35, .49, -1.62);
   });
 
-  // Пять широких малоподъёмных ступеней и боковые пандусы.
-  for (let step = 0; step < 5; step++) {
-    const h = (step + 1) * .092;
-    meshBox(20.2 - step * .08, h, .64, concrete, 0, h / 2, 5.02 - step * .57);
+  // Восемь широких малоподъёмных ступеней, как у реального входа на сцену.
+  for (let step = 0; step < 8; step++) {
+    const h = (step + 1) * .0575;
+    meshBox(20.2 - step * .04, h, .37, concrete, 0, h / 2, 5.02 - step * .36);
   }
   [-1, 1].forEach(side => {
     const ramp = meshBox(1.55, .14, 5.4, concrete, side * 10.45, .25, 4.25);
@@ -162,95 +151,22 @@ export function buildTheatreArchitecture({ stage, cvTex, meshBox, mat, flat, rnd
     meshBox(1.72, .42, .38, concrete, side * 10.45, .21, 6.92);
   });
 
-  // Параметрическая красная оболочка: изогнутая передняя кромка,
-  // сужение к задней стене, толщина, верхняя и нижняя разделка панелей.
-  const canopyPoint = (u, v, lift = 0) => {
-    const halfWidth = 12.0 - 1.58 * (1 - v);
-    return new THREE.Vector3(
-      u * halfWidth,
-      8.29 + .28 * (1 - u * u) + .11 * v + lift,
-      -5.72 + v * (9.76 + .58 * (1 - u * u))
-    );
-  };
-  const canopyPositions = [], canopyIndices = [];
-  const U = 32, V = 14;
-  for (let layer = 0; layer < 2; layer++) {
-    for (let v = 0; v <= V; v++) for (let u = 0; u <= U; u++) {
-      const p = canopyPoint(u / U * 2 - 1, v / V, layer === 0 ? .22 : -.22);
-      canopyPositions.push(p.x, p.y, p.z);
-    }
-  }
-  const layerSize = (U + 1) * (V + 1);
-  const quad = (a, b, c, d, flip = false) => {
-    if (flip) canopyIndices.push(a, c, b, a, d, c);
-    else canopyIndices.push(a, b, c, a, c, d);
-  };
-  for (let layer = 0; layer < 2; layer++) for (let v = 0; v < V; v++) for (let u = 0; u < U; u++) {
-    const a = layer * layerSize + v * (U + 1) + u;
-    quad(a, a + U + 1, a + U + 2, a + 1, layer === 1);
-  }
-  for (let u = 0; u < U; u++) {
-    quad(u, u + 1, layerSize + u + 1, layerSize + u);
-    const a = V * (U + 1) + u;
-    quad(a + 1, a, layerSize + a, layerSize + a + 1);
-  }
-  for (let v = 0; v < V; v++) {
-    const a = v * (U + 1), b = (v + 1) * (U + 1);
-    quad(b, a, layerSize + a, layerSize + b);
-    quad(a + U, b + U, layerSize + b + U, layerSize + a + U);
-  }
-  const canopyGeometry = new THREE.BufferGeometry();
-  canopyGeometry.setAttribute('position', new THREE.Float32BufferAttribute(canopyPositions, 3));
-  canopyGeometry.setIndex(canopyIndices);
-  canopyGeometry.computeVertexNormals();
-  const canopy = new THREE.Mesh(canopyGeometry, coralRoof);
-  canopy.castShadow = canopy.receiveShadow = true;
-  stage.add(canopy);
-
-  // Закрытый периметральный карниз соединяет нижнюю оболочку крыши с порталом.
-  // Низ карниза на 4 см заходит на белую стену: ни с одного ракурса не остаётся
-  // случайной щели, а сама изогнутая форма и свес красной крыши сохраняются.
-  const fasciaPositions = [], fasciaIndices = [], fasciaBase = 7.48;
-  const addFasciaSegment = (a, b) => {
-    const index = fasciaPositions.length / 3;
-    fasciaPositions.push(
-      a.x, a.y, a.z, b.x, b.y, b.z,
-      b.x, fasciaBase, b.z, a.x, fasciaBase, a.z
-    );
-    fasciaIndices.push(index, index + 1, index + 2, index, index + 2, index + 3);
-  };
-  for (let u = 0; u < U; u++) {
-    const u0 = u / U * 2 - 1, u1 = (u + 1) / U * 2 - 1;
-    addFasciaSegment(canopyPoint(u0, 0, -.222), canopyPoint(u1, 0, -.222));
-    addFasciaSegment(canopyPoint(u1, 1, -.222), canopyPoint(u0, 1, -.222));
-  }
-  for (let v = 0; v < V; v++) {
-    const v0 = v / V, v1 = (v + 1) / V;
-    addFasciaSegment(canopyPoint(-1, v1, -.222), canopyPoint(-1, v0, -.222));
-    addFasciaSegment(canopyPoint(1, v0, -.222), canopyPoint(1, v1, -.222));
-  }
-  const fasciaGeometry = new THREE.BufferGeometry();
-  fasciaGeometry.setAttribute('position', new THREE.Float32BufferAttribute(fasciaPositions, 3));
-  fasciaGeometry.setIndex(fasciaIndices);
-  fasciaGeometry.computeVertexNormals();
-  const fascia = new THREE.Mesh(fasciaGeometry, coralRoof);
-  fascia.castShadow = fascia.receiveShadow = true;
-  stage.add(fascia);
-
+  // Швы панелей повторяют параметры Blender-крыши и не образуют второй оболочки.
+  const U = 24, V = 12;
   const seamVertices = [];
   const seamSegment = (a, b) => seamVertices.push(a.x, a.y, a.z, b.x, b.y, b.z);
   for (let panel = 0; panel <= 12; panel++) {
     const u = panel / 12 * 2 - 1;
     for (let layer = 0; layer < 2; layer++) for (let v = 0; v < V; v++) {
-      const lift = layer === 0 ? .228 : -.228;
-      seamSegment(canopyPoint(u, v / V, lift), canopyPoint(u, (v + 1) / V, lift));
+      const upper = layer === 1;
+      seamSegment(canopyPoint(u, v / V, upper, .008), canopyPoint(u, (v + 1) / V, upper, .008));
     }
   }
   for (let panel = 0; panel <= 7; panel++) {
     const v = panel / 7;
     for (let layer = 0; layer < 2; layer++) for (let u = 0; u < U; u++) {
-      const lift = layer === 0 ? .228 : -.228;
-      seamSegment(canopyPoint(u / U * 2 - 1, v, lift), canopyPoint((u + 1) / U * 2 - 1, v, lift));
+      const upper = layer === 1;
+      seamSegment(canopyPoint(u / U * 2 - 1, v, upper, .008), canopyPoint((u + 1) / U * 2 - 1, v, upper, .008));
     }
   }
   const seamGeometry = new THREE.BufferGeometry();
@@ -282,7 +198,7 @@ export function buildTheatreArchitecture({ stage, cvTex, meshBox, mat, flat, rnd
   [-1, 1].forEach(side => {
     meshBox(4.05, 2.86, ANNEX_D, whiteEdge, side * 12.62, 1.63, ANNEX_Z);
     meshBox(4.42, .18, ANNEX_D + .34, whiteEdge, side * 12.62, 3.13, ANNEX_Z);
-    meshBox(4.38, .10, ANNEX_D + .28, silver, side * 12.62, 3.25, ANNEX_Z);
+    meshBox(4.38, .10, ANNEX_D + .28, concrete, side * 12.62, 3.25, ANNEX_Z);
     meshBox(4.13, .18, ANNEX_D + .07, concrete, side * 12.62, .22, ANNEX_Z);
     for (let column = 0; column < 7; column++) {
       const z = ANNEX_FRONT - .48 - column * .79;
@@ -346,10 +262,34 @@ export function buildTheatreArchitecture({ stage, cvTex, meshBox, mat, flat, rnd
     g.font = '600 142px Oswald, "Arial Narrow", sans-serif';
     g.fillText('ТЕАТР', 1015, 158);
   });
+
+  // Светодиодный задник с настоящим знаком театра и мягким концертным светом.
+  const screenTex = cvTex(1400, 560, (g, w, h) => {
+    const backdrop = g.createLinearGradient(0, 0, 0, h);
+    backdrop.addColorStop(0, '#170F18'); backdrop.addColorStop(.52, '#6F1F2A'); backdrop.addColorStop(1, '#C7473E');
+    g.fillStyle = backdrop; g.fillRect(0, 0, w, h);
+    [.16, .38, .62, .84].forEach((at, index) => {
+      const x = w * at, glow = g.createRadialGradient(x, h * .85, 0, x, h * .85, w * .24);
+      glow.addColorStop(0, index % 2 ? 'rgba(255,161,123,.28)' : 'rgba(255,215,173,.24)');
+      glow.addColorStop(1, 'rgba(255,130,100,0)');
+      g.fillStyle = glow; g.fillRect(0, 0, w, h);
+    });
+    g.fillStyle = 'rgba(255,255,255,.035)';
+    for (let y = 0; y < h; y += 4) g.fillRect(0, y, w, 1);
+    const logo = logoTexture?.image || signTex.image;
+    const logoWidth = 860, logoHeight = logoWidth * logo.height / logo.width;
+    g.drawImage(logo, (w - logoWidth) / 2, (h - logoHeight) / 2, logoWidth, logoHeight);
+  });
+  meshBox(10.66, 4.42, .10, stageBlack, 0, 2.95, -5.25);
+  const ledScreen = new THREE.Mesh(new THREE.PlaneGeometry(10.50, 4.25), new THREE.MeshBasicMaterial({
+    map: screenTex, toneMapped: false, depthTest: true, depthWrite: true,
+    polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4
+  }));
+  ledScreen.position.set(0, 2.95, -5.08); stage.add(ledScreen);
   const ringGeo = new THREE.TorusGeometry(.285, .022, 8, 32);
   const discGeo = new THREE.CircleGeometry(.267, 32);
-  const rings = new THREE.InstancedMesh(ringGeo, whiteEdge, 24);
-  const discs = new THREE.InstancedMesh(discGeo, new THREE.MeshStandardMaterial({ color: '#F5F5F0', roughness: .48, metalness: .32, side: THREE.DoubleSide }), 24);
+  const rings = new THREE.InstancedMesh(ringGeo, whiteEdge, 32);
+  const discs = new THREE.InstancedMesh(discGeo, new THREE.MeshStandardMaterial({ color: '#F5F5F0', roughness: .48, metalness: .32, side: THREE.DoubleSide }), 32);
   let gi = 0;
   [-1, 1].forEach(side => {
     const angle = wallAngle(side, gateZ - 1, gateZ + 1);
@@ -376,7 +316,39 @@ export function buildTheatreArchitecture({ stage, cvTex, meshBox, mat, flat, rnd
     sign.rotation.y = side * Math.PI / 2 + signAngle;
     stage.add(sign);
   });
+  // На задней стене есть ещё два узких белых входа с круглыми медальонами.
+  [-9.2, 9.2].forEach(x => {
+    [-.55, .55].forEach(offset => meshBox(.075, 2.08, .075, whiteEdge, x + offset, 1.21, 42.79));
+    [.20, 2.22].forEach(y => meshBox(1.17, .075, .075, whiteEdge, x, y, 42.79));
+    meshBox(.055, 2.0, .055, whiteEdge, x, 1.21, 42.79);
+    for (let row = 0; row < 4; row++) {
+      const y = .50 + row * .49;
+      setInstance(rings, gi, x, y, 42.73);
+      setInstance(discs, gi++, x, y, 42.74);
+    }
+  });
   addInstances(rings); addInstances(discs, stage, false);
+
+  // Несколько городских корпусов видны над крышей на центральных фотографиях.
+  const cityTex = cvTex(256, 512, (g, w, h) => {
+    g.fillStyle = '#94A5AB'; g.fillRect(0, 0, w, h);
+    for (let floor = 0; floor < 18; floor++) for (let column = 0; column < 7; column++) {
+      const lit = (floor * 7 + column) % 9 === 0;
+      g.fillStyle = lit ? '#D4D3BD' : '#617983';
+      g.fillRect(12 + column * 35, 13 + floor * 28, 20, 14);
+    }
+    g.fillStyle = 'rgba(238,241,235,.22)';
+    for (let column = 0; column <= 7; column++) g.fillRect(column * 35 + 6, 0, 2, h);
+  });
+  const cityMat = new THREE.MeshStandardMaterial({ map: cityTex, color: '#C1CDD0', roughness: .88, metalness: .06 });
+  [
+    { x: -10.5, z: -110, w: 8.5, h: 18.0, d: 7.0 },
+    { x: 1.0, z: -120, w: 9.0, h: 22.0, d: 7.5 },
+    { x: 10.0, z: -115, w: 9.5, h: 20.0, d: 7.0 }
+  ].forEach(({ x, z, w, h, d }) => {
+    meshBox(w, h, d, cityMat, x, h / 2, z, stage);
+    meshBox(w * .72, .55, d * .72, concrete, x, h + .275, z, stage);
+  });
 
   // Металлические фермы собраны в два instanced-семейства, а не в сотни mesh.
   const rodSets = { silver: [], dark: [] };
@@ -430,10 +402,10 @@ export function buildTheatreArchitecture({ stage, cvTex, meshBox, mat, flat, rnd
     }
   });
   [-5.6, 0, 5.6].forEach(x => {
-    meshBox(.075, .64, .075, darkMetal, x, 8.12, 2.95);
-    meshBox(.48, .24, .40, stageBlack, x, 7.80, 2.95);
-    setInstance(housings, li, x, 7.65, 2.95, 1.35, 1.25, 1.35);
-    setInstance(lenses, li++, x, 7.43, 2.95, 1.35, 1.35, 1.35, -Math.PI / 2);
+    meshBox(.075, .50, .075, darkMetal, x, 7.78, 2.95);
+    meshBox(.48, .24, .40, stageBlack, x, 7.45, 2.95);
+    setInstance(housings, li, x, 7.24, 2.95, 1.35, 1.25, 1.35);
+    setInstance(lenses, li++, x, 7.02, 2.95, 1.35, 1.35, 1.35, -Math.PI / 2);
   });
   addInstances(housings); addInstances(lenses, stage, false);
   const speakerModules = new THREE.InstancedMesh(new THREE.BoxGeometry(.62, .31, .55), stageBlack, 18);
