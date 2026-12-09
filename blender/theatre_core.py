@@ -26,11 +26,15 @@ bpy.context.scene.collection.children.link(context)
 def point(x, y, z):
     return (x, -z, y)
 
+def find_bsdf(mat):
+    return next((n for n in mat.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None) \
+        or mat.node_tree.nodes.new('ShaderNodeBsdfPrincipled')
+
 def material(name, color, roughness=0.75, metallic=0.0):
     mat = bpy.data.materials.new(name)
     mat.diffuse_color = (*color, 1)
     mat.use_nodes = True
-    bsdf = mat.node_tree.nodes.get('Principled BSDF')
+    bsdf = find_bsdf(mat)
     bsdf.inputs['Base Color'].default_value = (*color, 1)
     bsdf.inputs['Roughness'].default_value = roughness
     bsdf.inputs['Metallic'].default_value = metallic
@@ -55,7 +59,7 @@ def add_brick_nodes(mat, brick_width, row_height, mortar, colors):
     brick.inputs['Brick Width'].default_value = brick_width
     brick.inputs['Row Height'].default_value = row_height
     links.new(coords.outputs['UV'], brick.inputs['Vector'])
-    links.new(brick.outputs['Color'], nodes.get('Principled BSDF').inputs['Base Color'])
+    links.new(brick.outputs['Color'], find_bsdf(mat).inputs['Base Color'])
 
 add_brick_nodes(white, 0.48, 0.18, 0.008, ((0.86, 0.87, 0.84), (0.78, 0.80, 0.77), (0.57, 0.59, 0.57)))
 add_brick_nodes(red, 1.65, 1.20, 0.010, ((0.70, 0.045, 0.027), (0.62, 0.030, 0.020), (0.38, 0.018, 0.012)))
@@ -99,18 +103,20 @@ def cube(name, location, scale, mat, collection=context):
 
 # A constant-thickness plate, not a triangular buttress. The inner and outer
 # edges have independent slopes measured from the front photograph.
+# The top edge follows the underside of the inclined canopy: 7.34 at the
+# rear plane and 7.24 at the front lip, so no white wall pokes above the red.
 def make_support(side):
     base_inner, base_outer = 6.72, 8.18
     top_inner, top_outer = base_inner, 7.57
-    base_y, top_y = 0.46, 7.66
+    base_y = 0.46
     base_front, base_back = 2.18, 1.46
     top_front, top_back = 1.60, 0.88
     vertices = []
-    for z_front, z_back, y, inner, outer in (
-        (base_front, base_back, base_y, base_inner, base_outer),
-        (top_front, top_back, top_y, top_inner, top_outer),
+    for z_front, z_back, y_front, y_back, inner, outer in (
+        (base_front, base_back, base_y, base_y, base_inner, base_outer),
+        (top_front, top_back, 7.24, 7.34, top_inner, top_outer),
     ):
-        for z in (z_front, z_back):
+        for z, y in ((z_front, y_front), (z_back, y_back)):
             vertices.extend((point(side * inner, y, z), point(side * outer, y, z)))
     faces = [
         (0, 1, 3, 2), (4, 6, 7, 5),
@@ -127,16 +133,18 @@ supports = [make_support(-1), make_support(1)]
 # visible front plate, so no false triangular buttress or z-fighting appears.
 def make_side_enclosure(side):
     inner = 6.72
-    bottom, top = 0.46, 7.66
-    rear_z, rear_top = -5.50, 6.70
+    bottom = 0.46
+    rear_z = -5.50
     front_bottom_z, front_top_z = 1.46, 0.88
     outer_bottom, outer_top = 8.18, 7.57
     vertices = []
+    # The top edge rises toward the back together with the inclined canopy:
+    # 7.34 under the front of the shell, 8.26 under its high rear edge.
     for z, y, outer in (
         (front_bottom_z, bottom, outer_bottom),
-        (front_top_z, top, outer_top),
+        (front_top_z, 7.34, outer_top),
         (rear_z, bottom, outer_bottom),
-        (rear_z, rear_top, outer_bottom),
+        (rear_z, 8.26, outer_bottom),
     ):
         vertices.extend((point(side * inner, y, z), point(side * outer, y, z)))
     faces = [
@@ -149,11 +157,14 @@ def make_side_enclosure(side):
 enclosures = [make_side_enclosure(-1), make_side_enclosure(1)]
 
 # Thin shell with a subtly bowed front edge. Its thickness is constant: 0.24 m.
+# The shell is the theatre's signature inclined plane: high at the stage house
+# (8.30 at the rear plane) sloping down toward the audience to the front lip
+# (6.85 above the proscenium), как на исходных фотографиях и рендере 15-original.
 CANOPY = {
     'rear_z': -5.72,
-    'run': 9.76,
-    'rear_bottom': 6.70,
-    'front_bottom': 8.00,
+    'run': 9.60,
+    'rear_bottom': 8.30,
+    'front_bottom': 6.85,
     'rear_half_width': 10.42,
     'front_half_width': 10.60,
     'thickness': 0.24,
@@ -196,7 +207,7 @@ canopy['thickness_m'] = CANOPY['thickness']
 # Minimal context makes the structural relationships readable in test renders.
 cube('Stage floor', (0, 0.25, -1.52), (18.8, 0.46, 8.0), floor_mat)
 cube('Rear dark opening', (0, 3.38, -5.48), (13.4, 5.85, 0.18), dark)
-cube('White proscenium header', (0, 7.00, 2.02), (13.4, 1.30, 0.42), white)
+cube('White proscenium header', (0, 6.625, 2.02), (13.4, 0.85, 0.42), white)
 cube('Ground', (0, -0.08, 0), (200, 0.12, 200), floor_mat)
 
 scene = bpy.context.scene

@@ -94,8 +94,11 @@ export function buildTheatreArchitecture({ stage, cvTex, meshBox, mat, flat, rnd
   // Глубокий портал и настоящий деревянный настил сцены.
   meshBox(13.4, 6.16, .42, whitePanel, 0, 3.38, -5.75);
   meshBox(13.4, 5.85, .18, stageDark, 0, 3.4, -5.48);
+  // Верхняя часть задней стены: от портала до наклонной крыши (высокой в задней плоскости).
+  meshBox(13.4, 1.85, .18, whitePanel, 0, 7.36, -5.62);
   meshBox(18.8, .46, 8.0, floorMat, 0, .25, -1.52);
-  meshBox(13.4, 1.55, .55, whitePanel, 0, 7.00, 2.02);
+  // Белый ободок над проёмом сцены заканчивается ниже наклонной крыши.
+  meshBox(13.4, .85, .55, whitePanel, 0, 6.625, 2.02);
   [-1, 1].forEach(side => {
     meshBox(.18, 5.85, 7.6, stageDark, side * 6.67, 3.38, -1.55);
     meshBox(.13, 5.85, .13, silver, side * 6.69, 3.43, 2.32);
@@ -118,7 +121,7 @@ export function buildTheatreArchitecture({ stage, cvTex, meshBox, mat, flat, rnd
 
   // Опоры, боковые стены и тонкая крыша смоделированы в Blender по фотографиям.
   // В браузер переносится сама геометрия, а не изображение рендера.
-  const CANOPY = Object.freeze({ rearZ: -5.72, run: 9.76, rearBottom: 6.70, frontBottom: 8.00, thickness: .24 });
+  const CANOPY = Object.freeze({ rearZ: -5.72, run: 9.60, rearBottom: 8.30, frontBottom: 6.85, thickness: .24 });
   const canopyCrown = u => .10 * (1 - u * u);
   const canopyHalfWidth = v => 10.42 + .18 * v;
   const canopyDepth = u => CANOPY.run + .58 * (1 - u * u);
@@ -402,10 +405,10 @@ export function buildTheatreArchitecture({ stage, cvTex, meshBox, mat, flat, rnd
     }
   });
   [-5.6, 0, 5.6].forEach(x => {
-    meshBox(.075, .50, .075, darkMetal, x, 7.78, 2.95);
-    meshBox(.48, .24, .40, stageBlack, x, 7.45, 2.95);
-    setInstance(housings, li, x, 7.24, 2.95, 1.35, 1.25, 1.35);
-    setInstance(lenses, li++, x, 7.02, 2.95, 1.35, 1.35, 1.35, -Math.PI / 2);
+    meshBox(.075, .50, .075, darkMetal, x, 6.81, 2.95);
+    meshBox(.48, .24, .40, stageBlack, x, 6.55, 2.95);
+    setInstance(housings, li, x, 6.34, 2.95, 1.35, 1.25, 1.35);
+    setInstance(lenses, li++, x, 6.12, 2.95, 1.35, 1.35, 1.35, -Math.PI / 2);
   });
   addInstances(housings); addInstances(lenses, stage, false);
   const speakerModules = new THREE.InstancedMesh(new THREE.BoxGeometry(.62, .31, .55), stageBlack, 18);
