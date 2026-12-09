@@ -221,9 +221,9 @@ export function buildTheatreArchitecture({ stage, cvTex, meshBox, mat, flat, rnd
   const glass = new THREE.MeshStandardMaterial({ map: glassTex, color: '#CFDAD5', roughness: .24, metalness: .28, emissive: '#26322F', emissiveIntensity: .035 });
   const frameGeo = new THREE.BoxGeometry(.10, 1.48, .60);
   const glassGeo = new THREE.BoxGeometry(.115, 1.30, .45);
-  const frames = new THREE.InstancedMesh(frameGeo, whiteEdge, 14);
-  const panes = new THREE.InstancedMesh(glassGeo, glass, 14);
-  const mullions = new THREE.InstancedMesh(new THREE.BoxGeometry(.13, 1.31, .026), silver, 14);
+  const frames = new THREE.InstancedMesh(frameGeo, whiteEdge, 26);
+  const panes = new THREE.InstancedMesh(glassGeo, glass, 26);
+  const mullions = new THREE.InstancedMesh(new THREE.BoxGeometry(.13, 1.31, .026), silver, 26);
   const roofSeams = new THREE.InstancedMesh(new THREE.BoxGeometry(4.42, .035, .026), silver, 28);
   let wi = 0, ri = 0;
   [-1, 1].forEach(side => {
@@ -238,6 +238,17 @@ export function buildTheatreArchitecture({ stage, cvTex, meshBox, mat, flat, rnd
       setInstance(panes, wi, x + side * .025, 1.72, z);
       setInstance(mullions, wi++, x + side * .04, 1.72, z);
     }
+    // Лицевая сторона пристройки — к зрителям: та же стеклянная лента с рамами.
+    for (let column = 0; column < 6; column++) {
+      const x = side * (10.95 + column * .66);
+      const z = ANNEX_FRONT + .05;
+      setInstance(frames, wi, x, 1.72, z, 1, 1, 1, 0, Math.PI / 2, 0);
+      setInstance(panes, wi, x, 1.72, z + .025, 1, 1, 1, 0, Math.PI / 2, 0);
+      setInstance(mullions, wi++, x, 1.72, z + .04, 1, 1, 1, 0, Math.PI / 2, 0);
+    }
+    // Ограждение террасы на передней кромке крыши — на фото площадки.
+    for (let post = 0; post < 8; post++) meshBox(.035, .46, .035, silver, side * (10.75 + post * .54), 3.53, ANNEX_FRONT - .12);
+    meshBox(3.85, .05, .05, silver, side * 12.62, 3.76, ANNEX_FRONT - .12);
     for (let seam = 0; seam < 14; seam++) setInstance(roofSeams, ri++, side * 12.62, 3.315, ANNEX_Z - ANNEX_D / 2 + .16 + seam * .43);
     meshBox(.12, .12, ANNEX_D + .30, silver, side * 14.76, 3.13, ANNEX_Z);
     [ANNEX_Z - ANNEX_D / 2 + .18, ANNEX_FRONT - .18].forEach(z => {
