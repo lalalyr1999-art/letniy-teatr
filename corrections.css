@@ -777,8 +777,8 @@ footer#contacts:not(.footer) .ft-bot{margin-top:48px}
 }
 @media(max-width:520px){
  #legends{padding:56px 0 48px}
- #legends .lg-stage .lg-gallery{gap:12px;margin-top:22px}
- #legends .lg-card,#legends .lg-card:nth-of-type(n){flex-basis:min(72vw,260px);width:min(72vw,260px)}
+ #legends .lg-stage .lg-gallery{gap:12px;margin:22px auto 0;padding:0 calc(50vw - min(36vw,150px)) 20px;scroll-padding:0 calc(50vw - min(36vw,150px))}
+ #legends .lg-card,#legends .lg-card:nth-of-type(n){flex-basis:min(72vw,300px);width:min(72vw,300px);scroll-snap-align:center}
  .lg-card-inner{padding:7px 7px 12px}
  #legends .lg-card img{aspect-ratio:4/4.8}
  #legends .lg-card b{font-size:17px;margin:11px 3px 0}

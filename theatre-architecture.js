@@ -177,6 +177,34 @@ export function buildTheatreArchitecture({ stage, cvTex, meshBox, mat, flat, rnd
   const seams = new THREE.LineSegments(seamGeometry, new THREE.LineBasicMaterial({ color: '#8F2828', transparent: true, opacity: .34 }));
   stage.add(seams);
 
+  // Эко-балки и арочные кронштейны: деревянные балки идут под крышей вдоль
+  // боковых стен и опираются на белые арки-выступы, как на фотографиях площадки.
+  const ecoWood = new THREE.MeshStandardMaterial({ map: woodTex, bumpMap: woodTex, bumpScale: .02, color: '#96745A', roughness: .82 });
+  const BEAM_X = 6.56, BEAM_Z0 = -4.60, BEAM_Z1 = 2.00, BEAM_SEGMENTS = 7;
+  const undersideAt = z => {
+    const v = (z - CANOPY.rearZ) / CANOPY.run;
+    const u = BEAM_X / (10.42 + .18 * v);
+    return CANOPY.rearBottom + (CANOPY.frontBottom - CANOPY.rearBottom) * v + .10 * (1 - u * u);
+  };
+  const ecoBeams = new THREE.InstancedMesh(new THREE.BoxGeometry(.20, .26, 1), ecoWood, 2 * BEAM_SEGMENTS);
+  const ecoArches = new THREE.InstancedMesh(new THREE.TorusGeometry(.26, .05, 6, 14, Math.PI), whiteEdge, 2 * (BEAM_SEGMENTS + 1));
+  let bi = 0, ai = 0;
+  [-1, 1].forEach(side => {
+    for (let s = 0; s < BEAM_SEGMENTS; s++) {
+      const z0 = BEAM_Z0 + (BEAM_Z1 - BEAM_Z0) * s / BEAM_SEGMENTS;
+      const z1 = BEAM_Z0 + (BEAM_Z1 - BEAM_Z0) * (s + 1) / BEAM_SEGMENTS;
+      const y0 = undersideAt(z0) - .16, y1 = undersideAt(z1) - .16;
+      const length = Math.hypot(z1 - z0, y1 - y0) + .04;
+      setInstance(ecoBeams, bi++, side * BEAM_X, (y0 + y1) / 2, (z0 + z1) / 2, 1, 1, length, Math.atan2(y0 - y1, z1 - z0), 0, 0);
+    }
+    for (let s = 0; s <= BEAM_SEGMENTS; s++) {
+      const z = BEAM_Z0 + (BEAM_Z1 - BEAM_Z0) * s / BEAM_SEGMENTS;
+      const y = undersideAt(z) - .16 - .18;
+      setInstance(ecoArches, ai++, side * (BEAM_X + .10), y, z, 1, 1, 1, 0, side * Math.PI / 2, 0);
+    }
+  });
+  addInstances(ecoBeams); addInstances(ecoArches);
+
   // Две одноэтажные пристройки стоят ПОЗАДИ передней линии портала.
   // Их наружные стены стыкуются с кирпичным периметром без декоративных разрывов.
   const ANNEX_Z = -3.35, ANNEX_D = 5.90, ANNEX_FRONT = ANNEX_Z + ANNEX_D / 2;

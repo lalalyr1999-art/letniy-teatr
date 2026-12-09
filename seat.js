@@ -724,12 +724,21 @@ async function createScene() {
     map: pineTex, color: '#F2F5E9', emissive: '#263A20', emissiveIntensity: .18,
     alphaTest: .10, side: THREE.DoubleSide
   });
-  // Четыре молодые сосны внутри периметра у задней стены — как на фото пустого зала.
+  // Молодые сосны внутри периметра: у задней стены и вдоль боковых кирпичных
+  // стен прямо за крайними рядами скамеек — как на фотографиях площадки.
   const pinePositions = [
     { x: -21.0, z: 41.1, h: 3.8 },
     { x: -13.2, z: 41.0, h: 3.5 },
     { x: 13.2, z: 41.0, h: 3.6 },
-    { x: 21.0, z: 41.1, h: 4.0 }
+    { x: 21.0, z: 41.1, h: 4.0 },
+    { x: -15.0, z: 12.0, h: 3.2 },
+    { x: 15.0, z: 12.0, h: 3.4 },
+    { x: -19.6, z: 20.0, h: 3.6 },
+    { x: 19.6, z: 20.0, h: 3.3 },
+    { x: -22.0, z: 28.0, h: 4.1 },
+    { x: 22.0, z: 28.0, h: 3.7 },
+    { x: -23.1, z: 36.0, h: 3.9 },
+    { x: 23.1, z: 36.0, h: 4.2 }
   ];
   const trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(.055, .10, 1, 9), mat('#70503A'), pinePositions.length);
   const crowns = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.35, 1.35), pineMaterial, pinePositions.length * 12);
