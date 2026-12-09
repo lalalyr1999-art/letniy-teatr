@@ -751,17 +751,17 @@ footer#contacts:not(.footer) .ft-bot{margin-top:48px}
 #legends{display:block;min-height:0;padding:72px 0 64px;overflow:hidden;background:var(--page)}
 #legends::before{display:none}
 .lg-editorial,.lg-copy,.lg-stage{display:block;width:auto;margin:0}
-#legends .lg-copy .sec-h{display:flex;width:min(1240px,calc(100% - 2 * var(--g)));margin:0 auto;padding:0}
+#legends .lg-copy .sec-h{display:flex;width:calc(100% - 2 * var(--g));margin:0 auto;padding:0}
 #legends .lg-copy .sec-h h2{max-width:none;font:600 clamp(38px,5vw,72px)/.92 var(--cond)!important;letter-spacing:-.01em;color:var(--coral)!important}
 #legends .lg-festival-note,#legends .lg-lead,#legends .lg-current,#legends .lg-progress,#legends .lg-gallery-caption{display:none!important}
-#legends .lg-copy .lg-gallery-bar{display:flex!important;width:min(1240px,calc(100% - 2 * var(--g)));margin:24px auto 0;justify-content:flex-end}
+#legends .lg-copy .lg-gallery-bar{display:flex!important;width:calc(100% - 2 * var(--g));margin:12px auto 0;justify-content:flex-end}
 #legends .lg-gallery-controls{margin-left:auto}
 #legends .lg-gallery-controls button{background:var(--coral);color:var(--white);border-color:transparent;transform:none}
 #legends .lg-gallery-controls button:hover:not(:disabled){background:var(--coral-dark);transform:none}
 #legends .lg-gallery-controls button:disabled{background:var(--coral);opacity:.3}
-#legends .lg-stage .lg-gallery{display:flex;align-items:stretch;gap:24px;width:min(1240px,calc(100% - 2 * var(--g)));height:auto;min-height:0;margin:28px auto 0;padding:0 0 20px;overflow-x:auto;overflow-y:hidden;perspective:none;scroll-padding:0;scroll-snap-type:x mandatory;scrollbar-width:none}
+#legends .lg-stage .lg-gallery{display:flex;align-items:stretch;gap:24px;width:calc(100% - 2 * var(--g));height:auto;min-height:0;margin:20px auto 0;padding:0 0 20px;overflow-x:auto;overflow-y:hidden;perspective:none;scroll-padding:0;scroll-snap-type:x mandatory;scrollbar-width:none}
 #legends .lg-stage .lg-gallery::-webkit-scrollbar{display:none}
-#legends .lg-card,#legends .lg-card:nth-of-type(n){position:relative;flex:0 0 clamp(260px,calc((100% - 72px)/4),320px);width:clamp(260px,calc((100% - 72px)/4),320px);min-width:0;margin:0;padding:0;border:0;background:transparent;box-shadow:none;transform:none!important;translate:none;scale:1;animation:none;transition:none;scroll-snap-align:start;will-change:auto}
+#legends .lg-card,#legends .lg-card:nth-of-type(n){position:relative;flex:0 0 calc((100% - 72px)/4);width:calc((100% - 72px)/4);min-width:0;margin:0;padding:0;border:0;background:transparent;box-shadow:none;transform:none!important;translate:none;scale:1;animation:none;transition:none;scroll-snap-align:start;will-change:auto}
 #legends .lg-card::after{display:none}
 .lg-card-inner{position:relative;display:flex;flex-direction:column;width:100%;height:100%;padding:10px 10px 16px;border:1px solid rgba(43,32,25,.08);border-radius:4px;background:var(--white);box-shadow:0 16px 34px -22px rgba(43,32,25,.48);transform:none!important;transition:box-shadow .2s,border-color .2s,color .2s}
 #legends .lg-card:hover .lg-card-inner,#legends .lg-card:focus-visible .lg-card-inner{border-color:rgba(218,97,80,.28);box-shadow:0 24px 42px -24px rgba(43,32,25,.55);color:var(--coral)}
@@ -769,7 +769,7 @@ footer#contacts:not(.footer) .ft-bot{margin-top:48px}
 #legends .lg-card img{aspect-ratio:4/4.6;object-fit:cover;transform:none;box-shadow:none}
 #legends .lg-card b{min-height:2.1em;margin:14px 5px 0;font:600 clamp(18px,1.55vw,23px)/1.05 var(--cond);text-transform:uppercase;text-wrap:balance}
 #legends .lg-card .lg-caption{display:block;margin:6px 5px 0;padding:0;background:transparent;color:#5A4636;font:500 16px/1.2 var(--hand)}
-#legends>.lg-foot{justify-content:center;width:min(1240px,calc(100% - 2 * var(--g)));margin:0 auto;padding:20px 0 0}
+#legends>.lg-foot{justify-content:center;width:calc(100% - 2 * var(--g));margin:0 auto;padding:20px 0 0}
 @media(max-width:900px){
  #legends .lg-stage .lg-gallery{gap:18px;margin-top:24px}
  #legends .lg-card,#legends .lg-card:nth-of-type(n){flex-basis:clamp(240px,55vw,320px);width:clamp(240px,55vw,320px)}
