@@ -1,0 +1,17 @@
+{
+  "name": "letniy-teatr",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "verify:dist": "node scripts/verify-release.cjs --dist",
+    "verify:release": "node scripts/verify-release.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2",
+    "vite": "^7.0.0"
+  }
+}

@@ -1,0 +1,14 @@
+[
+  { "name": "Валерий Сюткин", "photo": "img/archive/2025-01.webp", "caption": "сезон 2025 · концерт", "url": "event.html?season=2025&event=0" },
+  { "name": "Lumisfera", "photo": "img/archive/2025-02.webp", "caption": "сезон 2025 · при свечах", "url": "event.html?season=2025&event=1" },
+  { "name": "Мифы о мозге", "photo": "img/archive/2025-03.webp", "caption": "сезон 2025 · лекция", "url": "event.html?season=2025&event=2" },
+  { "name": "Провинциальные танцы", "photo": "img/archive/2025-04.webp", "caption": "сезон 2025 · хореография", "url": "event.html?season=2025&event=3" },
+  { "name": "Детская филармония", "photo": "img/archive/2025-05.webp", "caption": "сезон 2025 · спектакль", "url": "event.html?season=2025&event=4" },
+  { "name": "МультХиты в стиле джаз", "photo": "img/archive/2025-06.webp", "caption": "сезон 2025 · джаз", "url": "event.html?season=2025&event=5" },
+  { "name": "РОМАРИО", "photo": "img/archive/2025-07.webp", "caption": "сезон 2025 · юбилейное шоу", "url": "event.html?season=2025&event=6" },
+  { "name": "Оркестр «Модерн»", "photo": "img/archive/2025-08.webp", "caption": "сезон 2025 · симфоническое шоу", "url": "event.html?season=2025&event=7" },
+  { "name": "«Чувство ритма»", "photo": "img/archive/2025-09.webp", "caption": "сезон 2025 · шоу барабанщиков", "url": "event.html?season=2025&event=8" },
+  { "name": "Салют, Победа!", "photo": "img/archive/2025-10.webp", "caption": "сезон 2025 · День России", "url": "event.html?season=2025&event=9" },
+  { "name": "URAL MUSIC NIGHT", "photo": "img/archive/2025-11.webp", "caption": "сезон 2025 · фестиваль", "url": "event.html?season=2025&event=10" },
+  { "name": "Виталий Погосян", "photo": "img/archive/2025-12.webp", "caption": "сезон 2025 · дудук", "url": "event.html?season=2025&event=11" }
+]

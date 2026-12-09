@@ -1,0 +1,1456 @@
+<!doctype html>
+<html lang="ru">
+<head><style>@view-transition{navigation:auto}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/Group 1143.png" type="image/png">
+<title>Летний театр в парке Маяковского — афиша 2026</title>
+<meta name="description" content="Афиша концертов и спектаклей Летнего театра в парке Маяковского. Оригинальная схема зала, билеты и маршруты.">
+<!-- шрифты локально: сайт без обращений к иностранным сервисам -->
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{
+  /* палитра брендбука Парка Маяковского */
+  --red:#DA6150; --coral:#DA6150; --page:#CFE1F4; --white:#FFFBF3; --beige:#BFB596; --cream:#F6E9D8;
+  --wood:#8A4A22; --green:#00963F; --sky:#8EC5EE; --ink:#111; --grey:#E6DED0; --muted:#6d6e71; --warm:#ffcf8a;
+  --cond:'Mayak','Oswald','Arial Narrow',sans-serif; --text:'Inter',Arial,sans-serif; --hand:'Caveat','Segoe Script',cursive;
+  --g:clamp(16px,4vw,56px); --ease:cubic-bezier(.6,0,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;font-synthesis:none}
+html,body{background:var(--page);color:var(--ink);font-family:var(--text);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.pill{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-family:var(--cond);text-transform:uppercase;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.btn-red{background:var(--red);color:#fff;padding:13px 28px;font-size:18px;border:0;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s}
+.btn-red:hover{transform:translateY(-2px) rotate(-2deg);box-shadow:0 10px 24px rgba(218,97,80,.4)}
+.btn-glass{background:rgba(255,255,255,.14);backdrop-filter:blur(10px);color:#fff;padding:12px 24px;font-size:17px;border:1.5px solid rgba(255,255,255,.4);transition:background .2s}
+.btn-glass:hover{background:rgba(255,255,255,.26)}
+.btn-line{background:transparent;border:1.5px solid #111;padding:10px 20px;font-size:16px;transition:all .2s}
+.btn-line:hover{background:#111;color:#fff}
+
+/* ---------- шапка ---------- */
+header{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:40px;padding:18px var(--g);background:transparent;transition:box-shadow .3s,background .3s}
+header.scrolled{background:rgba(207,225,244,.94);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.logo img{height:26px;display:block;transition:transform .3s var(--ease)}
+.logo:hover img{transform:rotate(-4deg)}
+nav{display:flex;gap:28px;font-size:15px;font-weight:500}
+nav a{position:relative;color:#333;transition:color .2s}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--red);transform:scaleX(0);transition:transform .3s var(--ease)}
+nav a:hover{color:#000}nav a:hover::after{transform:scaleX(1)}
+.hdr-cta{margin-left:auto;display:flex;gap:12px;align-items:center}
+
+/* ---------- баннер ---------- */
+.hero{padding:0 var(--g)}
+.banner{position:relative;height:clamp(500px,calc(100vh - 210px),720px);border-radius:32px;overflow:hidden;background:#0b1430;isolation:isolate}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.1s ease,visibility 0s 1.1s}
+.slide.on{opacity:1;visibility:visible;transition:opacity 1.1s ease}
+.slide .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide.on .ph{animation:zoom 10s ease-out both}
+@keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+/* плёночное зерно — «живое» фото */
+/* зерно: шумовая плитка генерируется один раз (см. скрипт), без фильтров и анимации */
+.grain{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:.08}
+
+/* --- слайд-бренд: закат → ночь --- */
+.dusk::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(0deg,rgba(5,8,20,.72),rgba(5,8,20,0) 60%);pointer-events:none}
+.dusk .ph{transition:opacity 3.4s ease}
+.dusk .night{opacity:0}
+.dusk.dark .night{opacity:1}
+.dusk.dark .day{opacity:0}
+.dusk canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#stars{z-index:1;mix-blend-mode:screen;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 32%,transparent 60%);mask-image:linear-gradient(180deg,#000 0%,#000 32%,transparent 60%)}
+#flies{z-index:3}
+.sun{position:absolute;z-index:1;width:70vmax;height:70vmax;border-radius:50%;pointer-events:none;mix-blend-mode:screen;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(255,214,140,.5) 0%,rgba(255,170,80,.16) 28%,transparent 60%);transition:opacity 2.4s ease}
+.dusk.dark .sun{opacity:0}
+.stage-glow{position:absolute;z-index:1;left:50%;top:42%;width:46%;height:34%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(closest-side,rgba(255,90,70,.4),transparent);opacity:0;transition:opacity 3s ease 1s}
+.dusk.dark .stage-glow{opacity:1}
+.daynight{position:absolute;z-index:8;left:50%;transform:translateX(-50%);top:22px;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18)}
+.daynight button{border:0;background:none;color:#fff;font-family:var(--cond);text-transform:uppercase;font-size:14px;letter-spacing:.04em;padding:6px 14px;border-radius:999px;cursor:pointer;transition:all .35s var(--ease)}
+.daynight button.on{background:#fff;color:var(--ink)}
+.brand-txt{position:absolute;z-index:6;left:50%;bottom:clamp(30px,6vh,60px);transform:translateX(-50%);width:min(820px,80%);text-align:center;color:#fff}
+.hand{display:block;font-family:var(--hand);font-size:clamp(24px,2.4vw,34px);color:var(--warm);margin-bottom:6px;opacity:0;transform:translateY(10px);transition:all 1s var(--ease) .4s}
+.on .hand{opacity:1;transform:none}
+.stamp{display:block;width:max-content;margin:0 auto}
+.s-logo{background:var(--red);color:#fff;padding:14px 38px 12px;font-size:clamp(38px,4.4vw,66px);gap:14px;box-shadow:0 14px 40px rgba(0,0,0,.32);transform:rotate(-6deg) scale(.6);opacity:0;transition:all .9s cubic-bezier(.4,1.6,.5,1) .15s}
+.s-logo i{font-family:var(--hand);font-style:normal;text-transform:none;font-weight:500;font-size:.64em;letter-spacing:0}
+.s-sub{background:var(--cream);color:var(--red);padding:10px 26px;font-size:clamp(18px,2vw,26px);box-shadow:0 12px 34px rgba(0,0,0,.22);transform:rotate(4deg) translate(40px,-6px) scale(.6);opacity:0;transition:all .9s cubic-bezier(.4,1.6,.5,1) .35s}
+.on .s-logo{transform:rotate(-6deg);opacity:1}
+.on .s-sub{transform:rotate(4deg) translate(40px,-6px);opacity:1}
+.lead{margin:20px auto 22px;font-size:17px;line-height:1.5;max-width:560px;opacity:.95}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* --- слайды-события: редакционная подача --- */
+.ev::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(90deg,rgba(6,8,16,.9) 0%,rgba(6,8,16,.62) 38%,rgba(6,8,16,.08) 70%),linear-gradient(0deg,rgba(6,8,16,.5),transparent 40%)}
+.ev .body{position:absolute;z-index:5;left:clamp(96px,9vw,140px);bottom:clamp(36px,8vh,76px);width:min(560px,48%);color:#fff}
+.date{display:flex;align-items:flex-end;gap:14px;margin-bottom:18px}
+.date b{font-family:var(--cond);font-weight:600;font-size:clamp(76px,8vw,120px);line-height:.78;letter-spacing:-.01em}
+.date span{font-family:var(--cond);text-transform:uppercase;font-size:20px;line-height:1.15;letter-spacing:.04em;padding-bottom:4px}
+.date span em{display:block;font-style:normal;color:rgba(255,255,255,.66);font-size:16px}
+.tag{background:var(--red);color:#fff;padding:6px 16px;font-size:15px;transform:rotate(-3deg);margin-bottom:14px}
+.ev h2{font-family:var(--cond);text-transform:uppercase;font-weight:600;font-size:clamp(30px,3.3vw,52px);line-height:1;margin-bottom:14px;text-wrap:balance}
+.ev p{font-size:16px;line-height:1.5;color:rgba(255,255,255,.82);margin-bottom:24px;max-width:460px}
+.ev .body>*{opacity:0;transform:translateY(18px);transition:all .8s var(--ease)}
+.ev.on .body>*{opacity:1;transform:none}
+.ev.on .body>*:nth-child(2){transition-delay:.08s}.ev.on .body>*:nth-child(3){transition-delay:.16s}
+.ev.on .body>*:nth-child(4){transition-delay:.24s}.ev.on .body>*:nth-child(5){transition-delay:.32s}
+
+/* фирменные полукруги — баннер как билет */
+.circles{position:absolute;top:0;bottom:0;z-index:9;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.circles.l{left:0;transform:translateX(-50%)}.circles.r{right:0;transform:translateX(50%)}
+.circles i{display:block;width:clamp(96px,calc((100vh - 210px)/4.4),164px);aspect-ratio:1;border-radius:50%;background:var(--page);transform:scale(0);transition:transform .9s cubic-bezier(.5,1.6,.4,1)}
+.ready .circles i{transform:scale(1)}
+
+/* «далее» — превью следующих событий, как в Яндекс Афише */
+.next{position:absolute;z-index:8;right:clamp(96px,9vw,140px);bottom:clamp(36px,8vh,76px);display:flex;gap:10px;transition:opacity .6s ease,transform .6s var(--ease)}
+.is-brand .next{opacity:0;transform:translateY(24px);pointer-events:none}
+.nx{width:178px;padding:8px;border-radius:16px;background:rgba(10,12,22,.42);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);color:#fff;
+  cursor:pointer;text-align:left;transition:transform .35s var(--ease),background .3s}
+.nx:hover{transform:translateY(-4px);background:rgba(10,12,22,.6)}
+.nx img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px}
+.nx b{display:block;font-size:13px;font-weight:600;line-height:1.25;margin:8px 4px 2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nx span{display:block;font-size:12px;color:rgba(255,255,255,.64);margin:0 4px 2px}
+.prog{position:absolute;z-index:9;left:0;bottom:0;height:3px;background:var(--red);width:0}
+.prog.run{transition:width linear}
+
+/* под баннером */
+.ctrl{display:flex;align-items:center;gap:16px;margin-top:16px;min-height:44px}
+.dots{display:flex;gap:8px;flex:1;justify-content:center}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;background:#d9d9d9;cursor:pointer;transition:all .35s var(--ease);padding:0}
+.dots button.on{width:34px;border-radius:6px;background:var(--red)}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1.5px solid #111;background:transparent;font-size:18px;cursor:pointer;transition:all .2s}
+.arrows button:hover{background:var(--red);border-color:var(--red);color:#fff}
+.sub{display:flex;align-items:center;gap:8px}
+.sub label{font-family:var(--cond);text-transform:uppercase;font-size:15px;margin-right:6px;white-space:nowrap}
+.sub input{width:220px;height:44px;border-radius:999px;border:1.5px solid #cfd0ce;background:var(--white);padding:0 18px;font:15px var(--text);outline:none;transition:border-color .2s}
+.sub input:focus{border-color:var(--red)}
+.sub .btn-red{height:44px;padding:0 20px;font-size:16px}
+
+/* ближайшие события */
+.recs-h{display:flex;align-items:baseline;justify-content:space-between;padding:34px var(--g) 16px}
+.recs-h h3{font-family:var(--cond);text-transform:uppercase;font-weight:600;font-size:30px}
+.recs-h h3 i{font-family:var(--hand);font-style:normal;text-transform:none;font-weight:500;color:var(--red);font-size:.8em;margin-left:10px}
+.recs-h a{font-size:14px;color:var(--muted)}.recs-h a:hover{color:var(--red)}
+.recs{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--g);padding:6px var(--g) 40px;scrollbar-width:none}
+.recs::-webkit-scrollbar{display:none}
+.card{flex:0 0 210px;scroll-snap-align:start}
+.card .ph{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--grey);transition:transform .45s var(--ease),box-shadow .45s}
+.card:hover .ph{transform:translateY(-6px);box-shadow:0 18px 30px rgba(0,0,0,.16)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.card:hover img{transform:scale(1.08)}
+.card .d{position:absolute;left:50%;bottom:12px;transform:translateX(-50%) rotate(-4deg);background:var(--red);color:#fff;padding:4px 12px;font-size:14px;transition:transform .45s var(--ease)}
+.card:hover .d{transform:translateX(-50%) rotate(3deg) scale(1.06)}
+.card b{display:block;margin-top:14px;font-size:15px;font-weight:600;line-height:1.3;text-align:center;text-wrap:balance}
+.card span{display:block;font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.demo{position:fixed;left:12px;bottom:12px;z-index:50;font-size:11px;color:#999;background:var(--white);padding:4px 8px;border-radius:6px}
+
+@media (max-width:1180px){ .next .nx:nth-child(3){display:none} }
+@media (max-width:980px){ nav{display:none} .sub label{display:none} .next{display:none} .ev .body{width:70%} }
+@media (max-width:720px){
+  .hdr-sub{display:none}
+  .banner{height:74vh;min-height:540px;border-radius:24px}
+  .circles{display:none}
+  .brand-txt{width:90%}
+  .s-sub,.on .s-sub{transform:rotate(4deg) translate(14px,-6px)}
+  .ev::after{background:linear-gradient(0deg,rgba(6,8,16,.94) 0%,rgba(6,8,16,.55) 55%,rgba(6,8,16,.1) 100%)}
+  .ev .body{left:22px;right:22px;width:auto;bottom:30px}
+  .date b{font-size:72px}
+  .ev p{display:none}
+  .ctrl{flex-wrap:wrap}
+  .arrows{display:none}
+  .sub{width:100%;order:3}.sub input{flex:1;width:auto;min-width:0}
+  .card{flex-basis:150px}
+  .daynight{top:14px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0s!important}}
+</style>
+<style>
+/* раздел «Как добраться» */
+#way .wt .num{background:none!important;padding:0!important;border-radius:0!important;box-shadow:none!important;width:auto!important;height:auto!important;display:block!important}
+#way .wt .hand{opacity:1!important;animation:none!important;transform:none!important;display:block}
+#way .card,#way .steps li,#way .steps li>span{text-align:left!important}
+#way .steps b{display:inline!important;font:inherit!important;font-weight:600!important;color:inherit!important;margin:0!important}
+#way svg.map{padding:0!important;border:0!important;background:#fff!important}
+
+#way{--coral:#DA6150;--coralD:#B8473A;--cream:#CFE1F4;--ink:#2B2019;--muted:#7A6A5C;--line:#E6D6BE;
+ --cond:'Mayak','Oswald','Arial Narrow',sans-serif;--text:'Inter',Arial,sans-serif;--hand:'Caveat','Segoe Script',cursive;
+ --g:clamp(16px,4vw,56px);--ease:cubic-bezier(.6,0,.2,1)}
+
+#way{position:relative;min-height:100vh;padding:clamp(60px,9vh,110px) var(--g);overflow:hidden;
+ display:grid;grid-template-columns:minmax(260px,.8fr) minmax(420px,1.6fr) minmax(260px,320px);gap:clamp(16px,2.5vw,40px);align-items:center}
+#way::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.2;mix-blend-mode:multiply;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .3 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+#way /* текст */
+.wt{position:relative;z-index:3}
+#way .wt .num{font:500 15px var(--text);color:var(--muted);letter-spacing:.08em}
+#way .wt h2{font:600 clamp(48px,5.2vw,96px)/.88 var(--cond);text-transform:uppercase;color:var(--coral);margin-top:18px;letter-spacing:-.01em}
+#way .wt .hand{font:500 clamp(24px,2.1vw,34px)/1.15 var(--hand);color:var(--ink);margin-top:18px}
+#way .wt p{max-width:340px;margin-top:16px;font-size:15px;line-height:1.6;color:#4a3d33}
+#way .wt .addr{margin-top:22px;padding-top:18px;border-top:1.5px dashed var(--line);font-size:14px;line-height:1.55;color:#4a3d33;max-width:340px}
+#way .wt .addr b{display:block;font:600 16px var(--cond);text-transform:uppercase;letter-spacing:.03em;color:var(--ink);margin-bottom:4px}
+#way .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+#way .pill{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;font:600 15px var(--cond);text-transform:uppercase;letter-spacing:.04em;text-decoration:none;transition:transform .3s var(--ease),background .3s}
+#way .pill.red{background:var(--coral);color:#fff}#way .pill.red:hover{background:var(--coralD);transform:translateY(-2px)}
+#way .pill.line{border:1.5px solid var(--ink);color:var(--ink)}#way .pill.line:hover{background:var(--ink);color:var(--cream)}
+
+#way /* карта в перспективе */
+.stage{position:relative;height:min(78vh,760px);perspective:1500px;perspective-origin:50% 20%}
+#way .plane{position:absolute;left:50%;top:50%;width:min(100%,620px);aspect-ratio:586/673;transform-style:preserve-3d;
+ transform:translate(-50%,-52%) rotateX(0) rotateZ(0) scale(.86);transition:transform 1.8s var(--ease)}
+#way.in .plane{transform:translate(-50%,-44%) rotateX(var(--rx,50deg)) rotateZ(var(--rz,-16deg)) scale(.98)}
+#way .plane.drag{transition:none}
+#way .stage{cursor:grab;touch-action:pan-y;user-select:none}#way .plane{touch-action:none}#way .stage.grabbing{cursor:grabbing}
+#way .hint{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:8px;background:rgba(255,251,243,.92);border-radius:999px;padding:8px 16px;font:600 13px var(--cond);text-transform:uppercase;letter-spacing:.05em;color:var(--ink);box-shadow:0 10px 24px -14px rgba(90,40,10,.45);pointer-events:none;transition:opacity .4s}
+#way .hint svg{width:16px;height:16px;color:var(--coral)}#way .stage.used .hint{opacity:0}
+#way .plane svg.map{position:absolute;inset:0;width:100%;height:100%;display:block;background:#fff;border-radius:22px;overflow:hidden;
+ box-shadow:0 60px 80px -40px rgba(90,50,20,.35),0 0 0 1px rgba(90,60,30,.06)}
+#way .route{fill:none;stroke:#E7A096;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+#way [data-route-line].active .route{stroke:#DA6150;stroke-width:6;opacity:1}
+#way .route-bg{fill:none;stroke:#fff;stroke-width:11;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+#way .walker{opacity:1}
+.map-start{fill:#fff;stroke:#DA6150;stroke-width:2.5;opacity:.75}.map-start.active{fill:#DA6150;stroke:#fff;stroke-width:3;opacity:1}
+#way .ring{fill:none;stroke:var(--coral);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center;animation:wayring 2.4s ease-out infinite}
+#way.in .ring{opacity:1}
+@keyframes wayring{from{transform:scale(.4);opacity:.9}to{transform:scale(2.6);opacity:0}}
+
+#way /* метки стоят вертикально над картой */
+.pin{position:absolute;transform-style:preserve-3d;transform:translate(-50%,-100%) rotateZ(calc(-1 * var(--rz,-16deg))) rotateX(calc(-1 * var(--rx,50deg)));transform-origin:50% 100%;
+ opacity:0;transition:opacity .6s;pointer-events:none}
+#way.in .pin{opacity:1}#way.in .pin.p1{transition-delay:1.4s}#way.in .pin.p2{transition-delay:3.6s}
+#way .pin span{display:flex;align-items:center;gap:8px;white-space:nowrap;background:#fff;color:var(--ink);border-radius:14px;padding:8px 14px 8px 10px;
+ font:600 15px var(--cond);text-transform:uppercase;letter-spacing:.03em;box-shadow:0 14px 26px -12px rgba(90,40,10,.4);position:relative}
+#way .pin span::after{content:"";position:absolute;left:50%;bottom:-7px;width:14px;height:14px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:2px}
+#way .pin span{margin-bottom:var(--stem,26px)}
+#way .pin::before{content:"";position:absolute;left:50%;bottom:0;width:2px;height:var(--stem,26px);background:var(--ink);opacity:.55;transform:translateX(-50%)}
+#way .pin.p2{--stem:70px}
+#way .pin.p2::before{background:var(--coral);opacity:1}
+#way .pin.p2 span{background:var(--coral);color:#fff}#way .pin.p2 span::after{background:var(--coral)}
+#way .pin.p1[data-pin-route="cleverLower"] span{left:52px;top:8px}
+#way .pin.p1[data-pin-route="cleverLower"] span::after{left:calc(50% - 52px)}
+#way .pin i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--coral);color:#fff}
+#way .pin.p2 i{background:#fff;color:var(--coral)}
+#way .pin svg{width:16px;height:16px}
+
+#way /* карточка шагов */
+.side{display:flex;flex-direction:column;gap:16px}
+#way .card{background:var(--white);border-radius:22px;padding:22px 22px 18px;box-shadow:0 24px 50px -30px rgba(90,50,20,.45);border:1px solid #F0E3CF}
+#way .tabs{display:flex;gap:6px;margin-bottom:18px;background:#F4E8D6;border-radius:999px;padding:4px}
+#way .tabs button{flex:1;border:0;background:transparent;border-radius:999px;padding:8px 6px;font:600 13px var(--cond);text-transform:uppercase;letter-spacing:.03em;color:var(--muted);cursor:pointer}
+#way .tabs button.on{background:#fff;color:var(--ink);box-shadow:0 4px 10px -6px rgba(0,0,0,.3)}
+#way .steps{list-style:none;display:flex;flex-direction:column}
+#way .steps li{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:center;font-size:14.5px;line-height:1.35;position:relative;padding-bottom:22px}
+#way .steps li:not(:last-child)::after{content:"";position:absolute;left:18px;top:40px;bottom:4px;border-left:2px dotted var(--coral);opacity:.6}
+#way .steps li:last-child{padding-bottom:0}
+#way .steps .ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#FBE6DF;color:var(--coral)}
+#way .steps li:last-child .ic{background:var(--coral);color:#fff}
+#way .steps .ic svg{width:19px;height:19px}
+#way .steps b{font-weight:600}
+#way .time{display:flex;align-items:center;gap:12px;margin-top:18px;padding-top:16px;border-top:1.5px dashed var(--line)}
+#way .time strong{font:600 30px/1 var(--cond);color:var(--ink)}
+#way .time small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+#way .time svg{width:30px;height:30px;color:var(--coral)}
+#way .mini{padding:12px;position:relative;cursor:zoom-in;transition:transform .3s var(--ease),box-shadow .3s}
+#way .mini:hover{transform:translateY(-3px);box-shadow:0 30px 50px -28px rgba(90,50,20,.55)}
+#way .mini .open{position:absolute;right:20px;top:18px;display:flex;align-items:center;gap:6px;background:var(--coral);color:#fff;border-radius:999px;padding:6px 12px;font:600 12px var(--cond);text-transform:uppercase;letter-spacing:.05em}
+#way .mini .open svg{width:13px;height:13px}
+#mapModal{position:fixed;inset:0;z-index:200;background:rgba(43,32,25,.55);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:3vh 3vw}
+#mapModal.mm-open{display:flex;animation:mmIn .35s ease}@keyframes mmIn{from{opacity:0}}
+#mapModal .box{position:relative;width:min(1100px,100%);height:100%;background:var(--page);border-radius:24px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}
+#mapModal .vp{position:absolute;inset:0;overflow:hidden;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}#mapModal .vp.grabbing{cursor:grabbing}
+#mapModal .mz{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#mapModal .mz svg{display:block}
+#mapModal .bar{position:absolute;left:20px;top:18px;z-index:2;display:flex;gap:10px;align-items:center;font:600 22px var(--cond);text-transform:uppercase;color:var(--ink)}
+#mapModal .bar small{font:500 13px var(--text);text-transform:none;color:#7A6A5C}
+#mapModal .ctl{position:absolute;right:18px;top:16px;z-index:2;display:flex;flex-direction:column;gap:8px}
+#mapModal .ctl button{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--ink);font:600 22px/1 var(--text);cursor:pointer;box-shadow:0 8px 20px -10px rgba(0,0,0,.4)}#mapModal .ctl button.x{background:var(--coral);color:#fff}
+#way .mini svg{display:block;width:100%;height:auto;border-radius:14px}
+#way .mini .lbl{position:absolute;left:24px;top:22px;font:600 12px var(--cond);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+#way .mini .n{position:absolute;right:24px;bottom:22px;font:600 12px var(--cond);color:var(--muted)}
+
+@media (max-width:1100px){
+ #way{grid-template-columns:1fr;gap:28px}
+ #way .stage{height:min(92vw,620px)}
+ #way .side{flex-direction:row;flex-wrap:wrap}#way .side .card{flex:1 1 280px}
+}
+@media (prefers-reduced-motion:reduce){#way .plane,#way .route,#way .route-bg,#way .walker,#way .pin{transition:none}#way .ring{animation:none}}
+
+#way{background:var(--page);box-sizing:border-box}#way *{box-sizing:border-box}
+#way h2,#way p,#way ol{margin:0;padding:0}
+</style>
+<style>
+/* подвал: вход в театр */
+.gatewall{position:relative;width:100%;height:max(280px,calc(100vw * 470 / 1600));margin-top:80px;background:var(--page);overflow:hidden}
+.gatewall::before{content:"";position:absolute;inset:0 0 auto;height:40%;background:linear-gradient(var(--page),var(--page))}
+.gw-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gw-wheel{animation:gwspin 60s linear infinite}
+@keyframes gwspin{to{transform:rotate(360deg)}}
+.gw-trees .lf{transform-box:fill-box;transform-origin:50% 100%;animation:gwsw 7s ease-in-out infinite alternate}
+.gw-trees .lf:nth-child(3n){animation-duration:9s;animation-delay:-3s}.gw-trees .lf:nth-child(4n){animation-delay:-5s}
+@keyframes gwsw{to{transform:rotate(2deg) translateX(1.5px)}}
+.gc{fill:#FBF9F4;transition:fill .35s var(--ease,ease) var(--d),transform .5s var(--ease,ease) var(--d);transform-box:fill-box;transform-origin:center}
+.gw-gate{cursor:pointer}.gw-gate:hover .gc,.gw-gate:focus .gc{fill:#F2B45A;transform:scale(.86)}
+.gw-sign{transform-box:fill-box;transform-origin:50% 100%;animation:gwsign 2.6s ease-in-out infinite}
+@keyframes gwsign{50%{transform:translateY(-6px)}}
+.gw-gate:hover .gw-sign{animation-play-state:paused}
+footer{margin-top:0!important;border-radius:0!important;background:var(--grey)!important;color:#5A4636!important;padding-top:40px!important}
+footer .ft-top h4{color:#DA6150!important}
+footer .ft-top a{color:#4A3A2E}footer .ft-top a:hover{color:#DA6150}
+footer .ft-brand img{filter:none!important}
+footer .ft-brand p{color:#5A4636}
+footer .ft-brand .soc a{border-color:#CDBFA9!important;color:#4A3A2E}
+footer .ft-brand .soc a:hover{border-color:#DA6150!important;background:#DA6150;color:#fff}
+footer .ft-big{display:none!important}
+.gatewall{margin-bottom:-2px}
+footer{position:relative}
+footer .ft-bot{border-top-color:#D4C7B3!important;color:#8A7864!important}
+footer .ft-bot a{color:#8A7864}
+/* узор из кругов (как на воротах) */
+.ring-row{height:28px;background:radial-gradient(circle,#FBF9F4 0 11px,transparent 12px) 0 50%/32px 28px repeat-x;opacity:.9}
+footer .ring-row{margin:-56px calc(-1*var(--g)) 40px;background-color:var(--grey);background-image:radial-gradient(circle,#C9563F 0 9px,transparent 10px);background-size:30px 28px}
+@media (prefers-reduced-motion:reduce){.gw-trees .lf,.gw-sign,.gw-wheel{animation:none}}
+</style>
+<style>
+/* п.2 Владимир: крупнее театр (обрезка), кнопки по левому краю */
+@media (min-width:901px){
+ .tilt{scale:1.45;transform-origin:60% 60%}
+}
+.sh-txt .row{justify-content:flex-start}
+#stageHero .tag-now{display:none!important}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <a class="logo" href="#gl" aria-label="Летний театр — на первый экран"><img src="img/Group 1143.png" alt="Летний театр"></a>
+  <nav class="nav-main" aria-label="Главное меню"><a href="#full">Афиша</a><a href="about.html">О театре</a><a href="#visitors">Зрителям</a><a href="organizers.html">Организаторам</a><a href="news.html">Новости</a></nav>
+  <div class="hdr-cta"><button class="pill btn-line hdr-sub" type="button" data-subscribe-open>Подписаться</button><a class="pill btn-red hdr-buy" href="#full">Купить билет</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mnu" aria-label="Открыть меню"><i></i><i></i><i></i></button></div>
+  <div class="mnu" id="mnu" hidden>
+    <div class="mnu-col mnu-desktop">
+      <a href="tickets.html">Как купить билет</a>
+      <a href="certificates.html">Сертификаты</a>
+      <a href="#fGenre" data-promo-link>Акции</a>
+      <a href="faq.html">Вопрос / ответ</a>
+      <a href="news.html">Новости</a>
+      <a href="#contacts">Контакты</a>
+    </div>
+    <div class="mnu-col mnu-desktop mnu-foot"><a href="https://xn--e1agfrc5b.xn--p1ai/" target="_blank" rel="noopener">Сайт парка ↗</a></div>
+    <div class="mnu-col mnu-mobile">
+      <a href="#full">Афиша</a>
+      <a href="about.html">О театре</a>
+      <a href="certificates.html">Сертификаты</a>
+      <a href="#fGenre" data-promo-link>Акции</a>
+      <a href="faq.html">Вопрос / ответ</a>
+      <a href="#visitors">Зрителям</a>
+      <a href="news.html">Новости</a>
+      <div class="mnu-mobile-small"><a href="organizers.html">Организаторам</a><a href="#contacts">Контакты</a></div>
+      <div class="mnu-social"><a href="https://vk.com/letnyiteatr" target="_blank" rel="noopener" aria-label="ВКонтакте">ВКонтакте ↗</a><a href="https://t.me/letnyiteatr" target="_blank" rel="noopener" aria-label="Телеграм">Телеграм ↗</a></div>
+      <button class="pill btn-red mnu-subscribe" type="button" data-subscribe-open>Подписаться на анонсы</button>
+    </div>
+  </div>
+</header>
+<style>
+#hdr{position:sticky}
+#hdr .hdr-buy .m{display:none}
+.burger{width:48px;height:48px;border-radius:50%;border:1.5px solid #2B2019;background:transparent;display:grid;place-content:center;gap:5px;cursor:pointer;transition:background .25s}
+.burger i{display:block;width:18px;height:2px;border-radius:2px;background:#2B2019;transition:transform .3s var(--ease),opacity .2s}
+.burger:hover{background:#2B2019}.burger:hover i{background:var(--page)}
+.burger[aria-expanded="true"] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] i:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mnu{position:absolute;right:var(--g);top:calc(100% + 6px);z-index:60;display:flex;gap:40px;background:var(--white);border-radius:22px;padding:26px 30px;
+ box-shadow:0 30px 60px -24px rgba(60,30,10,.45);border:1px solid #F0E3CF;animation:mnuIn .25s ease}
+.mnu[hidden]{display:none}
+@keyframes mnuIn{from{opacity:0;transform:translateY(-6px)}}
+.mnu-col{display:flex;flex-direction:column;gap:12px;min-width:170px}
+.mnu a{font-size:16px;color:#2B2019;text-decoration:none;transition:color .2s}.mnu a:hover{color:var(--coral)}
+.mnu-h{font:600 13px var(--cond);text-transform:uppercase;letter-spacing:.08em;color:#8A7864}
+.mnu .only-m{display:none}
+@media (max-width:900px){
+ #hdr .nav-main,#hdr .hdr-sub{display:none}
+ #hdr .hdr-buy .d{display:none}#hdr .hdr-buy .m{display:inline}
+ .mnu{left:12px;right:12px;flex-direction:column;gap:18px;max-height:calc(100vh - 100px);overflow:auto}
+ .mnu .only-m{display:flex}.mnu a.only-m{display:block}
+ .mnu-col{min-width:0}
+}
+@media (max-width:900px){
+ #hdr{gap:10px;padding-top:12px;padding-bottom:12px}
+ #hdr .logo img{height:22px;width:auto}
+ #hdr .hdr-cta{gap:8px}
+ #hdr .hdr-buy{height:40px;padding:0 14px;font-size:13px;white-space:nowrap}
+ #hdr .burger{width:40px;height:40px;flex:0 0 40px}
+ .sh-in{padding-top:96px!important}
+}
+[hidden]{display:none!important}
+</style>
+<script>
+(()=>{const b=document.getElementById('burger'),m=document.getElementById('mnu');
+ const set=o=>{m.hidden=!o;b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Закрыть меню':'Открыть меню')};
+ b.addEventListener('click',e=>{e.stopPropagation();set(m.hidden)});
+ m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+ document.addEventListener('click',e=>{if(!m.hidden&&!m.contains(e.target))set(false)});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});
+})();
+</script>
+
+<!-- ===== Первый экран: плоская мультяшная тумба на белом ===== -->
+<style>
+.fh{background:#fff;min-height:calc(100vh - 66px);padding-bottom:0!important;display:grid;grid-template-columns:1fr auto;align-items:center;gap:clamp(24px,6vw,110px);
+  padding:clamp(28px,5vw,72px) var(--g);max-width:1320px;margin:0 auto}
+.fh-wrap{background:var(--page);overflow:clip visible}
+html,body{overflow-x:clip}
+.fh-txt h1{font:400 clamp(64px,10vw,150px)/.86 var(--cond);text-transform:uppercase;color:var(--coral);letter-spacing:-.01em}
+.fh-txt .sub{font:500 clamp(24px,2.4vw,34px)/1.1 var(--hand);color:var(--ink);margin:18px 0 0}
+.fh-now{margin-top:clamp(28px,4vw,52px);max-width:460px}
+.fh-now small{font:500 26px var(--hand);color:var(--muted)}
+.fh-now b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font:400 clamp(26px,2.4vw,36px)/1 var(--cond);text-transform:uppercase;margin-top:6px;min-height:2em}
+.fh-now span{display:inline-block;margin-top:12px;border:2px solid var(--coral);color:var(--coral);border-radius:999px;padding:6px 16px;
+  font:400 20px var(--cond);text-transform:uppercase;transform:rotate(-3deg)}
+.fh-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.fh-nav{display:flex;gap:8px;margin-top:22px}
+.fh-nav button{width:12px;height:12px;border-radius:50%;border:0;background:var(--grey);cursor:pointer;padding:0}
+.fh-nav button.on{background:var(--coral)}
+
+/* тумба: только плоские формы, без контуров и теней-градиентов */
+.tb{position:relative;width:300px;display:flex;flex-direction:column;align-items:center;transform-origin:50% 100%;cursor:pointer}
+.tb.boing{animation:boing .55s var(--ease)}
+.tb:hover{animation:wig .5s ease-in-out}
+@keyframes boing{30%{transform:scale(1.04,.95)}60%{transform:scale(.98,1.03)}100%{transform:none}}
+@keyframes wig{25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
+.tb-ball{width:26px;height:26px;border-radius:50%;background:var(--coral)}
+.tb-stick{width:8px;height:22px;background:var(--ink)}
+.tb-dome{position:relative;width:290px;height:104px;background:var(--coral);border-radius:145px 145px 14px 14px/104px 104px 14px 14px;overflow:hidden}
+.tb-dome::after{content:"";position:absolute;left:40px;top:22px;width:46px;height:60px;border-radius:50%;background:#fff;opacity:.22;transform:rotate(-24deg)}
+.tb-band{width:272px;height:58px;background:var(--cream);display:flex;align-items:center;justify-content:center;
+  background-image:linear-gradient(90deg,rgba(0,0,0,.06) 0 9%,transparent 9% 91%,rgba(0,0,0,.1) 91%)}
+.tb-band img{height:30px}
+.tb-rim{width:292px;height:16px;border-radius:8px;background:var(--coral)}
+.tb-body{position:relative;width:252px;height:430px;background:var(--cream);
+  background-image:linear-gradient(90deg,rgba(0,0,0,.06) 0 9%,transparent 9% 91%,rgba(0,0,0,.1) 91%)}
+.tb-win{position:absolute;left:26px;right:26px;top:20px;bottom:20px;overflow:hidden;border-radius:10px}
+.tb-strip{display:flex;height:100%;transition:transform .8s var(--ease)}
+.pst{flex:0 0 100%;height:100%;background:var(--coral);color:var(--cream);display:flex;flex-direction:column}
+.pst img{width:100%;height:58%;object-fit:cover;display:block}
+.pst b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font:400 23px/1 var(--cond);text-transform:uppercase;margin:14px 14px 0}
+.pst i{font:500 22px/1 var(--hand);font-style:normal;color:#fff;padding:6px 14px 0}
+.pst em{margin:auto auto 16px;font:400 18px var(--cond);text-transform:uppercase;font-style:normal;border:2px solid var(--cream);border-radius:999px;padding:5px 16px;transform:rotate(-4deg)}
+.tb-base{width:286px;height:44px;background:var(--coral);border-radius:14px 14px 4px 4px}
+.tb-shadow{width:340px;height:22px;border-radius:50%;background:#000;opacity:.07;margin-top:-6px}
+.tb-note{position:absolute;right:-118px;top:300px;font:500 26px/1 var(--hand);color:var(--muted);transform:rotate(6deg);width:120px}
+.tb-note::before{content:"←";display:block;font-size:34px;color:var(--coral)}
+
+.tb-arr{position:absolute;top:50%;width:54px;height:54px;margin-top:-27px;border-radius:50%;border:0;background:var(--coral);color:var(--cream);
+  font:400 28px/1 var(--cond);cursor:pointer;z-index:2;transition:transform .2s var(--ease)}
+.tb-arr.l{left:-30px}.tb-arr.r{right:-30px}
+.tb-arr:hover{transform:scale(1.12)}.tb-arr:active{transform:scale(.92)}
+.tb-arr:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.tb-win{touch-action:pan-y;cursor:grab}.tb-win.drag{cursor:grabbing}.tb-win.drag .tb-strip{transition:none}
+/* сцена вокруг тумбы */
+.fh-art{position:relative;width:640px;height:760px;display:flex;align-items:flex-end;justify-content:center}
+.fh-art .scene{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fh-art .tb{transform:scale(.86);margin-bottom:6px}
+.fh-art .tb.boing{animation:boing86 .55s var(--ease)}
+.fh-art .tb:hover{animation:wig86 .5s ease-in-out}
+@keyframes boing86{0%,100%{transform:scale(.86)}30%{transform:scale(.9,.82)}60%{transform:scale(.84,.89)}}
+@keyframes wig86{0%,100%{transform:scale(.86)}25%{transform:scale(.86) rotate(-1.5deg)}75%{transform:scale(.86) rotate(1.5deg)}}
+.tb-note{right:-96px;top:340px}
+.scene .cl1{animation:drift 14s ease-in-out infinite alternate}.scene .cl2{animation:drift 11s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translateX(24px)}}
+.scene .tw{transform-box:fill-box;transform-origin:center;animation:tw 2.4s ease-in-out infinite}.scene .d2{animation-delay:.8s}.scene .d3{animation-delay:1.6s}
+@keyframes tw{50%{transform:scale(.6) rotate(20deg)}}
+.scene .fsun{transform-box:fill-box;transform-origin:center;animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.scene .birds{animation:fly 6s ease-in-out infinite alternate}@keyframes fly{to{transform:translate(18px,-8px)}}
+.fall{position:absolute;width:28px;height:18px;top:0;animation:fall 9s linear infinite;opacity:0}
+.f1{left:60px;animation-delay:0s}.f2{left:160px;animation-delay:3s}.f3{left:560px;animation-delay:6s}
+@keyframes fall{0%{opacity:0;transform:translate(0,280px) rotate(0)}10%{opacity:1}100%{opacity:0;transform:translate(60px,700px) rotate(540deg)}}
+
+@media (max-width:860px){
+  .fh-art{width:min(100%,420px);height:auto;aspect-ratio:640/760}
+  .fh-art .tb,.fh-art .tb.boing,.fh-art .tb:hover{animation:none;transform:scale(.56);transform-origin:50% 100%;margin:0}
+  .fh{grid-template-columns:1fr;justify-items:center;text-align:center;min-height:0;padding-top:24px}
+  .fh-art{order:-1}
+  .tb{transform:scale(.78);margin:-60px 0 -70px}.tb.boing{animation:none}
+  .tb-note{display:none}
+  .fh-now{margin-left:auto;margin-right:auto}.fh-btns,.fh-nav{justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.tb-strip{transition:none}.tb.boing,.tb:hover{animation:none}}
+</style>
+<div class="fh-wrap">
+<!-- ===== вариант 3: «Сцена под коралловой крышей» — светлый, без ночи ===== -->
+<!-- ===== Первый экран: галерея ближайших событий (вместо иллюстрации сцены) ===== -->
+<style>
+.gl{position:relative;margin:2px var(--g) 0;height:clamp(440px,46vw,700px);border-radius:32px;overflow:hidden;isolation:isolate;background:#1d1611;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+.gl-ph{position:absolute;inset:0;z-index:-2}
+/* фото на весь баннер, спокойный наезд — без тяжёлого крупного плана */
+.gl-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:0;transition:opacity 1.1s ease}
+.gl-ph img.on{opacity:1}
+@keyframes glkb{from{transform:scale(1.01)}to{transform:scale(1.05)}}
+.gl-shade{position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+  linear-gradient(180deg,rgba(20,12,8,.25) 0%,rgba(20,12,8,0) 30%,rgba(20,12,8,.15) 50%,rgba(20,12,8,.82) 100%),
+  linear-gradient(90deg,rgba(20,12,8,.55) 0%,rgba(20,12,8,0) 62%)}
+.gl-in{padding:0 clamp(22px,4vw,60px) clamp(26px,4vw,54px);max-width:min(980px,78%)}
+.gl-k{font:500 clamp(24px,2.2vw,32px)/1 var(--hand);color:var(--warm);margin-bottom:10px}
+.gl-t{font:400 clamp(44px,6.2vw,104px)/.9 var(--cond);text-transform:uppercase;letter-spacing:-.005em;text-wrap:balance;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;text-shadow:0 4px 30px rgba(0,0,0,.3)}
+.gl-m{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.gl-m span{padding:7px 15px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:600 15px var(--text)}
+.gl-m .d{background:var(--coral)}
+.gl-x{margin-top:14px;max-width:56ch;font:400 16px/1.45 var(--text);color:rgba(255,255,255,.85);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.gl .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.gl .btn-red{font-size:20px;padding:15px 34px}
+.gl-in>*{transition:opacity .45s ease,transform .45s var(--ease)}
+.gl.swap .gl-in>.gl-t,.gl.swap .gl-in>.gl-m,.gl.swap .gl-in>.gl-x{opacity:0;transform:translateY(14px)}
+.gl-arr{position:absolute;right:clamp(18px,3vw,44px);bottom:clamp(26px,4vw,54px);display:flex;gap:10px}
+.gl-arr button{width:54px;height:54px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:22px;cursor:pointer;transition:background .2s}
+.gl-arr button:hover{background:rgba(255,255,255,.28)}
+.gl-cnt{position:absolute;right:clamp(18px,3vw,44px);top:clamp(18px,2.4vw,30px);font:400 18px var(--cond);letter-spacing:.06em;color:rgba(255,255,255,.8)}
+.gl-cnt b{color:#fff;font-weight:400;font-size:26px}
+/* лента дат */
+.gl-rib{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:16px var(--g) 6px;scroll-padding:0 var(--g)}
+.gl-rib::-webkit-scrollbar{display:none}
+.rb{position:relative;flex:none;scroll-snap-align:start;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;width:250px;padding:10px 16px 12px 10px;
+  border-radius:18px;border:0;background:var(--white);box-shadow:inset 0 0 0 1px rgba(43,32,25,.08);text-align:left;cursor:pointer;overflow:hidden;transition:background .3s,color .3s,transform .3s var(--ease)}
+.rb:hover{transform:translateY(-2px)}
+.rb.on{background:var(--coral);color:#fff;box-shadow:none}
+.rb-d{grid-row:span 2;width:54px;text-align:center;line-height:1;font-family:var(--cond);text-transform:uppercase}
+.rb-d b{display:block;font-weight:400;font-size:34px;color:var(--coral)}
+.rb.on .rb-d b{color:#fff}
+.rb-d small{display:block;margin-top:3px;font-size:12px;letter-spacing:.05em;opacity:.7}
+.rb-t{font:600 15px/1.15 var(--cond);text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rb-m{font-size:12px;opacity:.65}
+.rb-p{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
+.rb.on .rb-p{animation:rbp var(--dur,7s) linear forwards}
+.gl-wrap.paused .rb.on .rb-p{animation-play-state:paused}
+@keyframes rbp{to{transform:scaleX(1)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){
+  .gl{height:min(74svh,640px);min-height:460px;border-radius:24px;margin:0 12px}
+  .gl-ph img{object-position:50% 28%}
+  .gl-in{max-width:100%;padding:0 20px 24px}
+  .gl-x{display:none}
+  .gl-arr,.gl .btn-glass{display:none}
+  .gl .row .btn-red{width:100%}
+  .gl-m span{font-size:13px;padding:6px 12px}
+  .gl-rib{padding:12px 12px 4px;scroll-padding:0 12px;gap:8px}
+  .rb{width:210px}
+}
+@media (prefers-reduced-motion:reduce){.gl-ph img.on{animation:none}}
+</style>
+<div class="gl-wrap" id="glWrap">
+<section class="gl hero-design" id="gl" aria-labelledby="heroTitle">
+  <div class="hero-media"><picture><source media="(max-width:720px)" srcset="img/design/hero-theatre-mobile.webp"><img src="img/design/hero-theatre-4k.webp" alt="Иллюстрация Летнего театра: музыканты на сцене и зрители на скамейках" fetchpriority="high" width="2560" height="1440"></picture></div>
+  <div class="hero-copy">
+    <p class="hero-kicker">лето · сосны · звёзды</p>
+    <h1 class="hero-title" id="heroTitle">Театр под открытым небом в парке Маяковского</h1>
+    <div class="hero-actions"><a class="pill btn-red" href="#full">Купить билет</a><a class="pill btn-line" href="#full">Вся афиша</a></div>
+  </div>
+</section>
+</div>
+
+<div class="recs-h"><h2>Избранные события</h2><a href="#full">Вся афиша →</a></div>
+<style>
+@media (min-width:901px){ #recs .card{flex:0 0 calc((100% - 4 * 22px) / 5)} #recs .card b{font-size:17px} }
+</style>
+<div class="recs-shell"><button class="recs-arrow prev" id="recsPrev" type="button" aria-label="Прокрутить события назад">←</button><div class="recs" id="recs"></div><button class="recs-arrow next" id="recsNext" type="button" aria-label="Прокрутить события вперёд">→</button></div>
+<!-- ===== хедлайнеры сезона (шаблон 1) ===== -->
+<style>
+.hl{padding:64px 0 40px;overflow:hidden}
+.hl .sec-h{padding:0 var(--g)}
+.hl-row{display:flex;width:max-content;animation:hlrun var(--sp,60s) linear infinite}
+.hl-row.rev{animation-direction:reverse}
+.hl-wrap:hover .hl-row{animation-play-state:paused}
+@keyframes hlrun{to{transform:translateX(-50%)}}
+.hl-it{display:flex;align-items:center;gap:22px;padding:4px 22px;cursor:pointer;white-space:nowrap}
+.hl-it b{font-family:var(--cond);text-transform:uppercase;font-weight:600;font-size:clamp(46px,7.4vw,118px);line-height:1.02;letter-spacing:-.01em;color:#111;transition:color .25s}
+.hl-row.rev .hl-it b{color:transparent;-webkit-text-stroke:1.5px #111}
+.hl-it small{font-family:var(--hand);font-size:clamp(20px,2vw,28px);color:var(--muted);transform:rotate(-6deg);transition:color .25s}
+.hl-it::after{content:"★";color:var(--red);font-size:clamp(26px,3vw,44px);margin-left:22px}
+.hl-it:hover b{color:var(--red);-webkit-text-stroke:0}
+.hl-it:hover small{color:var(--red)}
+.hl-pic{position:fixed;left:0;top:0;z-index:30;width:240px;height:240px;border-radius:50%;overflow:hidden;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .25s,transform .35s var(--ease);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.hl-pic.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.hl-pic img{width:100%;height:100%;object-fit:cover}
+.hl-pic span{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--red);color:#fff;border-radius:999px;padding:5px 12px;font-family:var(--cond);text-transform:uppercase;font-size:14px;white-space:nowrap}
+.hl-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:26px var(--g) 0}
+.hl-foot p{font-size:15px;color:#444;max-width:520px}
+@media (prefers-reduced-motion:reduce){.hl-row{animation:none!important}}
+@media (hover:none){.hl-pic{display:none}}
+
+/* ===== видео ===== */
+.vd{display:grid;grid-template-columns:1fr 320px;gap:20px}
+.vd-main{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:16/9;background:#000;cursor:pointer;isolation:isolate}
+.vd-main>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),filter .6s}
+.vd-main:hover>img{transform:scale(1.04);filter:brightness(.8)}
+.vd-main::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,8,16,.8),rgba(6,8,16,0) 55%);pointer-events:none}
+.vd-play{position:absolute;left:50%;top:46%;width:clamp(120px,14vw,170px);aspect-ratio:1;transform:translate(-50%,-50%);z-index:2}
+.vd-play svg.ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.vd-play i{position:absolute;inset:24%;border-radius:50%;background:var(--red);display:grid;place-items:center;transition:transform .35s var(--ease)}
+.vd-play i::before{content:"";margin-left:8%;border-left:26px solid #fff;border-top:16px solid transparent;border-bottom:16px solid transparent}
+.vd-main:hover .vd-play i{transform:scale(1.12)}
+.vd-cap{position:absolute;left:clamp(20px,3vw,40px);right:clamp(20px,3vw,40px);bottom:clamp(18px,3vw,34px);z-index:2;color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.vd-cap h3{font-family:var(--cond);text-transform:uppercase;font-weight:600;font-size:clamp(28px,3.6vw,52px);line-height:.95}
+.vd-cap h3 i{display:block;font-family:var(--hand);font-style:normal;text-transform:none;font-weight:500;color:var(--warm);font-size:.5em;margin-bottom:4px}
+.vd-cap span{font-size:14px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.vd-main iframe,.vd-main video{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:5;background:#000}
+.vd-list{display:flex;flex-direction:column;gap:14px}
+.vd-it{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;background:var(--white);border-radius:20px;padding:10px;cursor:pointer;border:2px solid transparent;transition:border-color .2s,transform .25s var(--ease);text-align:left}
+.vd-it:hover{transform:translateX(-4px)}
+.vd-it.on{border-color:var(--red)}
+.vd-it .th{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden}
+.vd-it .th img{width:100%;height:100%;object-fit:cover}
+.vd-it .th .pl{position:absolute;left:50%;top:50%;width:40px;height:40px;transform:translate(-50%,-50%);border-radius:50%;background:rgba(255,251,243,.92);box-shadow:0 6px 14px -6px rgba(0,0,0,.5);transition:transform .3s var(--ease),background .3s}
+.vd-it .th .pl::after{content:"";position:absolute;left:54%;top:50%;transform:translate(-50%,-50%);border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent var(--coral)}
+.vd-it:hover .th .pl{transform:translate(-50%,-50%) scale(1.12);background:#fff}
+.vd-it .th em{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.7);color:#fff;font-style:normal;font-size:11px;border-radius:6px;padding:2px 6px}
+.vd-it b{display:block;font-size:15px;line-height:1.25}.vd-it span{display:block;margin-top:4px;font-size:12px;color:var(--muted)}
+.vd-note{margin-top:12px;font-size:12px;color:var(--muted)}
+@media (max-width:980px){.vd{grid-template-columns:1fr}.vd-list{flex-direction:row;overflow-x:auto;scrollbar-width:none}.vd-it{min-width:280px}}
+@media (max-width:560px){.vd-main{border-radius:22px;aspect-ratio:4/5}.vd-cap{flex-direction:column;align-items:flex-start}}
+
+/* ===== звёзды прошлых сезонов (шаблон 2) ===== */
+.st{position:relative;margin:0 var(--g);border-radius:32px;overflow:hidden;color:#fff;padding:clamp(40px,6vw,88px) clamp(22px,5vw,72px);
+  background:radial-gradient(120% 80% at 50% 110%,#3a2a5a 0%,#141a3a 45%,#070a1c 100%)}
+.st canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.st-h{position:relative;text-align:center;margin-bottom:clamp(30px,4vw,56px)}
+.st-h small{font-family:var(--hand);font-size:clamp(22px,2.4vw,32px);color:var(--warm)}
+.st-h h2{font-family:var(--cond);text-transform:uppercase;font-weight:600;font-size:clamp(40px,6vw,92px);line-height:.92;margin-top:6px}
+.st-sky{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:clamp(10px,1.4vw,18px) clamp(22px,3vw,48px);max-width:1180px;margin:0 auto}
+.sn{position:relative;font-family:var(--cond);text-transform:uppercase;font-weight:600;line-height:1;letter-spacing:.01em;color:rgba(255,255,255,.18);transition:color .9s,text-shadow .9s;cursor:default}
+.sn.l1{font-size:clamp(38px,4.6vw,70px)}.sn.l2{font-size:clamp(26px,3vw,44px)}.sn.l3{font-size:clamp(19px,1.9vw,28px)}
+.sn::before{content:"✦";position:absolute;left:-.55em;top:-.35em;font-size:.42em;color:var(--warm);opacity:0;transform:scale(.2) rotate(-90deg);transition:all .6s var(--ease)}
+.sn.lit{color:#fff;text-shadow:0 0 22px rgba(255,214,150,.35)}
+.sn.lit::before{opacity:1;transform:none;animation:tw 2.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes tw{50%{opacity:.35;transform:scale(.7)}}
+.sn em{position:absolute;left:50%;top:100%;margin-top:8px;transform:translate(-50%,6px);font-family:var(--text);text-transform:none;font-style:normal;font-weight:500;font-size:13px;letter-spacing:0;white-space:nowrap;background:var(--red);color:#fff;border-radius:999px;padding:5px 11px;opacity:0;pointer-events:none;transition:all .25s;z-index:3}
+.sn:hover{color:var(--warm)}.sn:hover em{opacity:1;transform:translate(-50%,0)}
+.st-foot{position:relative;text-align:center;margin-top:clamp(34px,4vw,56px);display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.sn{color:#fff}.sn::before{opacity:1;transform:none;animation:none}}
+</style>
+
+<!-- ===== секции главной (2D): афиша, о театре, как добраться, организаторам, подвал ===== -->
+<style>
+.sec{padding:72px var(--g)}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.sec-h h2{font-family:var(--cond);text-transform:uppercase;font-weight:600;font-size:clamp(38px,5vw,72px);line-height:.92;letter-spacing:-.01em}
+.sec-h h2 i{display:block;font-family:var(--hand);font-style:normal;text-transform:none;font-weight:500;color:var(--red);font-size:.42em;letter-spacing:0;margin-top:6px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* --- афиша --- */
+.filters{display:flex;gap:10px;flex-wrap:wrap}
+.chip{padding:9px 18px;border-radius:999px;border:1.5px solid #c9cac8;background:transparent;font-size:14px;font-weight:500;cursor:pointer;transition:all .2s}
+.chip:hover{border-color:#111}
+.chip.on{background:#111;color:#fff;border-color:#111}
+.chip-sep{width:1px;background:#c9cac8;margin:4px 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px}
+@media (min-width:1101px){#full .grid{grid-template-columns:repeat(4,1fr)}}
+.tk{position:relative;display:flex;flex-direction:column;background:var(--white);border-radius:22px;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s}
+.tk:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 18px 40px rgba(0,0,0,.12)}
+.tk .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#222}
+.tk .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.tk:hover .ph img{transform:scale(1.06)}
+.tk .dt{position:absolute;left:14px;top:14px;background:var(--red);color:#fff;border-radius:16px;padding:8px 12px 7px;text-align:center;font-family:var(--cond);text-transform:uppercase;line-height:.9;transform:rotate(-4deg)}
+.tk .dt b{display:block;font-size:30px;font-weight:600}.tk .dt small{font-size:13px}
+/* линия отрыва — как у билета */
+.tk .cut{position:relative;height:0;border-top:2px dashed #d5d6d3;margin:0 18px}
+.tk .cut::before,.tk .cut::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--page)}
+.tk .cut::before{left:-30px}.tk .cut::after{right:-30px}
+.tk .bd{padding:16px 20px 12px;flex:1}
+.tk .bd b{display:block;font-size:17px;line-height:1.25;font-weight:600}
+.tk .bd span{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+.tk .ft{display:flex;align-items:center;justify-content:space-between;padding:14px 20px 18px}
+.tk .ft em{font-style:normal;font-size:13px;color:var(--muted)}
+.tk .ft .btn-red{padding:9px 18px;font-size:15px}
+.tk .tag{position:absolute;right:14px;top:14px;background:rgba(255,255,255,.92);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600}
+.more{display:flex;justify-content:center;margin-top:34px}
+.empty{grid-column:1/-1;text-align:center;padding:40px;color:var(--muted)}
+
+/* --- о театре --- */
+.about{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.about p.lead{font-size:19px;line-height:1.55;max-width:560px;margin:18px 0 30px;color:#333}
+.nums{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.num{background:var(--white);border-radius:22px;padding:22px 24px}
+.num b{display:block;text-transform:uppercase;font-family:var(--cond);font-weight:600;font-size:clamp(40px,4vw,58px);line-height:1;color:var(--red)}
+.num span{display:block;margin-top:8px;font-size:14px;color:#444;line-height:1.4}
+.collage{position:relative;aspect-ratio:1/1}
+.collage .c{position:absolute;border-radius:50%;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.18);transition:transform .6s var(--ease)}
+.collage .c img{width:100%;height:100%;object-fit:cover}
+.collage .c:hover{transform:scale(1.04) rotate(-2deg)}
+.collage .c{aspect-ratio:1}
+.collage .c1{width:64%;left:0;top:0}
+.collage .c3{width:50%;right:0;top:26%}
+.collage .c4{width:42%;left:20%;bottom:0}
+.collage .note{position:absolute;left:60%;top:6%;font-family:var(--hand);color:var(--red);font-size:30px;transform:rotate(-8deg);white-space:nowrap}
+
+/* --- как добраться --- */
+.way{display:grid;grid-template-columns:1.3fr 1fr;gap:24px}
+.map{background:var(--white);border-radius:28px;padding:24px;position:relative;overflow:hidden}
+.map svg{width:100%;height:auto;display:block}
+.map .pin{animation:pin 2.4s ease-in-out infinite;transform-origin:center bottom;transform-box:fill-box}
+@keyframes pin{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.ways{display:flex;flex-direction:column;gap:14px}
+.wy{background:var(--white);border-radius:22px;padding:20px 22px;display:flex;gap:16px;align-items:flex-start}
+.wy i{flex:none;width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-style:normal;font-size:20px}
+.wy b{display:block;font-size:16px}.wy span{display:block;margin-top:4px;font-size:14px;color:#555;line-height:1.45}
+.ways .btn-red{align-self:flex-start;margin-top:6px}
+
+/* --- организаторам --- */
+.org{background:var(--red);color:#fff;border-radius:32px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1fr 1fr;gap:48px;position:relative;overflow:hidden}
+.org::before{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;border:2px dashed rgba(255,255,255,.35)}
+.org h2{font-family:var(--cond);text-transform:uppercase;font-weight:600;font-size:clamp(36px,4.4vw,64px);line-height:.95}
+.org h2 i{display:block;font-family:var(--hand);font-style:normal;text-transform:none;font-weight:500;font-size:.48em;margin-top:8px;color:var(--cream)}
+.org ul{list-style:none;margin-top:24px;display:grid;gap:10px;font-size:16px}
+.org li::before{content:"★";margin-right:10px;color:var(--cream)}
+.org form{display:grid;gap:12px;position:relative}
+.org input,.org select,.org textarea{width:100%;border:0;border-radius:16px;padding:15px 18px;font:inherit;font-size:15px;background:rgba(255,255,255,.95);color:#111}
+.org textarea{min-height:96px;resize:vertical}
+.org .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.org button{background:#111;color:#fff;padding:15px 28px;font-size:18px;border:0;cursor:pointer;justify-self:start;transition:transform .25s var(--ease)}
+.org button:hover{transform:translateY(-2px) rotate(-2deg)}
+.org small{font-size:12px;opacity:.8}
+
+/* --- подвал --- */
+footer{background:#111;color:#cfcfcf;margin-top:72px;padding:56px var(--g) 28px;border-radius:32px 32px 0 0}
+.ft-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+.ft-top h4{font-family:var(--cond);text-transform:uppercase;font-weight:600;color:#fff;font-size:18px;margin-bottom:14px;letter-spacing:.03em}
+.ft-top a{display:block;font-size:14px;line-height:2;transition:color .2s}.ft-top a:hover{color:var(--red)}
+.ft-brand img{height:30px;filter:brightness(0) invert(1)}
+.ft-brand p{margin-top:16px;font-size:14px;line-height:1.6;max-width:320px}
+.ft-brand .soc{display:flex;gap:10px;margin-top:18px}
+.ft-brand .soc a{width:42px;height:42px;border-radius:50%;border:1.5px solid #444;display:grid;place-items:center;font-size:13px;font-weight:600;line-height:1}
+.ft-brand .soc a:hover{border-color:var(--red);background:var(--red);color:#fff}
+.ft-bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:44px;padding-top:22px;border-top:1px solid #2a2a2a;font-size:12px;color:#888}
+.ft-big{font-family:var(--cond);text-transform:uppercase;font-weight:600;color:#1c1c1c;font-size:clamp(60px,15vw,230px);line-height:.8;margin-top:36px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;user-select:none}
+
+@media (max-width:980px){
+  .about,.way,.org{grid-template-columns:1fr}
+  .collage{max-width:520px;width:100%;margin:0 auto}
+  .ft-top{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .sec{padding:52px var(--g)}
+  .nums{grid-template-columns:1fr 1fr;gap:10px}.num{padding:16px}
+  .org .two{grid-template-columns:1fr}
+  .ft-top{grid-template-columns:1fr}
+  .chip-sep{display:none}
+}
+</style>
+
+<section class="sec" id="full">
+  <div class="sec-h reveal">
+    <h2>Афиша сезона</h2>
+    <div class="filters" id="fMonth" aria-label="Фильтр по месяцу"></div>
+  </div>
+  <div class="filters reveal" id="fGenre" style="margin-bottom:26px" aria-label="Фильтр по жанру"></div>
+  <div class="grid" id="grid"></div>
+  <div class="more"><button class="pill btn-line" id="moreBtn" type="button">Показать ещё</button></div>
+</section>
+
+<section class="seat" id="seats" aria-labelledby="seatH">
+  <div class="seat-h">
+    <div><h2 id="seatH">Выбирайте места</h2><p class="hand">Нажмите на место — покажем приблизительный вид на сцену</p></div>
+  </div>
+  <div class="seat-layout">
+    <div class="seat-plan">
+      <div class="seat-plan-bar"><div class="plan-hint"><b>1</b> Выберите место на схеме <span aria-hidden="true">→</span> <b>2</b> Осмотритесь в 3D</div><span class="seat-live-badge"><i aria-hidden="true"></i>Интерактивная схема · 1 305 мест</span></div>
+      <div class="seat-legend" role="group" aria-label="Подсветить категорию мест"><button type="button" class="is-active" data-seat-zone="all" aria-pressed="true">Все места</button><button type="button" data-seat-zone="bench" aria-pressed="false"><i class="lz-bench" aria-hidden="true"></i>Скамейки <span>894</span></button><button type="button" data-seat-zone="chair" aria-pressed="false"><i class="lz-chair" aria-hidden="true"></i>Партер <span>289</span></button><button type="button" data-seat-zone="mobile" aria-pressed="false"><i class="lz-mobile" aria-hidden="true"></i>Мобильные <span>88</span></button><button type="button" data-seat-zone="limited" aria-pressed="false"><i class="lz-limited" aria-hidden="true"></i>Ограниченные <span>30</span></button></div>
+      <div id="seatPlan" role="region" aria-label="Интерактивная схема зала"><p class="seat-note">Загружаем оригинальную схему…</p></div>
+      <div class="seat-actions"><button class="pill btn-line" type="button" id="seatZoom">Увеличить схему</button><a class="pill btn-red" href="#full">Выбрать событие</a></div>
+      <div class="seat-facts"><span><b>894</b>места на стационарных трёхместных скамейках</span><span><b>289</b>стационарных одноместных стульев</span><span><b>88</b>мобильных одноместных стульев</span><span><b>30</b>мест с ограниченной видимостью</span><span><b>4</b>служебных места</span></div>
+    </div>
+    <div class="seat-view" id="seatView" aria-label="Приблизительный 3D-вид на сцену с выбранного места">
+      <div class="seat-tip">Тяните, чтобы осмотреться</div>
+      <div class="sv-mode" role="group" aria-label="Освещение в 3D-зале"><button type="button" data-m="day" class="on" aria-pressed="true">Днём</button><button type="button" data-m="eve" aria-pressed="false">На закате</button></div>
+      <div class="seat-info" aria-live="polite">
+        <div class="si-z"><b id="sInfoZone">ЦЕНТРАЛЬНЫЙ ПАРТЕР</b><span id="sInfoState">место выбрано</span><span class="pr">Цена по афише</span></div>
+        <div class="si-n"><span>Сторона <b id="sInfoSec">ЦЕНТР</b></span><span>Ряд <b id="sInfoRow">10</b></span><span>Место <b id="sInfoNum">—</b></span><span>До сцены <b id="sInfoDist">—</b></span></div>
+        <div class="si-v" id="sInfoView">Выберите место на схеме</div>
+        <div class="si-act"><a class="pill btn-red" id="sInfoBuy" href="#full">Выбрать событие</a><button type="button" class="sv-btn" id="svPhotoBtn">Похожий архивный ракурс</button></div>
+      </div>
+    </div>
+  </div>
+  <p class="seat-note">3D-зал — приблизительная художественная модель по фотографиям, а не точный вид с места. Номера мобильных мест взяты со схемы; остальные места пронумерованы слева направо для навигации. Наличие и стоимость уточняются при оформлении билета на выбранное событие.</p>
+  <dialog class="seat-dialog" id="seatDialog" aria-labelledby="seatDialogTitle">
+   <div class="seat-dialog-head">
+    <div class="seat-dialog-heading"><b id="seatDialogTitle">Схема зала</b><span>Нажмите на место, чтобы увидеть его в 3D</span></div>
+    <button class="seat-dialog-close" type="button" aria-label="Закрыть схему">×</button>
+   </div>
+   <div class="seat-dialog-tools" role="group" aria-label="Масштаб схемы зала">
+    <button type="button" data-seat-zoom="out" aria-label="Отдалить схему">−</button>
+    <button type="button" class="seat-zoom-reset" data-seat-zoom="reset" aria-label="Вернуть исходный масштаб"><span id="seatZoomValue">100%</span></button>
+    <button type="button" data-seat-zoom="in" aria-label="Приблизить схему">+</button>
+    <span class="seat-dialog-tool-hint">Вся схема видна · при необходимости увеличьте её кнопкой «+»</span>
+   </div>
+   <div class="seat-dialog-plan" tabindex="0" role="region" aria-label="Увеличенная интерактивная схема зала"></div>
+   <div class="seat-dialog-foot"><div><span>Выбранное место</span><b id="seatDialogSelection">Место не выбрано</b></div><a class="pill btn-red" id="seatDialogEvent" href="#full">Выбрать событие</a></div>
+  </dialog>
+  <div class="sv-photo" id="svPhoto" role="dialog" aria-modal="true" aria-label="Похожий архивный ракурс" hidden><figure><button type="button" class="x" aria-label="Закрыть фотографию">×</button><img alt=""><figcaption></figcaption></figure></div>
+</section>
+
+<!-- ===== видео: обложка раскрывается на прокрутке, плеер ВК грузится по клику ===== -->
+<style>
+.vd{display:block}
+.vd-stage{padding:0 calc(var(--g) * var(--k,1))}
+.vd-main{aspect-ratio:auto;height:clamp(420px,82vh,820px);border-radius:calc(32px * var(--k,1))}
+.vd-main>img{transform:scale(calc(1.18 - .14 * (1 - var(--k,1))))}
+.vd-main:hover>img{transform:scale(1.06)}
+.vd-list{flex-direction:row;margin:18px var(--g) 0;overflow-x:auto;scrollbar-width:none}
+.vd-list::-webkit-scrollbar{display:none}
+.vd-it{flex:1;min-width:260px}
+.vd-bars{position:absolute;inset:auto 0 0 0;height:0;z-index:4}
+.vd-msg{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:rgba(6,8,16,.82);color:#fff;text-align:center;padding:24px;font-size:16px;line-height:1.5}
+.vd-msg b{display:block;font-family:var(--cond);text-transform:uppercase;font-size:30px;margin-bottom:8px}
+.vd-msg button{margin-top:16px;background:none;border:1.5px solid #fff;color:#fff;border-radius:999px;padding:8px 18px;cursor:pointer}
+.vd-local>video{position:absolute;inset:0;z-index:3;display:block;width:100%;height:100%;border-radius:inherit;background:#111816;object-fit:contain}
+.vd-local>video[hidden]{display:none}
+.vd-start{position:absolute;inset:0;z-index:5;width:100%;height:100%;border:0;background:transparent;cursor:pointer;touch-action:manipulation}
+.vd-start:focus-visible{outline:3px solid #fff;outline-offset:-8px;border-radius:inherit}
+.vd-local.is-playing .vd-start,.vd-local.is-playing>img,.vd-local.is-playing .vd-play,.vd-local.is-playing .vd-cap{display:none}
+.vd-local.is-playing::after{display:none}
+</style>
+
+<section class="sec" id="video" style="padding-left:0;padding-right:0">
+  <div class="sec-h reveal" style="padding:0 var(--g)"><h2>Лето в&nbsp;театре<i>посмотрите, как это было</i></h2></div>
+  <div class="vd"><div class="vd-stage"><div class="vd-main vd-local" id="summerVideoFrame">
+    <img src="img/video/poslushayte.jpg" alt="Фестиваль «Послушайте!» в Летнем театре" loading="lazy">
+    <div class="vd-play" aria-hidden="true"><svg class="ring" viewBox="0 0 200 200"><defs><path id="vdc" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><text fill="#fff" font-family="Mayak,Oswald,Arial Narrow" font-size="17" letter-spacing="5"><textPath href="#vdc">СМОТРЕТЬ ВИДЕО ★ ЛЕТНИЙ ТЕАТР ★ СМОТРЕТЬ ВИДЕО ★ ЛЕТНИЙ ТЕАТР ★</textPath></text></svg><i></i></div>
+    <div class="vd-cap"><h3><i>видео и репортажи</i>Фестиваль «Послушайте!»</h3><span>1:50 · смотреть на сайте</span></div>
+    <button class="vd-start" id="summerVideoStart" type="button" aria-label="Смотреть видео фестиваля «Послушайте!»"></button>
+    <video id="summerVideo" controls playsinline preload="none" poster="img/video/poslushayte.jpg" aria-label="Видео фестиваля «Послушайте!» в Летнем театре" hidden>
+      <source src="img/video/poslushayte.mp4" type="video/mp4">
+      Ваш браузер не поддерживает воспроизведение видео.
+    </video>
+  </div></div></div>
+  <script>
+    document.getElementById('summerVideoStart').addEventListener('click', async () => {
+      const frame = document.getElementById('summerVideoFrame');
+      const video = document.getElementById('summerVideo');
+      frame.classList.add('is-playing');
+      video.hidden = false;
+      video.preload = 'auto';
+      try { await video.play(); } catch { video.controls = true; }
+    });
+  </script>
+</section>
+
+<!-- ===== звёзды прошлых сезонов (шаблон 2) ===== -->
+<section class="sec lg" id="legends">
+  <div class="lg-editorial">
+    <div class="lg-copy">
+      <div class="sec-h reveal"><h2>У нас уже выступали</h2></div>
+      <div class="lg-festival-note"><span>фотоархив</span><b>летних вечеров</b></div>
+      <p class="lg-lead">Музыка под соснами, открытая сцена и зрители, которые приходили ради живого впечатления.</p>
+      <div class="lg-current" aria-live="polite"><span id="lgCurrentIndex">01 / 12</span><b id="lgCurrentName">Валерий Сюткин</b><i id="lgCurrentCaption">сезон 2025 · концерт</i></div>
+      <div class="lg-gallery-bar"><div class="lg-gallery-caption"><span class="lg-season">сезон · 2025</span><span>Листайте фотографии</span></div><div class="lg-gallery-controls" role="group" aria-label="Прокрутка фотографий"><button type="button" data-gallery-scroll="-1" aria-label="Предыдущая фотография" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" data-gallery-scroll="1" aria-label="Следующая фотография" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></div>
+    </div>
+    <div class="lg-stage">
+      <div class="lg-gallery" role="group" tabindex="0" aria-label="Артисты прошлого сезона. Прокручиваемая фотогалерея"></div>
+      <div class="lg-progress" aria-hidden="true"><i></i></div>
+    </div>
+  </div>
+  <div class="lg-foot"><a class="pill btn-red" href="#full">Кто выступит этим летом</a><a class="pill btn-line" href="archive.html#2025">Архив событий</a></div>
+</section>
+
+<style>
+#legends{padding:72px 0 56px;overflow:hidden}
+#legends .sec-h{padding:0 var(--g)}
+.lg-wrap{display:grid;margin:26px -2vw;transform:rotate(-1.6deg)}
+.lg-row{display:flex;width:max-content;padding:7px 0;animation:hlrun var(--sp,60s) linear infinite}
+.lg-row.rev{animation-direction:reverse}
+.lg-wrap:hover .lg-row{animation-play-state:paused}
+.lg-row.c{background:var(--coral)}.lg-row.w{background:var(--white)}
+.lg-it{display:flex;align-items:center;gap:11px;padding:2px 11px;cursor:pointer;white-space:nowrap;text-decoration:none}
+.lg-it b{font-family:var(--cond);text-transform:uppercase;font-weight:600;font-size:clamp(23px,3.7vw,59px);line-height:1.02;letter-spacing:-.01em;transition:color .25s}
+.lg-it small{font-family:var(--hand);font-size:clamp(14px,1.1vw,18px);transform:rotate(-6deg);transition:color .25s}
+.lg-it::after{content:"★";font-size:clamp(14px,1.6vw,22px);margin-left:11px}
+.lg-row.c b{color:#fff}.lg-row.c small{color:#FBE3D6}.lg-row.c .lg-it::after{color:#fff}.lg-row.c .lg-it:hover b{color:#2B2019}
+.lg-row.w b{color:transparent;-webkit-text-stroke:1px #2B2019}.lg-row.w small{color:#8A7864}.lg-row.w .lg-it::after{color:var(--coral)}
+.lg-row.w .lg-it:hover b{color:var(--coral);-webkit-text-stroke:0}
+.lg-foot{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:30px var(--g) 0}
+@media (prefers-reduced-motion:reduce){.lg-row{animation:none!important}}
+.lg-m,.lgm-btn{display:none}
+@media (max-width:720px){
+ .lg-wrap{display:none}
+ .lg-m{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:22px var(--g) 0}
+ .lgm-it{display:flex;align-items:center;gap:9px;background:var(--white);border-radius:16px;padding:7px 10px 7px 7px;text-decoration:none;color:#2B2019;min-width:0;box-shadow:0 1px 0 rgba(43,32,25,.06)}
+ .lgm-it:nth-child(4n+1),.lgm-it:nth-child(4n){background:var(--coral);color:#fff}
+ .lgm-it img,.lgm-it i{flex:0 0 38px;width:38px;height:38px;border-radius:50%;object-fit:cover;display:grid;place-items:center;font-style:normal;font-size:16px;background:rgba(255,255,255,.25);color:inherit}
+ .lgm-it span{min-width:0;display:flex;flex-direction:column}
+ .lgm-it b{font:600 15px/1.05 var(--cond);text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+ .lgm-it small{font:500 13px/1.2 var(--hand);opacity:.8;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .lgm-it.more{display:none}.lg-m.all .lgm-it.more{display:flex}
+ .lgm-btn{display:flex;justify-content:center;padding:16px var(--g) 0}
+}
+</style>
+
+<section class="way" id="way" aria-labelledby="wayH">
+  <div class="wt">
+    <div class="num">/ 04</div>
+    <h2 id="wayH">Как<br>добраться?</h2>
+    <p class="hand">через весь парк — под соснами и берёзами</p>
+    <p>Летний театр — в&nbsp;глубине парка Маяковского, за&nbsp;Театральной площадью. От&nbsp;главного входа — прямо по&nbsp;аллее до&nbsp;фонтана и&nbsp;налево.</p>
+    <div class="addr"><b>Парк Маяковского</b>Екатеринбург, ул.&nbsp;Мичурина, 230, корп.&nbsp;25</div>
+    <div class="btns">
+      <a class="pill red" href="https://yandex.ru/maps/-/CXbPVJY6" target="_blank" rel="noopener">Маршрут в&nbsp;Яндекс Картах
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 11l18-8-8 18-2-8z"/></svg></a>
+    </div>
+    <div class="route-picker" role="group" aria-label="Выберите маршрут">
+      <button type="button" class="on" data-route="main" aria-pressed="true">Центральный вход</button>
+      <button type="button" data-route="cleverUpper" aria-pressed="false">Clever Park · верхний</button>
+      <button type="button" data-route="cleverLower" aria-pressed="false">Clever Park · нижний</button>
+      <button type="button" data-route="shchorsa" aria-pressed="false">Ул. Щорса</button>
+      <button type="button" data-route="bazovyyEast" aria-pressed="false">Пер. Базового</button>
+    </div>
+  </div>
+
+  <div class="stage" aria-hidden="true">
+    <div class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>Потяните, чтобы повернуть</div>
+    <div class="plane" id="plane">
+      <svg class="map" viewBox="0 14 586 673" preserveAspectRatio="xMidYMid meet">
+        <image href="img/park_map_ours.svg" width="1176" height="1743"/>
+        <g id="routeLines"></g>
+        <image href="img/park_map_labels.svg" width="1176" height="1743" pointer-events="none"/>
+        <g id="routeStarts"></g>
+        <path id="rt" d="" fill="none" opacity="0" pointer-events="none"/>
+        <rect x="368" y="514" width="30" height="26" rx="4" fill="#DA6150" opacity=".35"/>
+        <circle class="ring" cx="383" cy="527" r="9"/>
+        <circle cx="383" cy="527" r="6.5" fill="#DA6150" stroke="#fff" stroke-width="2.5"/>
+        <circle id="routeStart" cx="246" cy="108" r="6.5" fill="#fff" stroke="#DA6150" stroke-width="3"/>
+        <g class="walker"><circle r="5" fill="#fff" stroke="#DA6150" stroke-width="2.5">
+          <animateMotion dur="7s" repeatCount="indefinite" rotate="0"><mpath href="#rt"/></animateMotion></circle></g>
+      </svg>
+      <div class="pin p1" style="left:42%;top:14%"><span><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></i>Центральный вход</span></div>
+      <div class="pin p2" style="left:65.4%;top:76.2%"><span><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 4h9v6a4.5 4.5 0 0 1-9 0zm2.5 3.2a.9.9 0 1 0 1.8 0 .9.9 0 0 0-1.8 0zm3 0a.9.9 0 1 0 1.8 0 .9.9 0 0 0-1.8 0zM5.6 11c.6 1 1.5 1.4 2.4 1.4s1.8-.4 2.4-1.4zM12.8 8H21v6a4.5 4.5 0 0 1-8.6 1.8A6 6 0 0 0 13 13z"/></svg></i>Летний театр</span></div>
+    </div>
+  </div>
+
+  <div class="side">
+    <div class="card parking">
+      <span class="parking-k">на автомобиле</span><h3>Парковки</h3>
+      <h4>Бесплатные</h4>
+      <ol class="parking-list"><li><b>Ближайшая к театру:</b> в парке, въезд с пер. Базового<br><small>В том числе для людей с ОВЗ и гостей с детьми до 3 лет</small></li><li>Справа от главной арки — <span>ул. Мичурина, 230/12</span></li></ol>
+      <h4>Платные</h4>
+      <ol class="parking-list"><li>На территории ЖК Clever Park — <span>ул. Ткачей, 21</span></li><li>Рядом со спортивным комплексом «Луч» — <span>ул. Ткачей, 11</span></li></ol>
+      <p class="parking-note">Планируйте посещение Летнего театра заранее: в выходные в парке много посетителей, и свободных мест на парковке может не быть.</p>
+      <button type="button" class="pill line park-map-open" id="parkMapOpen">Открыть карту парка</button>
+    </div>
+  </div>
+</section>
+<script>
+(()=>{
+ /* Повороты перенесены с фотографий заказчика на координаты park_map_ours.svg. */
+ async function inlineMapArtwork(){
+  const images=[...document.querySelectorAll('svg image[href*="park_map_ours"],svg image[href*="park_map_labels"]')];
+  await Promise.all(images.map(async image=>{
+   try{
+    const response=await fetch(image.getAttribute('href'));if(!response.ok)return;
+    const doc=new DOMParser().parseFromString(await response.text(),'image/svg+xml');
+    const source=doc.documentElement;if(source.nodeName.toLowerCase()!=='svg'||doc.querySelector('parsererror'))return;
+    const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.setAttribute('shape-rendering','geometricPrecision');g.setAttribute('pointer-events','none');g.setAttribute('aria-hidden','true');
+    [...source.children].forEach(child=>g.appendChild(document.importNode(child,true)));
+    g.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+    image.replaceWith(g);
+   }catch{/* Внешнее векторное изображение остаётся резервным вариантом. */}
+  }));
+ }
+ inlineMapArtwork();
+ const TO_THEATRE='L246 430 L246 465 L360 502 L373 516 L383 527';
+ const VIA_FOUNTAIN='L132 391 L246 430 L246 465 L360 502 L373 516 L383 527';
+ const VIA_PLAZA='L460 1054 L360 965 L289 844 L213 716 L138 576 L243 483 L246 465 L360 502 L373 516 L383 527';
+ const ROUTES={
+  main:{label:'Центральный вход',start:[246,108],d:'M246 108 '+TO_THEATRE},
+  cleverUpper:{label:'ЖК Clever Park · верхний вход',start:[113,219],d:'M113 219 L109 267 L178 280 '+VIA_FOUNTAIN},
+  cleverLower:{label:'ЖК Clever Park · нижний вход',start:[61,303],d:'M61 303 L163 323 '+VIA_FOUNTAIN},
+  shchorsa:{label:'Вход с ул. Щорса',start:[138,576],d:'M138 576 L243 483 L246 465 L360 502 L373 516 L383 527'},
+  bazovyyEast:{label:'Пер. Базовый · восточный вход',start:[1040,978],d:'M1040 978 L1006 892 L984 803 L956 749 L713 620 L416 486 L383 527'},
+  bazovyySouth:{label:'Пер. Базовый · юго-восточный вход',start:[547,1304],d:'M547 1304 L515 1233 L478 1151 L512 1052 '+VIA_PLAZA},
+  bazovyyLower:{label:'Пер. Базовый · юго-западный вход',start:[398,1428],d:'M398 1428 L400 1295 '+VIA_PLAZA},
+  yama:{label:'Вход с ул. Яламова',start:[1019,528],d:'M1019 528 C1011 571 1015 620 1025 665 C1035 709 1017 742 984 756 C972 761 962 758 956 749 L713 620 L416 486 L383 527'}
+ };
+ const PHOTO_ROUTES=['main','cleverUpper','cleverLower','shchorsa'];
+ const rt=document.getElementById('rt'),start=document.getElementById('routeStart'),pin=document.querySelector('#way .pin.p1 span');
+ const motion=document.querySelector('#way animateMotion');
+ const svgNS='http://www.w3.org/2000/svg';
+ function makeRoutes(groupId,startsId,prefix,keys=Object.keys(ROUTES)){
+  const group=document.getElementById(groupId),starts=document.getElementById(startsId);if(!group||!starts)return;
+  keys.forEach(key=>{const r=ROUTES[key];
+   const g=document.createElementNS(svgNS,'g');g.dataset.routeLine=key;
+   if(groupId==='routeLines'){
+    g.style.cursor='pointer';
+    const title=document.createElementNS(svgNS,'title');title.textContent=r.label+' — нажмите, чтобы запустить маршрут';g.appendChild(title);
+    g.addEventListener('click',e=>{e.stopPropagation();select(key)});
+   }
+   for(const cls of [prefix+'-bg',prefix]){
+    const path=document.createElementNS(svgNS,'path');path.setAttribute('d',r.d);path.setAttribute('class',cls);path.setAttribute('fill','none');path.setAttribute('stroke-linecap','round');path.setAttribute('stroke-linejoin','round');g.appendChild(path);
+   }
+   group.appendChild(g);
+   const c=document.createElementNS(svgNS,'circle');c.setAttribute('cx',r.start[0]);c.setAttribute('cy',r.start[1]);c.setAttribute('r','6.5');c.setAttribute('class','map-start');c.dataset.routeStart=key;starts.appendChild(c);
+  });
+ }
+ makeRoutes('routeLines','routeStarts','route',PHOTO_ROUTES);
+ let currentRoute='main',currentPhotoRoute='main';
+ function select(key){const r=ROUTES[key];if(!r)return;
+  const onPhoto=PHOTO_ROUTES.includes(key);currentRoute=key;
+  if(onPhoto){
+   currentPhotoRoute=key;rt.setAttribute('d',r.d);start.setAttribute('cx',r.start[0]);start.setAttribute('cy',r.start[1]);
+   motion.endElement();motion.beginElement();
+   pin.lastChild.textContent=r.label;const pp=pin.parentElement;pp.dataset.pinRoute=key;pp.style.left=(r.start[0]/586*100)+'%';pp.style.top=((r.start[1]-14)/673*100)+'%';
+   pp.style.visibility=r.start[0]>=0&&r.start[0]<=586&&r.start[1]>=14&&r.start[1]<=687?'visible':'hidden';
+  }
+  const mmStart=document.getElementById('mmStart');if(mmStart){mmStart.setAttribute('cx',r.start[0]);mmStart.setAttribute('cy',r.start[1])}
+  document.querySelectorAll('#way [data-route-line],#way [data-route-start]').forEach(el=>{const on=(el.dataset.routeLine||el.dataset.routeStart)===currentPhotoRoute;el.classList.toggle('active',on)});
+  document.querySelectorAll('#mapModal [data-route-line],#mapModal [data-route-start]').forEach(el=>{const on=(el.dataset.routeLine||el.dataset.routeStart)===currentRoute;el.classList.toggle('active',on)});
+  document.querySelectorAll('#routeLines,#mmRouteLines').forEach(group=>{
+   const key=group.id==='routeLines'?currentPhotoRoute:currentRoute;
+   const active=group.querySelector(`[data-route-line="${key}"]`);
+   if(active)group.appendChild(active);
+  });
+  document.querySelectorAll('#way .route-picker button').forEach(b=>{const on=b.dataset.route===currentRoute;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
+  document.dispatchEvent(new CustomEvent('theatre-route',{detail:key}));
+  if(!onPhoto&&!document.getElementById('mapModal')?.classList.contains('mm-open'))window.openTheatreMap?.();
+ }
+ document.querySelectorAll('.route-picker button').forEach(b=>b.addEventListener('click',()=>select(b.dataset.route)));
+ window.selectTheatreRoute=select;
+ window.initTheatreModalRoutes=async()=>{
+  await inlineMapArtwork();
+  if(!document.querySelector('#mmRouteLines>[data-route-line]'))makeRoutes('mmRouteLines','mmRouteStarts','mm-route');
+  select(currentRoute);
+ };
+ select('main');
+ const sec=document.getElementById('way');const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){sec.classList.add('in');io.disconnect()}},{threshold:.2});io.observe(sec.querySelector('.stage')||sec);
+})();
+</script>
+
+<!-- Блок «Организаторам» перенесён на organizers.html (п.10) -->
+
+<section class="gatewall gate-photo" aria-label="Летний театр, вид сбоку">
+  <picture><img src="img/design/footer-theatre-white.webp" alt="Иллюстрация Летнего театра сбоку: кирпичная стена с надписью, красная крыша сцены, берёзы и сосны" width="2560" height="1024" loading="lazy" decoding="async"></picture>
+</section>
+<footer id="contacts">
+  <div class="ft-top">
+    <div class="ft-brand">
+      <img src="img/Group 1143.png" alt="Летний театр">
+      <p>Летний театр в парке Маяковского — концерты и спектакли под открытым небом, с мая по сентябрь.</p>
+      <div class="soc"><a href="https://vk.com/letnyiteatr" target="_blank" rel="noopener" aria-label="ВКонтакте">ВК</a><a href="https://t.me/letnyiteatr" target="_blank" rel="noopener" aria-label="Телеграм">ТГ</a><a href="https://max.ru/id6662087597_gos" target="_blank" rel="noopener" aria-label="MAX">MAX</a><a href="mailto:theater@park-cpkio.ru" data-subscribe-open aria-label="Подписаться на рассылку"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></a></div>
+      <div class="ft-sub" id="sub"><button class="pill btn-line" type="button" data-subscribe-open>Анонсы на почту</button><small>Нажимая на кнопку, вы даёте согласие на обработку персональных данных и соглашаетесь с <a href="policy.html">политикой конфиденциальности</a></small></div>
+    </div>
+    <div><h4 id="visitors">Зрителям</h4><a href="#full">Афиша</a><a href="about.html">О театре</a><a href="tickets.html">Как купить билет</a><a href="certificates.html">Сертификаты</a><a href="#fGenre" data-promo-link>Акции</a><a href="faq.html">Вопросы и ответы</a><a href="rules.html">Правила посещения</a><a href="accessibility.html">Доступная среда</a><a href="policy.html">Политика конфиденциальности</a></div>
+    <div><h4>Театр</h4><a href="about.html">О театре</a><a href="archive.html">Архив событий</a><a href="news.html">Новости</a><a href="accreditation.html">Аккредитация СМИ</a><a href="partners.html">Партнёры</a></div>
+    <div><h4>Организаторам</h4><a href="organizers.html#org">Заявка на мероприятие</a><a href="organizers.html#org">О площадке</a><a href="equipment.html">Перечень оборудования</a><a href="#seats">Схемы зала</a><a href="brand.html">Гайдбук и лого</a></div>
+    <div><h4>Контакты</h4><a href="#way">ул. Мичурина, 230, корп. 25</a><a href="tel:+79001985066">+7 (900) 198-50-66</a><a href="mailto:theater@park-cpkio.ru">theater@park-cpkio.ru</a></div>
+  </div>
+  <div class="ft-big">Летний театр</div>
+  <div class="ft-bot"><a href="https://xn--e1agfrc5b.xn--p1ai/" target="_blank" rel="noopener">© 2026 МАУК ЕЦПКиО им. Маяковского</a><span>Екатеринбург, парк Маяковского</span><span class="ft-inn">ИНН 6662087597</span></div>
+</footer>
+
+
+
+
+
+<!-- ===== летний стиль на всю страницу (вариант 3) ===== -->
+<style>
+/* ночной баннер не нужен: первый экран — сцена */
+#afisha{display:none}
+.recs-h{padding-top:56px}
+
+/* фон страницы: лёгкая «бумага» */
+body{background:var(--page) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* рукописный росчерк под каждым заголовком секции */
+.sec-h h2{position:relative}
+.sec-h h2::after{content:"";position:absolute;left:0;bottom:-14px;height:14px;width:0;max-width:300px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14'%3E%3Cpath d='M3 10 C80 3 180 2 297 7' fill='none' stroke='%23DA6150' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E") left/300px 14px no-repeat;
+  transition:width 1s .3s var(--ease)}
+.reveal.in h2::after,.sec-h.reveal.in h2::after{width:60%}
+.sec-h h2 i{margin-top:18px}
+
+/* хедлайнеры — фестивальные ленты */
+.hl{padding:90px 0 70px}
+.hl-wrap{display:grid;gap:0;margin:20px 0;transform:rotate(-2.2deg)}
+.hl-row{padding:14px 0}
+#hlA{background:var(--coral)}
+#hlA .hl-it b{color:#fff}
+#hlA .hl-it small{color:var(--cream)}
+#hlA .hl-it::after{color:#fff}
+#hlA .hl-it:hover b{color:#111}
+#hlB{background:var(--white);box-shadow:0 10px 30px rgba(0,0,0,.06);transform:rotate(3.4deg) translateY(-8px)}
+.hl-row.rev .hl-it b{-webkit-text-stroke:1.5px #111}
+
+/* «у нас уже выступали» — дневное небо */
+.st{background:linear-gradient(180deg,#bfe0f4 0%,#dcedf6 55%,var(--white) 100%);color:#111}
+.st-h h2{color:#111}.st-h small{color:var(--coral)}
+.sn{color:rgba(17,17,17,.13)}
+.sn.lit{color:#111;text-shadow:none}
+.sn::before{color:var(--coral)}
+.sn:hover{color:var(--coral)}
+.st .btn-glass{background:#fff;color:#111;border-color:#111}
+.st-cloud{position:absolute;z-index:0;fill:#fff;opacity:.95;animation:cloud2 70s linear infinite}
+@keyframes cloud2{from{transform:translateX(-30vw)}to{transform:translateX(110vw)}}
+.st-sun{position:absolute;right:7%;top:9%;width:110px;height:110px;border-radius:50%;background:#F5C26B;box-shadow:0 0 0 18px rgba(245,194,107,.25),0 0 0 40px rgba(245,194,107,.12);animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 26px rgba(245,194,107,.2),0 0 0 54px rgba(245,194,107,.08)}}
+
+/* наклейки-дудлы */
+.stk{position:absolute;pointer-events:none;z-index:2}
+.stk.spin{animation:spin 30s linear infinite}
+#about{position:relative}
+#about .stk.sun{right:4%;top:20px;width:86px}
+#full{position:relative}
+#full .stk.arrow{left:calc(var(--g) + 450px);top:78px;width:120px;transform:rotate(8deg)}
+
+/* видео — летняя рамка */
+.vd-main{box-shadow:0 30px 60px rgba(0,0,0,.12)}
+
+/* силуэт парка над подвалом */
+.park-line{display:block;width:100%;height:auto;margin-top:80px;margin-bottom:-2px}
+footer{margin-top:0;border-radius:0}
+.wheel{transform-box:fill-box;transform-origin:center;animation:spin 40s linear infinite}
+
+/* летящие семена одуванчика */
+#fluff{position:fixed;inset:0;z-index:35;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#fluff{display:none}}
+</style>
+
+<!-- Летящие одуванчики убраны по замечанию заказчика. -->
+
+
+
+
+
+<div id="mapModal" role="dialog" aria-modal="true" aria-label="Интерактивная карта парка Маяковского">
+ <div class="box">
+  <div class="bar"><div><span>Карта парка</span><small>Выбирайте ориентиры · колёсико или два пальца — приблизить · тянуть — двигать</small></div></div>
+  <div class="ctl"><button class="x" data-a="x" aria-label="Закрыть карту">×</button><button data-a="+" aria-label="Приблизить карту">+</button><button data-a="-" aria-label="Отдалить карту">−</button><button class="mm-home" data-a="reset" aria-label="Показать всю карту">ВСЯ</button></div>
+  <aside class="mm-panel" aria-label="Ориентиры парка">
+   <div class="mm-panel-head"><span>Ориентиры</span><b>7 мест на карте</b></div>
+   <div class="mm-place-list" id="mmPlaceList" aria-label="Выбрать ориентир"></div>
+   <div class="mm-info" aria-live="polite">
+    <span class="mm-info-type" id="mmInfoType">Главная точка</span>
+    <h3 id="mmInfoTitle">Летний театр</h3>
+    <p id="mmInfoText">Сцена под открытым небом в глубине парка Маяковского.</p>
+    <button type="button" id="mmInfoAction">Показать схему зала</button>
+   </div>
+  </aside>
+  <div class="mm-route-chip">Маршрут: <b id="mmRouteName">Центральный вход</b></div>
+  <div class="vp" id="mmVp"><div class="mz" id="mmZ">
+   <svg viewBox="0 0 1176 1743" width="1176" height="1743">
+    <image href="img/park_map_ours.svg" width="1176" height="1743"/>
+    <g id="mmRouteLines"></g>
+    <image href="img/park_map_labels.svg" width="1176" height="1743" pointer-events="none"/>
+    <g id="mmRouteStarts"></g>
+    <rect x="368" y="514" width="30" height="26" rx="4" fill="#DA6150" opacity=".35"/>
+    <circle cx="383" cy="527" r="8" fill="#DA6150" stroke="#fff" stroke-width="3"/>
+    <circle id="mmStart" cx="246" cy="108" r="7" fill="#fff" stroke="#DA6150" stroke-width="3"/>
+    <g font-family="Mayak,Oswald,Arial Narrow,sans-serif" font-weight="600" font-size="15">
+     <rect x="390" y="470" width="136" height="30" rx="10" fill="#DA6150"/><text x="458" y="490" fill="#fff" text-anchor="middle">ЛЕТНИЙ ТЕАТР</text>
+    </g>
+   </svg>
+  </div><div class="mm-pins" id="mmPins"></div></div>
+ </div>
+</div>
+<script type="module" src="map.js"></script>
+<script>
+(()=>{/* вращение карты и выбор маршрута кнопками слева */
+ const W=document.getElementById('way'),st=W.querySelector('.stage'),pl=W.querySelector('.plane');let rx=50,rz=-16,d=null;
+ const set=()=>{pl.style.setProperty('--rx',rx+'deg');pl.style.setProperty('--rz',rz+'deg')};
+ st.addEventListener('pointerdown',e=>{if(!W.classList.contains('in')||e.target.closest('[data-route-line]'))return;d={x:e.clientX,y:e.clientY,rx,rz,id:e.pointerId};st.setPointerCapture(e.pointerId);pl.classList.add('drag');st.classList.add('grabbing','used')});
+ st.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;rz=d.rz+(e.clientX-d.x)*.35;rx=Math.min(78,Math.max(0,d.rx-(e.clientY-d.y)*.3));set()});
+ const up=()=>{if(!d)return;d=null;pl.classList.remove('drag');st.classList.remove('grabbing')};
+ st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+ st.addEventListener('dblclick',()=>{rx=50;rz=-16;set()});
+
+ /* полноэкранная карта */
+ const M=document.getElementById('mapModal');document.body.appendChild(M);const vp=document.getElementById('mmVp'),z=document.getElementById('mmZ');
+ window.initTheatreModalRoutes?.();
+ let s=1,tx=0,ty=0,min=1,mapOpener=null;const P=new Map();let last=null;
+ const apply=()=>{z.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;document.dispatchEvent(new CustomEvent('theatre-map-view',{detail:{s,tx,ty}}))};
+ const clamp=()=>{const w=vp.clientWidth,h=vp.clientHeight,cw=1176*s,ch=1743*s;
+  const free=(value,size,view)=>{if(size>=view)return Math.min(0,Math.max(view-size,value));const center=(view-size)/2;return Math.min(center+120,Math.max(center-120,value))};
+  tx=free(tx,cw,w);ty=free(ty,ch,h)};
+ const resetView=()=>{const w=vp.clientWidth,h=vp.clientHeight;min=Math.min(w/1176,h/1743);s=min;tx=(w-1176*s)/2;ty=(h-1743*s)/2;clamp();apply()};
+ const zoomAt=(k,cx,cy)=>{const ns=Math.min(min*6,Math.max(min,s*k));tx=cx-(cx-tx)*ns/s;ty=cy-(cy-ty)*ns/s;s=ns;clamp();apply()};
+ const open=()=>{if(M.classList.contains('mm-open'))return;mapOpener=document.activeElement;M.classList.add('mm-open');document.body.style.overflow='hidden';
+  resetView();document.dispatchEvent(new CustomEvent('theatre-map-open'));M.querySelector('.ctl .x')?.focus({preventScroll:true})};
+ window.openTheatreMap=open;
+ const close=()=>{if(!M.classList.contains('mm-open'))return;M.classList.remove('mm-open');document.body.style.overflow='';mapOpener?.focus({preventScroll:true})};
+ document.querySelectorAll('#parkMapOpen,#mapFab').forEach(mini=>{mini.addEventListener('click',open);mini.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
+ M.addEventListener('click',e=>{if(e.target===M)close()});
+ addEventListener('keydown',e=>{
+  if(!M.classList.contains('mm-open'))return;
+  if(e.key==='Escape'){e.preventDefault();close();return}
+  if(e.key!=='Tab')return;
+  const items=[...M.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(n=>n.getClientRects().length&&getComputedStyle(n).visibility!=='hidden');
+  if(!items.length)return;
+  const first=items[0],last=items[items.length-1];
+  if(!M.contains(document.activeElement)){e.preventDefault();first.focus()}
+  else if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+ });
+ M.querySelector('.ctl').addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a;if(a==='x')close();
+  else if(a==='reset')resetView();
+  else if(a){const r=vp.getBoundingClientRect();zoomAt(a==='+'?1.4:1/1.4,r.width/2,r.height/2)}});
+ vp.addEventListener('wheel',e=>{e.preventDefault();const r=vp.getBoundingClientRect();zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+ vp.addEventListener('selectstart',e=>e.preventDefault());vp.addEventListener('dragstart',e=>e.preventDefault());
+ vp.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;e.preventDefault();vp.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});vp.classList.add('grabbing');last=null});
+ vp.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const p=P.get(e.pointerId);
+  if(P.size===1){tx+=e.clientX-p.x;ty+=e.clientY-p.y;clamp();apply()}
+  else if(P.size===2){const [a,b]=[...P.values()];const o=a===p?b:a;const dist=Math.hypot(e.clientX-o.x,e.clientY-o.y);
+   const r=vp.getBoundingClientRect();if(last)zoomAt(dist/last,(e.clientX+o.x)/2-r.left,(e.clientY+o.y)/2-r.top);last=dist}
+  P.set(e.pointerId,{x:e.clientX,y:e.clientY})});
+ const pu=e=>{P.delete(e.pointerId);last=null;if(!P.size)vp.classList.remove('grabbing')};
+ vp.addEventListener('pointerup',pu);vp.addEventListener('pointercancel',pu);
+ addEventListener('resize',()=>{if(M.classList.contains('mm-open')){const w=vp.clientWidth,h=vp.clientHeight;min=Math.min(w/1176,h/1743);s=Math.max(s,min);clamp();apply()}});
+})();
+</script>
+
+<!-- ===== мобильная версия: доводка ===== -->
+<style>html{scroll-padding-top:84px}@media (max-width:900px){html{scroll-padding-top:66px}}</style>
+<style>
+.nav-main a{white-space:nowrap}
+#sInfoPrice{white-space:nowrap}
+@media (max-width:1100px){
+  #full .stk.arrow{display:none}
+  /* Обрезанный кадр фотографии сохраняет пропорции и не наезжает на карточки. */
+  #way .plane{width:min(100%,560px)}
+  #way .stage{height:calc(min(100vw - 2 * var(--g), 560px) * 1.18 + 64px)}
+}
+@media (min-width:981px) and (max-width:1100px){ .nav-main{gap:22px} }
+@media (max-width:820px){
+  #way .plane{width:min(100%,560px)}
+  #way .stage{height:calc(min(100vw - 2 * var(--g), 560px) * 1.18 + 64px)}
+}
+@media (min-width:600px) and (max-width:820px){
+  #way .plane{width:min(92%,520px)}
+  #way .stage{height:calc(min((100vw - 2 * var(--g)) * .92, 520px) * 1.18 + 56px)}
+}
+@media (max-width:720px){
+  /* фильтры афиши — в одну строку с прокруткой */
+  #full .sec-h{gap:16px}
+  #full .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--g));padding:2px var(--g);-webkit-overflow-scrolling:touch}
+  #full .filters::-webkit-scrollbar{display:none}
+  #full .chip{flex:0 0 auto;white-space:nowrap}
+  #fGenre{margin-bottom:20px!important}
+  .demo{display:none}
+  .gatewall{height:calc(100vw * 470 / 1600);margin-top:40px} /* картинка стены целиком, без обрезки краёв */
+  .mnu a{padding:4px 0}
+  #hdr .logo{min-width:0;flex-shrink:1}
+  #hdr .logo img{max-width:100%}
+  #hdr .hdr-cta{flex-shrink:0}
+  /* вид с места: картинка сверху, карточка места под ней (не поверх) */
+  .seat-view{min-height:0;padding-top:78vw;background:var(--white);cursor:default}
+  .seat-view canvas{bottom:auto!important;height:78vw!important}
+  .seat-info{position:relative;left:auto;right:auto;bottom:auto;margin:0;border-radius:0 0 26px 26px;box-shadow:none}
+  .seat-tip{font-size:10px;padding:5px 10px;left:10px;top:10px}
+  .sv-mode{right:10px;top:8px}
+  /* подпись на экране сцены в hero — экран крошечный */
+  .cap{gap:4px}
+  .cap .d{font-size:9px;padding:2px 7px}
+  .cap b{font-size:12px;margin-top:4px;line-height:1.05}
+}
+@media (max-width:560px){
+  /* афиша — 2 колонки, компактные билеты */
+  #full .grid{grid-template-columns:1fr 1fr;gap:12px}
+  .tk{border-radius:18px}
+  .tk:hover{transform:none;box-shadow:none}
+  .tk .ph{aspect-ratio:1/1}
+  .tk .dt{left:8px;top:8px;padding:6px 8px 5px;border-radius:12px}
+  .tk .dt b{font-size:22px}.tk .dt small{font-size:11px}
+  .ft-bot a{display:inline-block;padding:8px 0}
+  .tk .tag{right:8px;top:8px;font-size:11px;padding:3px 8px;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tk .bd{padding:10px 12px 8px}
+  .tk .bd b{font-size:14px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .tk .bd span{font-size:12px;margin-top:4px}
+  .tk .cut{margin:0 10px}
+  .tk .cut::before{left:-21px}.tk .cut::after{right:-21px}
+  .tk .cut::before,.tk .cut::after{width:18px;height:18px;top:-10px}
+  .tk .ft{padding:10px 12px 12px}
+  .tk .ft em{display:none}
+  .tk .ft .btn-red{width:100%;justify-content:center;text-align:center;padding:10px 12px;font-size:14px}
+}
+</style>
+<script>
+/* экран события в hero: когда картинка сцены обрезана (object-fit:cover, не 2:1 — телефон/планшет),
+   ставим экран по координатам самой картинки, чтобы он точно закрывал LED-экран */
+(function(){
+  const stg=document.querySelector('.stg'), p=document.getElementById('portal'); if(!stg||!p) return;
+  const L=.492,T=.586,W=.1935,H=.169;
+  function fit(){
+    const w=stg.clientWidth, h=stg.clientHeight; if(!w||!h) return;
+    if(Math.abs(w/h-2)<.02){ p.style.left=p.style.top=p.style.width=p.style.height=''; return; }
+    const dw=Math.max(w,h*2), dh=dw/2, ox=(w-dw)/2, oy=(h-dh)/2;
+    p.style.left=(ox+L*dw)+'px'; p.style.top=(oy+T*dh)+'px';
+    p.style.width=(W*dw)+'px'; p.style.height=(H*dh)+'px';
+  }
+  fit(); addEventListener('resize',fit); addEventListener('load',fit);
+  if(window.ResizeObserver) new ResizeObserver(fit).observe(stg);
+})();
+</script>
+<style>
+@media (max-width:900px){
+  #hdr{transition:transform .32s cubic-bezier(.2,.7,.2,1)}
+  #hdr.hdr-hide{transform:translateY(-110%)}
+}
+</style>
+<script>
+/* телефон/планшет: шапка прячется при прокрутке вниз и возвращается при прокрутке вверх */
+(function(){
+  var h=document.getElementById('hdr'); if(!h) return;
+  var mq=matchMedia('(max-width:900px)'), last=scrollY, acc=0, tick=false;
+  function upd(){
+    tick=false; var y=scrollY, dy=y-last; last=y;
+    var b=document.getElementById('burger'), open=b&&b.getAttribute('aria-expanded')==='true';
+    if(!mq.matches||open||y<80){h.classList.remove('hdr-hide');acc=0;return}
+    acc=(dy>0)===(acc>0)?acc+dy:dy;          /* копим движение в одну сторону, чтобы не дёргалось */
+    if(acc>24) h.classList.add('hdr-hide');
+    else if(acc<-12) h.classList.remove('hdr-hide');
+  }
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+  mq.addEventListener&&mq.addEventListener('change',upd);
+})();
+</script>
+<!-- ===== Правки заказчика: интерфейс, карточки, билеты и контакты ===== -->
+<style>
+.mnu-mobile{display:none}.mnu a[data-promo-link]{cursor:pointer}
+.theatre-intro{max-width:820px;padding:42px var(--g) 8px}.theatre-intro h2{font:600 clamp(30px,3.2vw,48px)/1 var(--cond);text-transform:uppercase;color:var(--coral)}.theatre-intro p{margin-top:14px;font-size:17px;line-height:1.65;color:#4A3A2E}
+.recs-shell{position:relative}.recs-arrow{display:none;position:absolute;z-index:4;top:calc(50% - 44px);width:48px;height:48px;border:0;border-radius:50%;background:var(--coral);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 8px 24px rgba(43,32,25,.22)}.recs-arrow.prev{left:14px}.recs-arrow.next{right:14px}@media(min-width:901px){.recs-arrow{display:block}}
+.tk-main{display:block;flex:1}.tk .bd .desc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;margin-top:10px;font-size:14px;line-height:1.45;color:#4A3A2E}.tk .bd .time{margin-top:10px}.tk .age{text-align:right;margin-top:10px;font:600 18px var(--cond);color:#2B2019}.tk .ft{gap:10px}.tk .details{font-size:13px;text-decoration:underline;text-underline-offset:3px}.tk .ft button{border:0}.tk .tag{color:#2B2019}.tk .badges{position:absolute;left:14px;bottom:14px;display:flex;gap:6px;flex-wrap:wrap}.tk .badge{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;background:var(--coral);color:#fff;font-size:12px;font-weight:700;line-height:1}.tk .badge.percent{background:#2B2019;color:#fff}.tk .badge svg{width:14px;height:14px;fill:currentColor}.chip.promo{display:inline-flex;align-items:center;gap:5px;color:#C84638;font-family:var(--hand);font-size:20px;font-weight:600}.chip.promo svg{width:18px;height:18px;fill:currentColor}.chip.promo.on{background:#F9D8D1;color:#A83226;border-color:#C84638}
+.route-picker{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px;max-width:350px}.route-picker button{border:1px solid #CDBFA9;background:var(--white);color:#4A3A2E;border-radius:999px;padding:7px 10px;font-size:11px;cursor:pointer}.route-picker button.on{background:#2B2019;color:#fff;border-color:#2B2019}
+#way{grid-template-columns:minmax(230px,.7fr) minmax(420px,1.8fr) minmax(340px,380px)}
+#way .parking{min-height:620px;padding:36px 32px;display:flex;flex-direction:column}
+#way .parking .park-map-open{margin-top:auto}
+#mapModal .mm-route{fill:none;stroke:#E7A096;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.85}#mapModal .mm-route-bg{fill:none;stroke:#fff;stroke-width:11;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.parking h3{font:600 52px/1 var(--cond);text-transform:uppercase;color:var(--coral);margin:4px 0 20px}.parking-k{font:500 24px var(--hand);color:#6A5A4C}.parking h4{font:600 21px var(--cond);text-transform:uppercase;margin:24px 0 10px}.parking p{font-size:18px;line-height:1.55;margin-top:14px}.parking p b{font-size:18px}.parking p span{display:inline;color:#5A4636;font:inherit;font-weight:600;margin:0;white-space:normal}.parking .park-map-open{cursor:pointer;flex:0 0 auto}
+@media(max-width:1200px){#way{grid-template-columns:1fr}#way .parking{min-height:0}#way .parking .park-map-open{margin-top:26px}}
+@media(max-width:480px){#way .parking{padding:30px 24px}.parking p{font-size:17px}}
+.map-fab{display:none;position:fixed;right:16px;bottom:76px;z-index:65;align-items:center;gap:8px;border:0;border-radius:999px;background:var(--coral);color:#fff;padding:13px 17px;font:600 14px var(--cond);text-transform:uppercase;box-shadow:0 10px 30px rgba(43,32,25,.28);cursor:pointer}.map-fab svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8}
+footer .ft-top{grid-template-columns:1.25fr repeat(4,1fr);gap:26px}footer .ft-brand .soc a{background:var(--coral);border-color:var(--coral)!important;color:#fff;min-width:44px;width:44px;height:44px}footer .ft-brand .soc a:hover{background:#B8473A}footer .ft-brand .soc svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8}.ft-sub{margin-top:22px}.ft-sub label{display:block;font:600 15px var(--cond);text-transform:uppercase;margin-bottom:8px}.ft-sub>div{display:flex;gap:6px}.ft-sub input{min-width:0;width:100%;border:1px solid #CDBFA9;background:var(--white);border-radius:999px;padding:10px 12px;font-size:13px}.ft-sub .btn-red{padding:9px 12px;font-size:12px}.ft-inn{display:inline-block;margin:0;font:inherit;color:inherit}.ft-bot{align-items:center}
+.event-modal,.ticket-modal{position:fixed;inset:0;background:rgba(43,32,25,.68);backdrop-filter:blur(7px);padding:3vh 3vw;overflow:auto;overscroll-behavior:contain}
+.event-modal{z-index:170}.ticket-modal{z-index:180}.event-modal[hidden],.ticket-modal[hidden]{display:none}
+.event-box{position:relative;width:min(1160px,100%);max-height:94svh;margin:auto;background:var(--page);border-radius:24px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.35)}
+.event-close,.ticket-close{flex:0 0 44px;width:44px;height:44px;border:0;border-radius:50%;background:var(--coral);color:#fff;font-size:25px;line-height:1;cursor:pointer;transition:background .2s,transform .2s}
+.event-close:hover,.ticket-close:hover{background:#B8473A;transform:rotate(4deg)}
+.event-close:focus-visible,.ticket-close:focus-visible,.event-buy:focus-visible,.ticket-fallback a:focus-visible{outline:3px solid #2B2019;outline-offset:3px}
+.event-close{position:absolute;z-index:2;right:18px;top:18px;box-shadow:0 6px 20px rgba(43,32,25,.24)}
+.event-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);height:94svh;min-height:570px;max-height:850px}
+.event-photo{position:relative;min-height:0;height:100%;background:#E7DED0}.event-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.event-content{display:flex;flex-direction:column;align-items:flex-start;padding:48px 44px 36px;min-width:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#CDBFA9 transparent}
+.event-kicker,.ticket-kicker{font:600 14px var(--cond);letter-spacing:.12em;text-transform:uppercase;color:#6A5A4C}
+.event-date{margin-top:24px;font:600 22px var(--cond);text-transform:uppercase;color:var(--coral)}
+.event-content h2{margin-top:8px;font:600 clamp(32px,3.5vw,48px)/1.04 var(--cond);text-transform:uppercase;color:#2B2019}
+.event-facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.event-fact{padding:9px 13px;border:1px solid #D8CBB9;border-radius:999px;font-size:14px;color:#2B2019;background:var(--white)}
+.event-lead{width:100%;margin:22px 0 0;font-size:17px;line-height:1.55;font-weight:600;color:#4A3A2E}
+.event-section-title{width:100%;margin-top:28px;padding-top:22px;border-top:1px solid #D8CBB9;font:600 20px var(--cond);letter-spacing:.05em;text-transform:uppercase;color:#2B2019}
+.event-description{width:100%;margin-top:14px;font-size:16px;line-height:1.65;color:#4A3A2E}.event-description p{margin:0 0 16px}.event-description p:last-child{margin-bottom:0}
+.event-venue{width:100%;margin-top:auto;padding-top:26px}.event-venue b{display:block;font:600 15px var(--cond);letter-spacing:.06em;text-transform:uppercase}.event-venue span{display:block;margin-top:6px;font-size:14px;line-height:1.5;color:#6A5A4C}
+.event-buy{flex:0 0 auto;margin-top:22px;min-height:50px;padding:0 28px;border:0;cursor:pointer;font-size:17px}
+.ticket-box{position:relative;width:min(1320px,100%);margin:auto;background:var(--page);border-radius:24px;padding:24px;box-shadow:0 30px 90px rgba(0,0,0,.35)}
+.ticket-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}.ticket-heading{min-width:0}.ticket-head h2{margin-top:6px;font:600 clamp(28px,3vw,46px)/1.05 var(--cond);text-transform:uppercase;color:var(--coral)}
+.ticket-meta{margin-top:10px;font:500 17px var(--cond);text-transform:uppercase;color:#4A3A2E}
+.ticket-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.65fr);gap:20px}.ticket-grid>*{min-width:0}
+.ticket-widget{display:grid;min-height:520px;background:var(--white);border-radius:18px;padding:18px;overflow:auto}.ticket-widget>*{min-width:0}
+.ticket-aside{display:flex;flex-direction:column;gap:16px;min-width:0}.ticket-event,.ticket-seat{background:var(--white);border-radius:18px;padding:16px;min-width:0}
+.ticket-event-photo{position:relative;aspect-ratio:16/8;overflow:hidden;border-radius:12px;background:#E7DED0}.ticket-event-photo img{width:100%;height:100%;object-fit:cover}.ticket-event-photo[hidden]{display:none}
+.ticket-age{position:absolute;right:10px;bottom:10px;padding:6px 9px;border-radius:999px;background:var(--white);color:#2B2019;font:600 15px var(--cond)}
+.ticket-event-info{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px}.ticket-event-info b{font:600 20px var(--cond);text-transform:uppercase}.ticket-event-info span{font-size:14px;color:#6A5A4C;text-align:right}
+.ticket-seat h3{font:600 24px var(--cond);text-transform:uppercase}.ticket-seat svg{width:100%;height:auto;max-height:390px}.ticket-seat .pill{margin-top:10px}.ticket-note{font-size:12px;color:#6A5A4C;margin-top:10px;line-height:1.45}
+.ticket-loading,.ticket-fallback{align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:480px;text-align:center;gap:16px;padding:36px}
+.ticket-loading svg{width:42px;height:42px;fill:none;stroke:var(--coral);stroke-width:3;stroke-linecap:round;animation:ticketSpin 1s linear infinite}.ticket-loading b,.ticket-fallback h3{font:600 28px var(--cond);text-transform:uppercase;color:#2B2019}.ticket-loading span{font-size:14px;color:#6A5A4C}
+.ticket-fallback>svg{width:64px;height:64px;fill:none;stroke:var(--coral);stroke-width:1.5}.ticket-fallback p{max-width:470px;margin:0;font-size:16px;line-height:1.6;color:#4A3A2E}.ticket-fallback a{min-height:52px;display:inline-flex;align-items:center;justify-content:center;margin-top:6px;padding:0 30px;font-size:17px}
+@keyframes ticketSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.event-close,.ticket-close{transition:none}.ticket-loading svg{animation:none}}
+@media(max-width:1200px){footer .ft-top{grid-template-columns:repeat(3,1fr)}.ticket-grid{grid-template-columns:1fr}.ticket-aside{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.ticket-seat svg{max-height:360px}}
+@media(max-width:900px){.mnu-desktop{display:none}.mnu-mobile{display:flex}.map-fab{display:flex}#way .pin span{font-size:11px;padding:6px 9px}.route-picker{max-width:100%}}
+@media(max-width:720px){#full{padding-top:36px}.theatre-intro{padding-top:30px}.theatre-intro p{font-size:16px}.gl{height:100svh;min-height:600px;margin:0;border-radius:0}.gl-ph img{object-position:50% 50%;transform:scale(1.04)}.gl-in{padding-bottom:28px}.gl-t{font-size:clamp(38px,11vw,60px)}footer .ft-top{grid-template-columns:1fr 1fr}.ft-brand{grid-column:1/-1}.tk .bd .desc{-webkit-line-clamp:3;font-size:12px}.tk .ft{flex-direction:column;align-items:stretch}.tk .details{text-align:center;order:2}.tk .badges{left:8px;bottom:8px}.tk .badge{font-size:10px;padding:5px 7px}.route-picker button{font-size:12px;padding:9px 11px}
+.event-modal,.ticket-modal{padding:0}.event-box,.ticket-box{min-height:100svh;border-radius:0}.event-box{max-height:none}.event-layout{grid-template-columns:1fr;height:auto;min-height:100svh;max-height:none}.event-photo{min-height:250px;height:38svh;max-height:360px}.event-content{padding:28px 20px 32px;overflow:visible}.event-date{margin-top:18px}.event-content h2{font-size:clamp(30px,9vw,42px)}.event-lead{font-size:16px}.event-description{font-size:16px}.event-venue{margin-top:24px}.event-buy{width:100%}
+.ticket-box{padding:18px 16px 28px}.ticket-head{margin-bottom:18px}.ticket-head h2{font-size:clamp(27px,8vw,40px);padding-right:4px}.ticket-meta{font-size:15px;line-height:1.5}.ticket-widget{padding:10px;min-height:390px}.ticket-loading,.ticket-fallback{min-height:370px;padding:26px 18px}.ticket-aside{display:flex}.ticket-event-photo{aspect-ratio:16/9}.ticket-seat svg{max-height:440px}}
+@media(max-width:480px){footer .ft-top{grid-template-columns:1fr}.ft-brand{grid-column:auto}.map-fab span{display:none}.map-fab{padding:13px;border-radius:50%}}
+</style>
+<div class="event-modal" id="eventModal" role="dialog" aria-modal="true" aria-labelledby="eventTitle" hidden>
+ <div class="event-box">
+  <button type="button" class="event-close" id="eventClose" aria-label="Закрыть подробности события">×</button>
+  <div class="event-layout">
+   <div class="event-photo" id="eventPhoto"><img id="eventImage" src="" alt=""></div>
+   <div class="event-content">
+    <span class="event-kicker">Летний театр · афиша сезона</span>
+    <div class="event-date" id="eventDate"></div>
+    <h2 id="eventTitle"></h2>
+    <div class="event-facts"><span class="event-fact" id="eventTime"></span><span class="event-fact" id="eventAge"></span></div>
+    <p class="event-lead" id="eventLead"></p>
+    <div class="event-section-title">О событии</div>
+    <div class="event-description" id="eventDescription"></div>
+    <div class="event-venue"><b>Место проведения</b><span>Летний театр в парке Маяковского<br>ул. Мичурина, 230, корп. 25</span></div>
+    <button type="button" class="pill btn-red tk-buy event-buy" id="eventBuy">Купить билет</button>
+   </div>
+  </div>
+ </div>
+</div>
+<div class="ticket-modal" id="ticketModal" role="dialog" aria-modal="true" aria-labelledby="ticketTitle" hidden>
+ <div class="ticket-box">
+  <div class="ticket-head"><div class="ticket-heading"><span class="ticket-kicker">Летний театр · онлайн-билеты</span><h2 id="ticketTitle">Билеты</h2><div class="ticket-meta" id="ticketMeta"></div></div><button type="button" class="ticket-close" id="ticketClose" aria-label="Закрыть покупку билетов">×</button></div>
+  <div class="ticket-grid">
+   <div class="ticket-widget" id="ticketWidget"></div>
+   <div class="ticket-aside">
+    <div class="ticket-event"><div class="ticket-event-photo" id="ticketEventPhoto"><img id="ticketEventImage" src="" alt=""><span class="ticket-age" id="ticketAge"></span></div><div class="ticket-event-info"><b id="ticketEventDate"></b><span>В парке Маяковского</span></div></div>
+    <div class="ticket-seat"><h3>Схема зала</h3><div id="ticketSeatPlan"></div><a class="pill btn-red" id="ticketToSeats" href="#seats">Смотреть схему зала</a><p class="ticket-note">Оригинальная схема поможет сориентироваться. Актуальные места доступны при оформлении билета.</p></div>
+   </div>
+  </div>
+ </div>
+</div>
+<script>
+(()=>{
+ const modal=document.getElementById('ticketModal'),widgetBox=document.getElementById('ticketWidget'),title=document.getElementById('ticketTitle'),seatBox=document.getElementById('ticketSeatPlan');
+ const eventModal=document.getElementById('eventModal'),eventClose=document.getElementById('eventClose'),eventBuy=document.getElementById('eventBuy');
+ let activeWidget=null,token=0,lastFocus=null,lastDetailsFocus=null,eventsPromise=null;
+ const dealerName='YandexTicketsDealer',dealer=window[dealerName]=window[dealerName]||[];let dealerLoaded=false;
+ dealer.push(['setDefaultClientKey','886ffe1f-c649-4316-9089-1f8971c3bb7e']);dealer.push(['setDefaultRegionId',54]);
+ function getEvents(){if(!eventsPromise)eventsPromise=fetch('events2026.json').then(r=>r.json());return eventsPromise}
+ function syncBodyLock(){const locked=!modal.hidden||!eventModal.hidden;document.body.style.overflow=locked?'hidden':''}
+ function loadDealer(){if(dealerLoaded)return;dealerLoaded=true;const sc=document.createElement('script');sc.async=true;sc.src='https://widget.afisha.yandex.ru/dealer/dealer.js';document.head.appendChild(sc)}
+ function saleAvailable(id){return new Promise(resolve=>{const cb='__yandexSale'+Date.now()+Math.random().toString(36).slice(2),sc=document.createElement('script');let done=false;const finish=value=>{if(done)return;done=true;clearTimeout(timer);delete window[cb];sc.remove();resolve(value)};const timer=setTimeout(()=>finish(null),10000);window[cb]=data=>{const sessions=data&&data.result&&Array.isArray(data.result.sessions)?data.result.sessions:[];finish(sessions.some(s=>s.saleAvailable===true))};sc.onerror=()=>finish(null);sc.src='https://widget.afisha.yandex.ru/api/tickets/v1/sessions/sale-available?sessions_ids='+encodeURIComponent(id)+'&clientKey=886ffe1f-c649-4316-9089-1f8971c3bb7e&callback='+cb;document.head.appendChild(sc)})}
+ function destroyWidget(){if(activeWidget){try{activeWidget.unmount();activeWidget.destroy()}catch(_){}}activeWidget=null;widgetBox.textContent=''}
+ function close(){if(modal.hidden)return;token++;destroyWidget();modal.hidden=true;syncBodyLock();if(lastFocus)lastFocus.focus({preventScroll:true})}
+ function showLoading(){widgetBox.innerHTML='<div class="ticket-loading" role="status"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 4a18 18 0 1 1-12.7 5.3"/></svg><b>Готовим покупку</b><span>Загружаем актуальные места и способы оформления</span></div>'}
+ function open(event){if(!event)return;const my=++token;lastFocus=document.activeElement;destroyWidget();showLoading();title.textContent=event.t||'Билеты';
+  document.getElementById('ticketMeta').textContent=[event.date,event.wd,event.time].filter(Boolean).join(' · ');
+  const image=document.getElementById('ticketEventImage'),photo=document.getElementById('ticketEventPhoto');photo.hidden=!event.img;image.src=event.img||'';image.alt=event.t?`Афиша: ${event.t}`:'';
+  document.getElementById('ticketEventDate').textContent=event.date||'';const age=document.getElementById('ticketAge');age.textContent=event.age||'';age.hidden=!event.age;
+  modal.hidden=false;syncBodyLock();seatBox.textContent='';const plan=document.getElementById('seatPlan');if(plan&&plan.children.length){const clone=plan.cloneNode(true);clone.removeAttribute('id');clone.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));seatBox.appendChild(clone)}
+  if(event.widget){loadDealer();dealer.push(['getDealer',async function(d){if(my!==token)return;let candidate=null;try{candidate=d.Widget(event.widget,'session',{target:widgetBox,onReadyToClose:close});const available=await saleAvailable(event.widget);if(my!==token){candidate.destroy();return}if(location.protocol!=='https:'||available!==true){const ticketUrl=candidate.url();candidate.destroy();fallback({...event,ticketUrl},location.protocol!=='https:'?'insecure':available===false?'unavailable':'unverified');return}activeWidget=candidate;activeWidget.mount({style:{height:'620px'}})}catch(_){if(candidate)try{candidate.destroy()}catch(__){}if(my===token)fallback(event)}}])}else fallback(event);
+  document.getElementById('ticketClose').focus({preventScroll:true});
+ }
+ function fallback(event,reason){widgetBox.innerHTML='';const wrap=document.createElement('div');wrap.className='ticket-fallback';wrap.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 20h40v9a5 5 0 0 0 0 10v9H12v-9a5 5 0 0 0 0-10v-9Z"/><path d="M36 20v5m0 7v4m0 7v5"/></svg>';
+  const heading=document.createElement('h3');heading.textContent=reason==='unavailable'?'Продажа пока недоступна':reason==='unverified'?'Проверить покупку':reason==='insecure'?'Переход к покупке':'Перейти к билетам';
+  const p=document.createElement('p');p.textContent=reason==='insecure'?'Покупка откроется на защищённой странице Яндекс Афиши. На опубликованном сайте билетный сервис будет встроен в это окно.':reason==='unavailable'?'Онлайн-продажа этого события завершена или пока недоступна. Актуальные сведения — на странице события.':reason==='unverified'?'Не удалось проверить доступность онлайн-продажи. Актуальные сведения и вариант покупки — на странице события.':'Онлайн-покупка и актуальная информация доступны на официальной странице события.';
+  const a=document.createElement('a');a.className='pill btn-red';a.href=reason==='insecure'?event.ticketUrl:event.url;a.target='_blank';a.rel='noopener';a.textContent=event.cta||(reason==='insecure'?'Перейти к покупке':'Страница события');wrap.append(heading,p,a);widgetBox.appendChild(wrap)}
+ function closeDetails(){if(eventModal.hidden)return;eventModal.hidden=true;syncBodyLock();if(lastDetailsFocus)lastDetailsFocus.focus({preventScroll:true})}
+ async function openDetails(idx,trigger){const all=await getEvents(),event=all[idx];if(!event)return;lastDetailsFocus=trigger||document.activeElement;
+  document.getElementById('eventDate').textContent=event.date||'';document.getElementById('eventTitle').textContent=event.t||'Событие';
+  document.getElementById('eventTime').textContent=[event.wd,event.time].filter(Boolean).join(' · ')||'Время уточняется';
+  const age=document.getElementById('eventAge');age.textContent=event.age||'';age.hidden=!event.age;
+  const lead=document.getElementById('eventLead');lead.textContent=event.text||'';lead.hidden=!event.text;
+  const description=document.getElementById('eventDescription');description.textContent='';const paragraphs=Array.isArray(event.details)&&event.details.length?event.details:[event.text].filter(Boolean);paragraphs.forEach(text=>{const p=document.createElement('p');p.textContent=text;description.appendChild(p)});description.hidden=!paragraphs.length;
+  const photo=document.getElementById('eventPhoto'),image=document.getElementById('eventImage');photo.hidden=!event.img;image.src=event.img||'';image.alt=event.t?`Афиша: ${event.t}`:'';
+  eventBuy.dataset.event=String(idx);eventBuy.textContent=event.cta||'Купить билет';eventModal.hidden=false;eventModal.scrollTop=0;eventModal.querySelector('.event-content').scrollTop=0;syncBodyLock();eventClose.focus({preventScroll:true})}
+ function trapFocus(e,box){const items=[...box.querySelectorAll('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(n=>!n.hidden&&n.getClientRects().length);if(!items.length)return;const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+ document.addEventListener('click',e=>{const details=e.target.closest('[data-event-details]');if(details){e.preventDefault();openDetails(+details.dataset.eventDetails,details);return}const buy=e.target.closest('.tk-buy');if(buy){e.preventDefault();getEvents().then(all=>open(all[+buy.dataset.event]));return}const hero=e.target.closest('#glBuy');if(hero&&hero._event){e.preventDefault();open(hero._event)}});
+ eventClose.addEventListener('click',closeDetails);eventModal.addEventListener('click',e=>{if(e.target===eventModal)closeDetails()});
+ document.getElementById('ticketClose').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close()});document.getElementById('ticketToSeats').addEventListener('click',()=>{close();closeDetails()});
+ addEventListener('keydown',e=>{if(e.key==='Escape'){if(!modal.hidden)close();else if(!eventModal.hidden)closeDetails()}else if(e.key==='Tab'){if(!modal.hidden)trapFocus(e,modal);else if(!eventModal.hidden)trapFocus(e,eventModal)}});
+ document.getElementById('recsPrev').onclick=()=>document.getElementById('recs').scrollBy({left:-innerWidth*.75,behavior:'smooth'});document.getElementById('recsNext').onclick=()=>document.getElementById('recs').scrollBy({left:innerWidth*.75,behavior:'smooth'});
+ document.querySelectorAll('[data-promo-link]').forEach(a=>a.addEventListener('click',()=>{const chip=document.querySelector('#fGenre [data-g="promo"]');if(chip)chip.click()}));
+})();
+</script>
+
+<link rel="stylesheet" href="corrections.css">
+<link rel="stylesheet" href="experience.css">
+<script type="module" src="seat.js"></script>
+<script src="content.js" defer></script>
+<script src="common.js" defer></script>
+<script type="module" src="experience.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.test-tmp/
+.tools/
+verification/
+img/candidates/
+references/
+blender/*.blend1

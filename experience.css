@@ -1,0 +1,65 @@
+/* Спокойная динамика поверх существующего дизайна. Контент никогда не скрывается в CSS. */
+@view-transition{navigation:auto}
+
+:root{--xp-ease:cubic-bezier(.22,1,.36,1)}
+html{scroll-behavior:smooth}
+
+::view-transition-old(root){animation:xp-page-out .16s ease-in both}
+::view-transition-new(root){animation:xp-page-in .28s var(--xp-ease) both}
+@keyframes xp-page-out{to{opacity:0;transform:translateY(-4px)}}
+@keyframes xp-page-in{from{opacity:0;transform:translateY(8px)}}
+
+.xp-scroll-progress{position:fixed;z-index:400;top:0;left:0;width:100%;height:3px;background:var(--coral,#DA6150);transform:scaleX(0);transform-origin:0 50%;pointer-events:none;will-change:transform}
+
+/* Единый отклик элементов управления без изменения их размеров и палитры. */
+.pill,.button,.chip,.route-picker button,.sv-mode button,.recs-arrow,.season-nav a{
+ transition-property:transform,background-color,border-color,color,box-shadow;
+ transition-duration:.22s;
+ transition-timing-function:var(--xp-ease)
+}
+.pill:active,.button:active,.chip:active,.recs-arrow:active{transform:translateY(1px) scale(.985)}
+.text-link,.inline-links a,.back,.footer-grid a,footer a{transition:color .2s ease,opacity .2s ease}
+
+/* Тактильная обратная связь карточек. Орбита артистов намеренно исключена. */
+.tk,.event-card,.content>.card,.content>section>.card,.content .cards>.card,.partner-logo{
+ transition:transform .24s var(--xp-ease),box-shadow .24s var(--xp-ease),border-color .24s ease
+}
+@media(hover:hover){
+ .event-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px -25px rgba(43,32,25,.42)}
+ .content .card:hover{transform:translateY(-3px);box-shadow:0 24px 46px -32px rgba(43,32,25,.5)}
+ .partner-logo:hover{transform:translateY(-3px);box-shadow:0 18px 36px -28px rgba(43,32,25,.45)}
+}
+
+/* Меню и раскрывающиеся ответы. */
+.mnu:not([hidden]),.site-nav.open{animation:xp-menu-in .24s var(--xp-ease) both}
+@keyframes xp-menu-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.faq-item[open] .faq-answer,.news-card details[open] .news-text{animation:xp-answer-in .24s var(--xp-ease) both}
+@keyframes xp-answer-in{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+
+/* Все существующие диалоги сохраняют свою логику, фокус и блокировку прокрутки. */
+.event-modal:not([hidden]),.ticket-modal:not([hidden]),.subscribe-modal:not([hidden]){animation:xp-backdrop-in .22s ease-out both}
+.event-modal:not([hidden]) .event-box,.ticket-modal:not([hidden]) .ticket-box,.subscribe-modal:not([hidden]) .subscribe-box{animation:xp-dialog-in .28s var(--xp-ease) both}
+#mapModal.mm-open .box{animation:xp-dialog-in .28s var(--xp-ease) both}
+.seat-dialog[open]{animation:xp-dialog-in .26s var(--xp-ease) both}
+.seat-dialog[open]::backdrop{animation:xp-backdrop-in .22s ease-out both}
+@keyframes xp-backdrop-in{from{opacity:0}to{opacity:1}}
+@keyframes xp-dialog-in{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* На узких экранах никаких горизонтальных сдвигов и лишних эффектов. */
+@media(max-width:720px){
+ ::view-transition-old(root){animation-duration:.12s}
+ ::view-transition-new(root){animation-duration:.22s}
+ .xp-scroll-progress{height:2px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ @view-transition{navigation:none}
+ html{scroll-behavior:auto}
+ ::view-transition-old(root),::view-transition-new(root){animation:none}
+ .xp-scroll-progress{display:none}
+ .pill,.button,.chip,.route-picker button,.sv-mode button,.recs-arrow,.season-nav a,.tk,.event-card,.content .card,.partner-logo{transition:none}
+ .mnu:not([hidden]),.site-nav.open,.faq-item[open] .faq-answer,.news-card details[open] .news-text,
+ .event-modal:not([hidden]),.ticket-modal:not([hidden]),.subscribe-modal:not([hidden]),
+ .event-modal:not([hidden]) .event-box,.ticket-modal:not([hidden]) .ticket-box,.subscribe-modal:not([hidden]) .subscribe-box,
+ #mapModal.mm-open .box,.seat-dialog[open],.seat-dialog[open]::backdrop{animation:none}
+}
