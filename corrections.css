@@ -780,6 +780,7 @@ footer#contacts:not(.footer) .ft-bot{margin-top:48px}
  #legends .lg-copy .sec-h{justify-content:center}
  #legends .lg-copy .sec-h h2{text-align:center}
  #legends .lg-copy .lg-gallery-bar{justify-content:center}
+ #legends .lg-copy .lg-gallery-controls{margin-left:0}
  #legends .lg-stage .lg-gallery{gap:12px;margin:22px auto 0;padding:0 calc(50vw - min(33vw,150px)) 20px;scroll-padding:0 calc(50vw - min(33vw,150px))}
  #legends .lg-card,#legends .lg-card:nth-of-type(n){flex-basis:min(66vw,300px);width:min(66vw,300px);scroll-snap-align:center}
  .lg-card-inner{padding:7px 7px 12px}
