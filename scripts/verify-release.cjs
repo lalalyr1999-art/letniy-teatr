@@ -15,7 +15,7 @@ if (!baseUrl) {
   console.error('Укажите SITE_URL, например: SITE_URL=https://example.ru/letniy-teatr/ npm run verify:release');
   process.exit(1);
 }
-if (!existsSync(path.join(root, 'dist', 'index.html'))) {
+if (distMode && !existsSync(path.join(root, 'dist', 'index.html'))) {
   console.error('Папка dist не найдена. Сначала выполните npm run build.');
   process.exit(1);
 }
