@@ -789,7 +789,7 @@ footer{background:#111;color:#cfcfcf;margin-top:72px;padding:56px var(--g) 28px;
    <div class="seat-dialog-plan" tabindex="0" role="region" aria-label="Увеличенная интерактивная схема зала"></div>
    <div class="seat-dialog-foot"><div><span>Выбранное место</span><b id="seatDialogSelection">Место не выбрано</b></div><a class="pill btn-red" id="seatDialogEvent" href="#full">Выбрать событие</a></div>
   </dialog>
-  <div class="sv-photo" id="svPhoto" role="dialog" aria-modal="true" aria-label="Похожий архивный ракурс" hidden><figure><button type="button" class="x" aria-label="Закрыть фотографию">×</button><img alt=""><figcaption></figcaption></figure></div>
+  <div class="sv-photo" id="svPhoto" hidden><figure><button type="button" class="x" aria-label="Закрыть фотографию">×</button><img alt=""><figcaption></figcaption></figure></div>
 </section>
 
 <!-- ===== видео: обложка раскрывается на прокрутке, плеер ВК грузится по клику ===== -->
@@ -1180,17 +1180,7 @@ footer{margin-top:0;border-radius:0}
  const close=()=>{if(!M.classList.contains('mm-open'))return;M.classList.remove('mm-open');document.body.style.overflow='';mapOpener?.focus({preventScroll:true})};
  document.querySelectorAll('#parkMapOpen,#mapFab').forEach(mini=>{mini.addEventListener('click',open);mini.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
  M.addEventListener('click',e=>{if(e.target===M)close()});
- addEventListener('keydown',e=>{
-  if(!M.classList.contains('mm-open'))return;
-  if(e.key==='Escape'){e.preventDefault();close();return}
-  if(e.key!=='Tab')return;
-  const items=[...M.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(n=>n.getClientRects().length&&getComputedStyle(n).visibility!=='hidden');
-  if(!items.length)return;
-  const first=items[0],last=items[items.length-1];
-  if(!M.contains(document.activeElement)){e.preventDefault();first.focus()}
-  else if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
-  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
- });
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&M.classList.contains('mm-open'))close()});
  M.querySelector('.ctl').addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a;if(a==='x')close();
   else if(a==='reset')resetView();
   else if(a){const r=vp.getBoundingClientRect();zoomAt(a==='+'?1.4:1/1.4,r.width/2,r.height/2)}});

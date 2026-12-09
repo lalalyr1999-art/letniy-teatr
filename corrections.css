@@ -137,7 +137,7 @@ button,a{touch-action:manipulation}
 .mnu-social a{min-height:44px;display:inline-flex;align-items:center}
 .mnu-subscribe{align-self:flex-start;min-height:44px;cursor:pointer}
 footer .ft-sub{border:0;background:transparent;padding:0;text-align:left;cursor:pointer}
-footer .ft-sub small{display:block;font-size:12px;line-height:1.45;margin-top:9px;max-width:330px}
+footer .ft-sub small{display:block;font-size:11px;line-height:1.45;margin-top:9px;max-width:330px}
 footer .ft-sub a{text-decoration:underline;text-underline-offset:2px}
 footer .ft-top a{line-height:1.7}
 footer .ft-brand .soc a{display:grid;place-items:center;line-height:1}
@@ -153,7 +153,7 @@ footer .ft-brand .soc a{display:grid;place-items:center;line-height:1}
 .subscribe-form label{font:600 15px var(--cond);text-transform:uppercase}
 .subscribe-form input{width:100%;min-height:50px;border:1.5px solid #CDBFA9;border-radius:999px;background:#fff;padding:10px 18px;font:16px var(--text);color:var(--ink)}
 .subscribe-form .pill{min-height:50px;border:0;cursor:pointer;font-size:16px}
-.subscribe-consent{font-size:12px!important;line-height:1.45!important;color:#5A4636}
+.subscribe-consent{font-size:11px!important;line-height:1.45!important;color:#5A4636}
 .subscribe-consent a{text-decoration:underline;text-underline-offset:2px}
 .subscribe-status{font-size:14px;line-height:1.5;margin-top:12px;padding:12px;border-radius:12px;background:#EAF2E4}
 .subscribe-status:empty{display:none}
@@ -644,11 +644,10 @@ footer#contacts .ring-row{background-color:var(--page)}
 #legends .lg-stage .lg-card:hover img,#legends .lg-stage .lg-card:focus-visible img{transform:none}
 #legends .lg-stage .lg-progress{width:calc(100% - 88px);max-width:360px;margin:-20px auto 0}
 #legends>.lg-foot{justify-content:flex-start;width:min(1240px,calc(100% - 2 * var(--g)));margin:22px auto 0;padding:0}
-footer#contacts:not(.footer){min-height:0;display:flex;flex-direction:column;justify-content:flex-start;padding-top:56px}
-footer#contacts:not(.footer) .ft-bot{margin-top:48px}
-.gatewall.gate-photo{height:auto;min-height:0;max-height:none}
-.gatewall.gate-photo picture{height:auto}
-.gatewall.gate-photo img{height:auto;aspect-ratio:auto;object-fit:contain;object-position:center}
+footer#contacts:not(.footer){min-height:85svh;display:flex;flex-direction:column;justify-content:space-between;padding-top:64px}
+footer#contacts:not(.footer) .ft-bot{margin-top:80px}
+.gatewall.gate-photo{height:60svh;min-height:420px;max-height:760px}
+.gatewall.gate-photo img{height:100%;object-fit:cover;object-position:center}
 @media(max-width:1100px){.lg-editorial{grid-template-columns:minmax(250px,.75fr) minmax(0,1.25fr);gap:24px}#legends .lg-stage .lg-gallery{padding-inline:calc(50% - 105px)}#legends .lg-stage .lg-card,#legends .lg-stage .lg-card:nth-of-type(n){--card-w:210px}}
 @media(max-width:900px){.lg-editorial{grid-template-columns:1fr;gap:26px}#legends .lg-copy .sec-h h2{max-width:14ch}.lg-lead{max-width:55ch}.lg-current{max-width:560px}#legends .lg-copy .lg-gallery-bar{max-width:560px}.lg-stage{width:100%}}
 @media(max-width:720px){
@@ -667,15 +666,14 @@ footer#contacts:not(.footer) .ft-bot{margin-top:48px}
  #legends .lg-stage .lg-card,#legends .lg-stage .lg-card:nth-of-type(n){--card-w:220px}
  #legends .lg-stage .lg-progress{width:52%;margin:-16px auto 0}
  #legends>.lg-foot{margin-top:24px}
- footer#contacts:not(.footer){min-height:0;padding-top:40px}
+ footer#contacts:not(.footer){min-height:125svh;padding-top:40px}
  footer#contacts:not(.footer) .ft-top{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:26px 18px}
  footer#contacts:not(.footer) .ft-brand{grid-column:1/-1}
  footer#contacts:not(.footer) .ft-top>div{min-width:0}
  footer#contacts:not(.footer) .ft-top a{overflow-wrap:anywhere}
- footer#contacts:not(.footer) .ft-bot{margin-top:40px}
- .gatewall.gate-photo{height:clamp(300px,88vw,430px);min-height:0;max-height:none}
- .gatewall.gate-photo picture{height:100%}
- .gatewall.gate-photo img{height:100%;object-fit:cover;object-position:80% center}
+ footer#contacts:not(.footer) .ft-bot{margin-top:52px}
+ .gatewall.gate-photo{height:auto;min-height:0;max-height:none}
+ .gatewall.gate-photo img{height:auto;object-fit:contain}
 }
 #legends .lg-stage .lg-gallery{scroll-padding:0;scroll-snap-type:none}
 @media(min-width:901px){
@@ -686,14 +684,14 @@ footer#contacts:not(.footer) .ft-bot{margin-top:48px}
  #legends .lg-copy .lg-festival-note,#legends .lg-lead,#legends .lg-current{display:none}
  #legends .lg-copy .lg-gallery-bar{width:min(1660px,calc(100% - 2 * var(--g)));max-width:none;margin:28px auto 0}
  #legends .lg-copy .lg-gallery-caption{align-items:center;flex-direction:row;gap:16px}
- #legends .lg-stage .lg-gallery{width:min(1660px,calc(100% - 2 * var(--g)));height:560px;min-height:560px;margin:0 auto;padding:54px calc(50% - clamp(135px,8.5vw,160px)) 62px;gap:20px;perspective:1250px}
- #legends .lg-stage .lg-card,#legends .lg-stage .lg-card:nth-of-type(n){--card-w:clamp(270px,17vw,320px);padding:13px 13px 19px}
+ #legends .lg-stage .lg-gallery{width:min(1660px,calc(100% - 2 * var(--g)));height:500px;min-height:500px;margin:0 auto;padding:48px 36px 56px;gap:20px;perspective:1250px}
+ #legends .lg-stage .lg-card,#legends .lg-stage .lg-card:nth-of-type(n){--card-w:clamp(250px,16vw,300px);padding:13px 13px 19px}
  #legends .lg-stage .lg-card b{font-size:22px}
  #legends .lg-stage .lg-card .lg-caption{font-size:13px}
  #legends .lg-stage .lg-progress{width:min(420px,45vw);margin:-24px auto 0}
  #legends>.lg-foot{justify-content:center;width:min(1660px,calc(100% - 2 * var(--g)));margin:30px auto 0}
 }
-@media(prefers-reduced-motion:reduce){#legends .lg-stage .lg-gallery{scroll-snap-type:none}}
+@media(prefers-reduced-motion:reduce){#legends .lg-stage .lg-gallery{scroll-snap-type:x mandatory}}
 
 /* Журнальные материалы архива: фотография, полноценный текст и соседние истории. */
 .event-page .hero{padding:54px 0 58px;border-bottom:0;background:radial-gradient(ellipse 42% 90% at 95% 0,rgba(255,251,243,.7),transparent 72%)}
@@ -745,8 +743,6 @@ footer#contacts:not(.footer) .ft-bot{margin-top:48px}
  .event-related-links a{min-height:126px;padding:22px}
 }
 @media(prefers-reduced-motion:reduce){.event-related-links a{transition:none}}
-
-
 /* Одна ровная лента в общей ширине и оформлении сайта. */
 #legends{display:block;min-height:0;padding:72px 0 64px;overflow:hidden;background:var(--page)}
 #legends::before{display:none}

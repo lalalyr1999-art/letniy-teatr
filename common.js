@@ -33,9 +33,7 @@
   let previousOverflow = '';
 
   function open(trigger) {
-    const menuButton = trigger?.closest('#mnu') ? document.getElementById('burger') : trigger?.closest('#siteNav') ? document.querySelector('.menu-button') : null;
-    if (menuButton?.getAttribute('aria-expanded') === 'true') menuButton.click();
-    lastFocus = menuButton || trigger || document.activeElement;
+    lastFocus = trigger || document.activeElement;
     previousOverflow = document.body.style.overflow;
     modal.hidden = false;
     document.body.style.overflow = 'hidden';

@@ -36,7 +36,7 @@
 .org-form input,.org-form select,.org-form textarea{width:100%;min-height:48px;padding:11px 14px;border:1px solid #CDBFA9;border-radius:12px;background:#fff;color:var(--ink);font:16px/1.4 var(--body);text-transform:none}
 .org-form textarea{min-height:140px;resize:vertical}
 .org-form .button{cursor:pointer}
-.org-form small{font-size:12px;line-height:1.5;color:var(--muted)}
+.org-form small{font-size:11px;line-height:1.5;color:var(--muted)}
 .org-form small a{text-decoration:underline;text-underline-offset:2px}
 .org-status{margin:0!important;padding:12px 14px;border-radius:12px;background:#EAF2E4;font-size:14px}
 .org-status:empty{display:none}
@@ -63,7 +63,7 @@
  .footer-brand{grid-column:1/-1;padding-bottom:0}
  .footer-grid>div:last-child{grid-column:1/-1}
  .footer-grid>div>a:not(.button){overflow-wrap:anywhere}
- .footer-bottom{font-size:12px;gap:8px}
+ .footer-bottom{font-size:11px;gap:8px}
 }
 
 /* Mayak содержит кириллические заглавные: не допускаем знаки-заглушки в title case. */

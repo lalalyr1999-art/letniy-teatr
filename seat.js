@@ -277,11 +277,11 @@ function pick(id, instant = false) {
   syncDialogSeat(s);
   if (!instant && innerWidth <= 720 && sceneApi && !dialog?.open) box.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
 }
-function quickSeat(row, mode, instant = false) {
+function quickSeat(row, mode) {
   const list = seats.filter(s => !s.service && s.row === row);
   if (!list.length) return;
   const sorted = [...list].sort((a, b) => Math.abs(a.sx - 1150) - Math.abs(b.sx - 1150));
-  pick((mode === 'side' ? [...list].sort((a, b) => Math.abs(b.sx - 1150) - Math.abs(a.sx - 1150)) : sorted)[0].id, instant);
+  pick((mode === 'side' ? [...list].sort((a, b) => Math.abs(b.sx - 1150) - Math.abs(a.sx - 1150)) : sorted)[0].id);
 }
 document.querySelectorAll('.seat-q button').forEach(button => button.addEventListener('click', () => {
   const q = button.dataset.q;
@@ -434,11 +434,7 @@ $('svPhotoBtn')?.addEventListener('click', () => {
 });
 const closePhoto = () => { if (photoModal) { photoModal.hidden = true; $('svPhotoBtn')?.focus({ preventScroll: true }); } };
 photoModal?.addEventListener('click', event => { if (event.target === photoModal || event.target.closest('.x')) closePhoto(); });
-addEventListener('keydown', event => {
-  if (!photoModal || photoModal.hidden) return;
-  if (event.key === 'Escape') { event.preventDefault(); closePhoto(); }
-  if (event.key === 'Tab') { event.preventDefault(); photoModal.querySelector('.x')?.focus({ preventScroll: true }); }
-});
+addEventListener('keydown', event => { if (event.key === 'Escape' && photoModal && !photoModal.hidden) closePhoto(); });
 
 async function createScene() {
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: false, powerPreference: 'high-performance' });
@@ -979,7 +975,7 @@ async function createScene() {
       },
       capture: () => { renderer.render(scene, camera); renderCount += 1; return renderer.domElement.toDataURL('image/png'); }
     };
-    quickSeat(10, 'center', true);
+    quickSeat(10, 'center');
     render(Number(params.get('t') || 0) * 1000);
     window.__SCENE_READY__ = true;
     if (!captureMode) loop();

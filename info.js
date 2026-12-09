@@ -7,4 +7,4 @@ if(button&&nav){
  document.addEventListener('click',event=>{if(!event.target.closest('.header'))closeMenu()});
  document.addEventListener('keydown',event=>{if(event.key==='Escape'){closeMenu();button.focus()}});
 }
-if(location.hash){requestAnimationFrame(()=>{const target=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(target)target.scrollIntoView()})}
+if(location.hash){requestAnimationFrame(()=>{const target=document.querySelector(location.hash);if(target)target.scrollIntoView()})}
