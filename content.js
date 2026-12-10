@@ -124,32 +124,43 @@
         </a>`).join('');
       const cards = [...gallery.querySelectorAll('.lg-card')];
       const buttons = [...document.querySelectorAll('[data-gallery-scroll]')];
-      const targetLeft = card => card.offsetLeft - (gallery.clientWidth - card.offsetWidth) / 2;
-      const nearestIndex = () => cards.reduce((nearest, card, index) => {
-        const distance = Math.abs(targetLeft(card) - gallery.scrollLeft);
-        return distance < nearest.distance ? { index, distance } : nearest;
+      let currentIndex = 0, animating = false, animTimer = null;
+      const stride = () => cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : cards[0].offsetWidth;
+      const maxLeft = () => Math.max(0, gallery.scrollWidth - gallery.clientWidth);
+      const isCentered = () => getComputedStyle(cards[0]).scrollSnapAlign === 'center';
+      const leftFor = index => {
+        if (isCentered()) return Math.max(0, Math.min(maxLeft(), cards[0].offsetLeft + index * stride() - (gallery.clientWidth - cards[index].offsetWidth) / 2));
+        return Math.max(0, Math.min(maxLeft(), index * stride()));
+      };
+      const nearestIndex = () => cards.reduce((best, _, index) => {
+        const distance = Math.abs(leftFor(index) - gallery.scrollLeft);
+        return distance < best.distance ? { index, distance } : best;
       }, { index: 0, distance: Infinity }).index;
       const syncButtons = () => {
-        const max = Math.max(0, gallery.scrollWidth - gallery.clientWidth);
+        if (!animating) currentIndex = nearestIndex();
+        const max = maxLeft();
         buttons.forEach(button => {
           const direction = Number(button.dataset.galleryScroll);
           button.disabled = direction < 0 ? gallery.scrollLeft <= 1 : gallery.scrollLeft >= max - 1;
         });
       };
       const goToCard = index => {
-        const card = cards[Math.max(0, Math.min(cards.length - 1, index))];
-        const max = Math.max(0, gallery.scrollWidth - gallery.clientWidth);
-        gallery.scrollTo({ left: Math.max(0, Math.min(max, targetLeft(card))), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        currentIndex = Math.max(0, Math.min(cards.length - 1, index));
+        animating = true;
+        if (animTimer) clearTimeout(animTimer);
+        animTimer = setTimeout(() => { animating = false; syncButtons(); }, 650);
+        gallery.scrollTo({ left: leftFor(currentIndex), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        syncButtons();
       };
-      buttons.forEach(button => button.addEventListener('click', () => goToCard(nearestIndex() + Number(button.dataset.galleryScroll))));
+      buttons.forEach(button => button.addEventListener('click', () => goToCard(currentIndex + Number(button.dataset.galleryScroll))));
       gallery.addEventListener('keydown', event => {
         if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
         event.preventDefault();
-        goToCard(nearestIndex() + (event.key === 'ArrowLeft' ? -1 : 1));
+        goToCard(currentIndex + (event.key === 'ArrowLeft' ? -1 : 1));
       });
       gallery.addEventListener('scroll', syncButtons, { passive: true });
-      gallery.addEventListener('scrollend', syncButtons);
-      addEventListener('resize', syncButtons);
+      gallery.addEventListener('scrollend', () => { animating = false; if (animTimer) clearTimeout(animTimer); syncButtons(); });
+      addEventListener('resize', () => { animating = false; goToCard(currentIndex); });
       syncButtons();
     }
 
