@@ -918,33 +918,87 @@ async function createScene() {
     if (visible) needsRender = true;
   }, { rootMargin: '160px' }).observe(box);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) needsRender = true; });
-  let drag = null;
+  let drag = null, holdTimer = null, holdStart = null, orbiting = false;
   const pointers = new Map();
+  const tip = box.querySelector('.seat-tip');
+  const tipDefault = tip?.textContent || '';
+  const centroid = () => {
+    const pts = [...pointers.values()];
+    return { x: pts.reduce((sum, pt) => sum + pt.x, 0) / pts.length, y: pts.reduce((sum, pt) => sum + pt.y, 0) / pts.length };
+  };
+  const clearHold = () => { if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; } holdStart = null; box.classList.remove('holding'); if (tip) tip.textContent = tipDefault; };
+  const setOrbiting = on => {
+    orbiting = on;
+    box.classList.toggle('orbiting', on);
+    box.style.touchAction = on ? 'none' : '';
+    if (on) {
+      box.classList.add('grab');
+      if (tip) tip.textContent = 'Ведите пальцем · отпустите — скролл';
+      if (navigator.vibrate) navigator.vibrate(12);
+    } else if (!pointers.size) box.classList.remove('grab');
+  };
   box.addEventListener('pointerdown', event => {
     if (event.target.closest('button,a') || event.target !== renderer.domElement) return;
-    if (event.pointerType === 'mouse') event.preventDefault();
+    if (event.pointerType === 'mouse') {
+      event.preventDefault(); flying = false;
+      drag = { x: event.clientX, y: event.clientY, yaw, pitch, free: true };
+      box.setPointerCapture(event.pointerId); box.classList.add('grab'); needsRender = true;
+      return;
+    }
     flying = false;
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
-    const two = pointers.size >= 2;
-    drag = { x: event.clientX, y: event.clientY, yaw, pitch, horizontal: event.pointerType === 'mouse' || two, free: event.pointerType === 'mouse' || two };
-    box.setPointerCapture(event.pointerId); box.classList.add('grab'); needsRender = true;
+    if (pointers.size >= 2) {
+      clearHold();
+      const c = centroid();
+      drag = { x: c.x, y: c.y, yaw, pitch, free: true };
+      try { box.setPointerCapture(event.pointerId); } catch {}
+      setOrbiting(true);
+      return;
+    }
+    holdStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    box.classList.add('holding');
+    if (tip) tip.textContent = 'Держите…';
+    holdTimer = setTimeout(() => {
+      holdTimer = null;
+      if (!holdStart) return;
+      setOrbiting(true);
+      drag = { x: holdStart.x, y: holdStart.y, yaw, pitch, free: true };
+      needsRender = true;
+    }, 380);
   });
   box.addEventListener('pointermove', event => {
+    if (event.pointerType === 'mouse') {
+      if (!drag) return;
+      yaw = clamp(drag.yaw - (event.clientX - drag.x) * .004, -1.15, 1.15);
+      pitch = clamp(drag.pitch + (event.clientY - drag.y) * .003, -.38, .5);
+      drag.x = event.clientX; drag.y = event.clientY; drag.yaw = yaw; drag.pitch = pitch;
+      needsRender = true;
+      return;
+    }
     if (!pointers.has(event.pointerId)) return;
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
-    if (!drag) return;
-    const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
-    if (!drag.horizontal) {
-      if (Math.abs(dx) > Math.abs(dy) + 6) { drag.horizontal = true; drag.x = event.clientX; drag.y = event.clientY; drag.yaw = yaw; }
-      else return;
+    if (holdStart && event.pointerId === holdStart.id && !orbiting) {
+      if (Math.hypot(event.clientX - holdStart.x, event.clientY - holdStart.y) > 12) clearHold();
+      return;
     }
-    if (event.cancelable) event.preventDefault();
-    yaw = clamp(drag.yaw - (event.clientX - drag.x) * .004, -1.15, 1.15);
-    if (drag.free) pitch = clamp(drag.pitch + (event.clientY - drag.y) * .003, -.38, .5);
+    if (!orbiting || !drag) return;
+    const c = centroid();
+    yaw = clamp(drag.yaw - (c.x - drag.x) * .0045, -1.15, 1.15);
+    pitch = clamp(drag.pitch + (c.y - drag.y) * .0035, -.38, .5);
+    drag.x = c.x; drag.y = c.y; drag.yaw = yaw; drag.pitch = pitch;
     needsRender = true;
   });
-  const endDrag = () => { drag = null; box.classList.remove('grab'); needsRender = true; };
-  const releasePointer = event => { pointers.delete(event.pointerId); if (!pointers.size) endDrag(); };
+  const endDrag = () => { drag = null; clearHold(); setOrbiting(false); box.classList.remove('grab'); needsRender = true; };
+  const releasePointer = event => {
+    pointers.delete(event.pointerId);
+    if (event.pointerType === 'mouse') { drag = null; box.classList.remove('grab'); return; }
+    if (!pointers.size) endDrag();
+    else if (orbiting) {
+      const c = centroid();
+      if (drag) { drag.x = c.x; drag.y = c.y; drag.yaw = yaw; drag.pitch = pitch; }
+      if (pointers.size < 2) { clearHold(); setOrbiting(false); drag = null; box.classList.remove('grab'); }
+    }
+  };
   box.addEventListener('contextmenu', event => event.preventDefault());
   box.addEventListener('pointerup', releasePointer); box.addEventListener('pointercancel', releasePointer);
   document.querySelectorAll('.sv-mode [data-m]').forEach(button => button.addEventListener('click', () => {

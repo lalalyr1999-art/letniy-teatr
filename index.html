@@ -764,7 +764,7 @@ footer{background:#111;color:#cfcfcf;margin-top:72px;padding:56px var(--g) 28px;
       <div class="seat-facts"><span><b>894</b>места на стационарных трёхместных скамейках</span><span><b>289</b>стационарных одноместных стульев</span><span><b>88</b>мобильных одноместных стульев</span><span><b>30</b>мест с ограниченной видимостью</span><span><b>4</b>служебных места</span></div>
     </div>
     <div class="seat-view" id="seatView" aria-label="Приблизительный 3D-вид на сцену с выбранного места">
-      <div class="seat-tip">Тяните, чтобы осмотреться</div>
+      <div class="seat-tip">Удержите палец — осмотр · скролл — свайп</div>
       <div class="sv-mode" role="group" aria-label="Освещение в 3D-зале"><button type="button" data-m="day" class="on" aria-pressed="true">Днём</button><button type="button" data-m="eve" aria-pressed="false">На закате</button></div>
       <div class="seat-info" aria-live="polite">
         <div class="si-z"><b id="sInfoZone">ЦЕНТРАЛЬНЫЙ ПАРТЕР</b><span id="sInfoState">место выбрано</span><span class="pr">Цена по афише</span></div>
@@ -1436,10 +1436,13 @@ footer .ft-top{grid-template-columns:1.25fr repeat(4,1fr);gap:26px}footer .ft-br
 })();
 </script>
 
-<link rel="stylesheet" href="corrections.css?v=20261210j">
+<link rel="stylesheet" href="corrections.css?v=20261210l">
 <link rel="stylesheet" href="experience.css">
 <style>
 body .vd-main,body #way .plane svg.map{box-shadow:none}
+.seat-view .seat-tip{transition:background .2s,color .2s,box-shadow .2s}
+.seat-view.holding .seat-tip,.seat-view.orbiting .seat-tip{background:var(--coral);color:#fff}
+.seat-view.orbiting{box-shadow:0 0 0 2px var(--coral)}
 @media(max-width:720px){
  body .gl.hero-design{height:clamp(520px,calc(100dvh - 64px),620px)}
  body .seat-h{margin-bottom:12px}
@@ -1466,7 +1469,7 @@ body .vd-main,body #way .plane svg.map{box-shadow:none}
  body .seat{padding-top:16px;padding-bottom:24px}
  body .seat-h{margin-bottom:12px}
  body #video{padding-top:22px}
- body .seat-view{touch-action:pan-y;overscroll-behavior:auto;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+ body .seat-view,body .seat-view canvas{touch-action:pan-y;overscroll-behavior:auto;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
  body #legends{padding:32px 0 18px}
  body #legends .lg-stage .lg-gallery{gap:16px;margin-top:16px}
  body #legends .lg-card,#legends .lg-card:nth-of-type(n){flex-basis:min(42vw,300px);width:min(42vw,300px)}
@@ -1487,9 +1490,9 @@ body .vd-main,body #way .plane svg.map{box-shadow:none}
  body .gatewall.gate-photo picture,body .gatewall.gate-photo img{height:auto;object-fit:contain;object-position:center}
 }
 </style>
-<script type="module" src="seat.js?v=20261210j"></script>
-<script src="content.js?v=20261210j" defer></script>
-<script src="common.js?v=20261210j" defer></script>
+<script type="module" src="seat.js?v=20261210l"></script>
+<script src="content.js?v=20261210l" defer></script>
+<script src="common.js?v=20261210l" defer></script>
 <script type="module" src="experience.js"></script>
 </body>
 </html>
