@@ -1445,7 +1445,7 @@ footer .ft-top{grid-template-columns:1.25fr repeat(4,1fr);gap:26px}footer .ft-br
 })();
 </script>
 
-<link rel="stylesheet" href="corrections.css?v=20261210p">
+<link rel="stylesheet" href="corrections.css?v=20261211g">
 <link rel="stylesheet" href="experience.css">
 <style>
 body .vd-main,body #way .plane svg.map{box-shadow:none}
@@ -1457,7 +1457,6 @@ body .vd-main,body #way .plane svg.map{box-shadow:none}
  body .seat-h{margin-bottom:12px}
  body .gatewall.gate-photo{height:46svh}
  body .gatewall.gate-photo img{object-position:62% 82%}
- body #legends{padding-bottom:20px}
  body #way{padding-top:28px;min-height:0}
 }
 @media(max-width:1100px){
@@ -1478,9 +1477,6 @@ body .vd-main,body #way .plane svg.map{box-shadow:none}
  body .seat-h{margin-bottom:12px}
  body #video{padding-top:22px}
  body .seat-view,body .seat-view canvas{touch-action:pan-y;overscroll-behavior:auto;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
- body #legends{padding:32px 0 18px}
- body #legends .lg-stage .lg-gallery{gap:16px;margin-top:16px}
- body #legends .lg-card,#legends .lg-card:nth-of-type(n){flex-basis:min(42vw,300px);width:min(42vw,300px)}
  body #way{padding-top:24px;min-height:0}
  body #way .stage{height:min(62vh,420px)}
  body .gatewall.gate-photo{height:clamp(230px,58vh,360px);min-height:0}
@@ -1489,26 +1485,55 @@ body .vd-main,body #way .plane svg.map{box-shadow:none}
 @media(max-width:1100px){
  body #way{padding-top:36px;padding-bottom:40px;min-height:0}
 }
-body #legends .lg-stage .lg-gallery{padding:14px 6px 22px}
-body #legends .lg-stage .lg-card{padding:10px 10px 16px;border:1px solid rgba(43,32,25,.08);border-radius:4px;background:var(--white);box-shadow:0 -3px 2px rgba(43,32,25,.2)!important;transform:translateY(var(--y,0px)) rotate(var(--r,0deg))!important;transform-origin:50% 75%;transition:box-shadow .2s,border-color .2s,color .2s;animation:lgPolaroidFloat 6.8s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
-body #legends .lg-stage .lg-card:nth-child(odd){--r:-2.4deg;--y:4px;--d:-1.4s}
-body #legends .lg-stage .lg-card:nth-child(even){--r:2.4deg;--y:-4px;--d:-3.6s}
-body #legends .lg-stage .lg-card.is-active{box-shadow:0 -3px 2px rgba(43,32,25,.24)!important}
-body #legends .lg-stage .lg-card:hover,body #legends .lg-stage .lg-card:focus-visible{box-shadow:0 -4px 3px rgba(43,32,25,.26)!important;z-index:5}
-@keyframes lgPolaroidFloat{from{transform:translateY(calc(var(--y,0px) - 3px)) rotate(var(--r,0deg))}to{transform:translateY(calc(var(--y,0px) + 3px)) rotate(calc(var(--r,0deg) + .6deg))}}
-@media(prefers-reduced-motion:reduce){body #legends .lg-stage .lg-card{animation:none!important}}
-@media(max-width:720px){body #legends .lg-stage .lg-card{padding:7px 7px 12px}}
+
+@media(max-width:720px){
+ body #legends .lg-editorial,body #legends .lg-copy,body #legends .lg-stage{display:block;width:auto;margin:0}
+ body #legends .lg-copy .sec-h{display:flex;justify-content:center;padding:0}
+ body #legends .lg-copy .sec-h h2{text-align:center;max-width:none}
+ body #legends .lg-festival-note,body #legends .lg-lead,body #legends .lg-current,body #legends .lg-progress,body #legends .lg-gallery-caption{display:none!important}
+ body #legends .lg-copy .lg-gallery-bar{display:flex!important;justify-content:center;margin-top:12px}
+ body #legends .lg-copy .lg-gallery-controls{margin-left:0}
+ body #legends .lg-gallery-controls button{background:var(--coral);color:var(--white);border-color:transparent}
+ body #legends .lg-gallery-controls button:disabled{background:var(--coral);opacity:.3}
+ body #legends .lg-stage .lg-gallery{gap:12px;margin-top:16px;padding:6px calc(50vw - min(37vw,160px)) 22px;scroll-padding:0 calc(50vw - min(37vw,160px));scroll-snap-type:x mandatory}
+ body #legends .lg-card,body #legends .lg-card:nth-of-type(n){flex:0 0 min(74vw,320px);width:min(74vw,320px);scroll-snap-align:center}
+ body #legends>.lg-foot{justify-content:center}
+}
 @media(min-width:721px){
  body .gatewall.gate-photo{height:auto;min-height:0;max-height:none}
  body .gatewall.gate-photo picture,body .gatewall.gate-photo img{height:auto;object-fit:contain;object-position:center}
 }
-body #legends .lg-stage .lg-card span.lg-photo::after{display:block;content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.22),transparent 34%,transparent 72%,rgba(43,32,25,.12));opacity:.4;pointer-events:none;transition:opacity .22s}
-body #legends .lg-stage .lg-card:hover span.lg-photo::after,body #legends .lg-stage .lg-card:focus-visible span.lg-photo::after{opacity:.12}
-body #legends .lg-stage .lg-card:hover img,body #legends .lg-stage .lg-card:focus-visible img{transform:scale(1.045)}
+@media(max-width:960px){
+}
+body #legends{background:var(--page)!important}
+
+body #legends .lg-stage .lg-card,body #legends .lg-stage .lg-card:hover,body #legends .lg-stage .lg-card:focus-visible{background:linear-gradient(135deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.1) 55%,rgba(255,255,255,.16) 100%)!important;border:0;border-radius:14px;overflow:hidden;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.68),inset 0 1.5px 2px rgba(255,255,255,.85),inset 1px 0 2px rgba(255,255,255,.45),inset 0 -1px 2px rgba(120,150,175,.12),0 18px 32px -20px rgba(43,32,25,.32)!important;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);transition:box-shadow .25s,border-color .2s,color .2s,translate .25s}
+body #legends .lg-stage .lg-card-inner,body #legends .lg-stage .lg-card:hover .lg-card-inner,body #legends .lg-stage .lg-card:focus-visible .lg-card-inner{background:transparent;border:0;border-radius:14px;box-shadow:none;color:var(--ink);padding:11px 11px 17px}
+body #legends .lg-stage .lg-card-inner::after{content:"";position:absolute;inset:0;border-radius:14px;background:linear-gradient(118deg,rgba(255,255,255,.24) 0%,rgba(255,255,255,.06) 30%,transparent 52%,transparent 80%,rgba(255,255,255,.08) 100%);pointer-events:none}
+body #legends .lg-stage .lg-card span.lg-photo{border-radius:8px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+body #legends .lg-stage .lg-card b,body #legends .lg-stage .lg-card .lg-caption{position:relative;z-index:1}
+body #legends .lg-stage .lg-card b{margin:12px 6px 0;letter-spacing:.01em}
+body #legends .lg-stage .lg-card .lg-caption{margin:7px 6px 0;color:#4A3A2E}
+@media(hover:hover){
+ body #legends .lg-stage .lg-card:hover{translate:0 -4px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85),inset 0 1.5px 2px rgba(255,255,255,.9),inset 1px 0 2px rgba(255,255,255,.5),0 24px 40px -20px rgba(43,32,25,.38)!important}
+}
+@media(max-width:720px){
+ body #legends .lg-stage .lg-card-inner{padding:8px 8px 15px}
+ body #legends .lg-stage .lg-card{backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px)}
+}
+
+.xp-scroll-progress{display:none!important}
+
+body #legends .lg-card,body #legends .lg-card:hover,body #legends .lg-card:focus-visible{color:var(--ink)}
+body #legends .lg-card-inner,body #legends .lg-card:hover .lg-card-inner,body #legends .lg-card:focus-visible .lg-card-inner{border:0;background:transparent;color:var(--ink);box-shadow:none}
+body #legends .lg-card span.lg-photo{border-radius:3px;background:rgba(255,255,255,.14);box-shadow:0 0 0 1.5px rgba(255,255,255,.35),0 14px 28px -18px rgba(43,32,25,.42)}
+body #legends .lg-card b{padding:0 2px}
+body #legends .lg-card .lg-caption{padding:0 2px}
+
 </style>
-<script type="module" src="seat.js?v=20261210p"></script>
-<script src="content.js?v=20261210p" defer></script>
-<script src="common.js?v=20261210p" defer></script>
+<script type="module" src="seat.js?v=20261211g"></script>
+<script src="content.js?v=20261211g" defer></script>
+<script src="common.js?v=20261211g" defer></script>
 <script type="module" src="experience.js"></script>
 </body>
 </html>

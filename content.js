@@ -115,81 +115,55 @@
 
     const gallery = document.querySelector('.lg-gallery');
     if (gallery) {
-      gallery.innerHTML = artists.map((artist, index) => `
+      gallery.innerHTML = artists.map(artist => `
         <a class="lg-card" href="${esc(artist.url)}">
-          <span class="lg-photo"><img src="${esc(artist.photo)}" alt="Фотография: ${esc(artist.name)}" loading="lazy" decoding="async"><span class="lg-index">${String(index + 1).padStart(2, '0')} / ${String(artists.length).padStart(2, '0')}</span></span>
-          <b>${esc(artist.name)}</b><span class="lg-caption">${esc(artist.caption)}</span>
+          <div class="lg-card-inner">
+            <span class="lg-photo"><img src="${esc(artist.photo)}" alt="Фотография: ${esc(artist.name)}" loading="lazy" decoding="async"></span>
+            <b>${esc(artist.name)}</b><span class="lg-caption">${esc(artist.caption)}</span>
+          </div>
         </a>`).join('');
       const cards = [...gallery.querySelectorAll('.lg-card')];
-      const galleryButtons = [...document.querySelectorAll('[data-gallery-scroll]')];
-      const progress = document.querySelector('.lg-progress i');
-      const currentIndex = $('lgCurrentIndex');
-      const currentName = $('lgCurrentName');
-      const currentCaption = $('lgCurrentCaption');
-      let galleryActiveIndex = -1;
-      const updateGalleryNav = () => {
-        galleryButtons.forEach(button => {
-          const direction = Number(button.dataset.galleryScroll);
-          button.disabled = direction < 0 ? galleryActiveIndex <= 0 : galleryActiveIndex >= cards.length - 1;
-        });
-        if (progress) progress.style.transform = `scaleX(${(galleryActiveIndex + 1) / cards.length})`;
-      };
-      const syncGalleryGeometry = () => {
-        const viewportCenter = gallery.clientWidth / 2;
-        const range = Math.max(gallery.clientWidth * .54, 1);
-        const activeScale = gallery.clientWidth < 500 ? 1.06 : 1.16;
-        let nearestIndex = 0;
-        let nearestDistance = Infinity;
-        cards.forEach((card, index) => {
-          const cardCenter = card.offsetLeft - gallery.scrollLeft + card.offsetWidth / 2;
-          const rawDistance = Math.abs(cardCenter - viewportCenter);
-          if (rawDistance < nearestDistance) { nearestDistance = rawDistance; nearestIndex = index; }
-          const ratio = Math.max(-1.1, Math.min(1.1, (cardCenter - viewportCenter) / range));
-          const proximity = Math.min(Math.abs(ratio), 1);
-          card.style.setProperty('--flow-angle', `${ratio * -24}deg`);
-          card.style.setProperty('--flow-z', `${35 - proximity * 120}px`);
-          card.style.setProperty('--flow-y', `${proximity * 12}px`);
-          card.style.setProperty('--flow-scale', `${activeScale - proximity * .2}`);
-          card.style.zIndex = String(Math.max(1, Math.round(30 - Math.abs(ratio) * 10)));
-        });
-        cards.forEach((card, index) => {
-          card.classList.toggle('is-active', index === nearestIndex);
-          if (index === nearestIndex) card.setAttribute('aria-current', 'true');
-          else card.removeAttribute('aria-current');
-        });
-        if (nearestIndex !== galleryActiveIndex) {
-          galleryActiveIndex = nearestIndex;
-          const artist = artists[nearestIndex];
-          if (currentIndex) currentIndex.textContent = `${String(nearestIndex + 1).padStart(2, '0')} / ${String(artists.length).padStart(2, '0')}`;
-          if (currentName) currentName.textContent = artist.name;
-          if (currentCaption) currentCaption.textContent = artist.caption;
-        }
-        updateGalleryNav();
-      };
-      const nearestCardIndex = () => cards.reduce((nearest, card, index) => {
-        const target = card.offsetLeft + card.offsetWidth / 2 - gallery.clientWidth / 2;
-        return Math.abs(target - gallery.scrollLeft) < nearest.distance ? { index, distance: Math.abs(target - gallery.scrollLeft) } : nearest;
+      const buttons = [...document.querySelectorAll('[data-gallery-scroll]')];
+      const targetLeft = card => card.offsetLeft - (gallery.clientWidth - card.offsetWidth) / 2;
+      const nearestIndex = () => cards.reduce((nearest, card, index) => {
+        const distance = Math.abs(targetLeft(card) - gallery.scrollLeft);
+        return distance < nearest.distance ? { index, distance } : nearest;
       }, { index: 0, distance: Infinity }).index;
-      const goToCard = index => {
-        const targetIndex = Math.max(0, Math.min(cards.length - 1, index));
-        const target = cards[targetIndex].offsetLeft + cards[targetIndex].offsetWidth / 2 - gallery.clientWidth / 2;
+      const syncButtons = () => {
         const max = Math.max(0, gallery.scrollWidth - gallery.clientWidth);
-        gallery.scrollTo({ left: Math.max(0, Math.min(max, target)), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        buttons.forEach(button => {
+          const direction = Number(button.dataset.galleryScroll);
+          button.disabled = direction < 0 ? gallery.scrollLeft <= 1 : gallery.scrollLeft >= max - 1;
+        });
       };
-      galleryButtons.forEach(button => button.addEventListener('click', () => goToCard(nearestCardIndex() + Number(button.dataset.galleryScroll))));
+      const goToCard = index => {
+        const card = cards[Math.max(0, Math.min(cards.length - 1, index))];
+        const max = Math.max(0, gallery.scrollWidth - gallery.clientWidth);
+        gallery.scrollTo({ left: Math.max(0, Math.min(max, targetLeft(card))), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      };
+      buttons.forEach(button => button.addEventListener('click', () => goToCard(nearestIndex() + Number(button.dataset.galleryScroll))));
       gallery.addEventListener('keydown', event => {
         if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
         event.preventDefault();
-        goToCard(nearestCardIndex() + (event.key === 'ArrowLeft' ? -1 : 1));
+        goToCard(nearestIndex() + (event.key === 'ArrowLeft' ? -1 : 1));
       });
-      let galleryScrollFrame = 0;
-      gallery.addEventListener('scroll', () => {
-        if (galleryScrollFrame) return;
-        galleryScrollFrame = requestAnimationFrame(() => { galleryScrollFrame = 0; syncGalleryGeometry(); });
-      }, { passive: true });
-      gallery.addEventListener('scrollend', syncGalleryGeometry);
-      addEventListener('resize', syncGalleryGeometry);
-      requestAnimationFrame(syncGalleryGeometry);
+      gallery.addEventListener('scroll', syncButtons, { passive: true });
+      gallery.addEventListener('scrollend', syncButtons);
+      addEventListener('resize', syncButtons);
+      syncButtons();
+    }
+
+    if (location.hash) {
+      const initialHash = location.hash;
+      const alignInitialHash = () => {
+        if (location.hash !== initialHash) return;
+        const target = document.getElementById(decodeURIComponent(initialHash.slice(1)));
+        target?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      };
+      requestAnimationFrame(() => requestAnimationFrame(alignInitialHash));
+      window.addEventListener('load', alignInitialHash, { once: true });
+      document.fonts?.ready.then(alignInitialHash);
+      setTimeout(alignInitialHash, 500);
     }
 
     document.dispatchEvent(new CustomEvent('theatre:content-ready'));

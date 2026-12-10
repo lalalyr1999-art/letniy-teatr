@@ -743,6 +743,29 @@ footer#contacts:not(.footer) .ft-bot{margin-top:48px}
  .event-related-links a{min-height:126px;padding:22px}
 }
 @media(prefers-reduced-motion:reduce){.event-related-links a{transition:none}}
+/* Мобильные правки по замечаниям: отступы, лок жестов в 3D, крупная иллюстрация у футера */
+@media(max-width:720px){
+ .gl.hero-design{height:600px}
+ .hero-design .hero-media{height:330px;bottom:20px}
+ .hero-design .hero-copy{padding-top:22px}
+ #full{padding-bottom:16px}
+ .seat{padding-top:20px;padding-bottom:32px}
+ #video{padding-top:26px}
+ .seat-view{touch-action:pan-y;overscroll-behavior:auto;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+ .gatewall.gate-photo{height:52svh;min-height:300px;max-height:560px}
+ .gatewall.gate-photo picture{height:100%}
+ .gatewall.gate-photo img{height:100%;object-fit:cover;object-position:62% center}
+}
+
+
+/* Десктоп: фотография у футера целиком, без кадрирования */
+@media(min-width:721px){
+ .gatewall.gate-photo{height:auto;min-height:0;max-height:none}
+ .gatewall.gate-photo picture,.gatewall.gate-photo img{height:auto;object-fit:contain;object-position:center}
+}
+
+.vd-main{box-shadow:none}
+
 /* Одна ровная лента в общей ширине и оформлении сайта. */
 #legends{display:block;min-height:0;padding:72px 0 64px;overflow:hidden;background:var(--page)}
 #legends::before{display:none}
@@ -786,27 +809,3 @@ footer#contacts:not(.footer) .ft-bot{margin-top:48px}
  #legends>.lg-foot{padding-top:16px}
 }
 @media(prefers-reduced-motion:reduce){.lg-card-inner{transform:none!important;transition:none}}
-
-
-/* Мобильные правки по замечаниям: отступы, лок жестов в 3D, крупная иллюстрация у футера */
-@media(max-width:720px){
- .gl.hero-design{height:600px}
- .hero-design .hero-media{height:330px;bottom:20px}
- .hero-design .hero-copy{padding-top:22px}
- #full{padding-bottom:16px}
- .seat{padding-top:20px;padding-bottom:32px}
- #video{padding-top:26px}
- .seat-view{touch-action:pan-y;overscroll-behavior:auto;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
- .gatewall.gate-photo{height:52svh;min-height:300px;max-height:560px}
- .gatewall.gate-photo picture{height:100%}
- .gatewall.gate-photo img{height:100%;object-fit:cover;object-position:62% center}
-}
-
-
-/* Десктоп: фотография у футера целиком, без кадрирования */
-@media(min-width:721px){
- .gatewall.gate-photo{height:auto;min-height:0;max-height:none}
- .gatewall.gate-photo picture,.gatewall.gate-photo img{height:auto;object-fit:contain;object-position:center}
-}
-
-.vd-main{box-shadow:none}
