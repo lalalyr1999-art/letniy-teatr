@@ -6,6 +6,9 @@ body #legends .lg-stage .lg-card.is-active{box-shadow:0 -4px 3px rgba(43,32,25,.
 body #legends .lg-stage .lg-card:hover,body #legends .lg-stage .lg-card:focus-visible{box-shadow:0 -5px 4px rgba(43,32,25,.22)!important}
 body #legends .lg-stage .lg-gallery{padding-top:8px}
 @media(max-width:720px){body #legends .lg-stage .lg-card{padding:7px 7px 12px}}
+body #legends .lg-stage .lg-card span.lg-photo::after{display:block;content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.22),transparent 34%,transparent 72%,rgba(43,32,25,.12));opacity:.4;pointer-events:none;transition:opacity .22s}
+body #legends .lg-stage .lg-card:hover span.lg-photo::after,body #legends .lg-stage .lg-card:focus-visible span.lg-photo::after{opacity:.12}
+body #legends .lg-stage .lg-card:hover img,body #legends .lg-stage .lg-card:focus-visible img{transform:scale(1.045)}
 </style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1442,7 +1445,7 @@ footer .ft-top{grid-template-columns:1.25fr repeat(4,1fr);gap:26px}footer .ft-br
 })();
 </script>
 
-<link rel="stylesheet" href="corrections.css?v=20261210n">
+<link rel="stylesheet" href="corrections.css?v=20261210p">
 <link rel="stylesheet" href="experience.css">
 <style>
 body .vd-main,body #way .plane svg.map{box-shadow:none}
@@ -1499,10 +1502,13 @@ body #legends .lg-stage .lg-card:hover,body #legends .lg-stage .lg-card:focus-vi
  body .gatewall.gate-photo{height:auto;min-height:0;max-height:none}
  body .gatewall.gate-photo picture,body .gatewall.gate-photo img{height:auto;object-fit:contain;object-position:center}
 }
+body #legends .lg-stage .lg-card span.lg-photo::after{display:block;content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.22),transparent 34%,transparent 72%,rgba(43,32,25,.12));opacity:.4;pointer-events:none;transition:opacity .22s}
+body #legends .lg-stage .lg-card:hover span.lg-photo::after,body #legends .lg-stage .lg-card:focus-visible span.lg-photo::after{opacity:.12}
+body #legends .lg-stage .lg-card:hover img,body #legends .lg-stage .lg-card:focus-visible img{transform:scale(1.045)}
 </style>
-<script type="module" src="seat.js?v=20261210n"></script>
-<script src="content.js?v=20261210n" defer></script>
-<script src="common.js?v=20261210n" defer></script>
+<script type="module" src="seat.js?v=20261210p"></script>
+<script src="content.js?v=20261210p" defer></script>
+<script src="common.js?v=20261210p" defer></script>
 <script type="module" src="experience.js"></script>
 </body>
 </html>
