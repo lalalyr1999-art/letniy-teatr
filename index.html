@@ -1436,18 +1436,26 @@ footer .ft-top{grid-template-columns:1.25fr repeat(4,1fr);gap:26px}footer .ft-br
 })();
 </script>
 
-<link rel="stylesheet" href="corrections.css?v=20261210d">
+<link rel="stylesheet" href="corrections.css?v=20261210e">
 <link rel="stylesheet" href="experience.css">
 <style>
 body .vd-main,body #way .plane svg.map{box-shadow:none}
+@media(max-width:720px){
+ body .seat-h{margin-bottom:12px}
+ body .gatewall.gate-photo{height:46svh}
+ body .gatewall.gate-photo img{object-position:62% 82%}
+ body #legends .lg-card-inner{box-shadow:none}
+ body #legends{padding-bottom:20px}
+ body #way{padding-top:28px}
+}
 @media(min-width:721px){
  body .gatewall.gate-photo{height:auto;min-height:0;max-height:none}
  body .gatewall.gate-photo picture,body .gatewall.gate-photo img{height:auto;object-fit:contain;object-position:center}
 }
 </style>
-<script type="module" src="seat.js?v=20261210d"></script>
-<script src="content.js?v=20261210d" defer></script>
-<script src="common.js?v=20261210d" defer></script>
+<script type="module" src="seat.js?v=20261210e"></script>
+<script src="content.js?v=20261210e" defer></script>
+<script src="common.js?v=20261210e" defer></script>
 <script type="module" src="experience.js"></script>
 </body>
 </html>
