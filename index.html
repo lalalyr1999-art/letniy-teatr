@@ -1445,7 +1445,7 @@ footer .ft-top{grid-template-columns:1.25fr repeat(4,1fr);gap:26px}footer .ft-br
 })();
 </script>
 
-<link rel="stylesheet" href="corrections.css?v=20261211g">
+<link rel="stylesheet" href="corrections.css?v=20261211h">
 <link rel="stylesheet" href="experience.css">
 <style>
 body .vd-main,body #way .plane svg.map{box-shadow:none}
@@ -1495,7 +1495,7 @@ body .vd-main,body #way .plane svg.map{box-shadow:none}
  body #legends .lg-copy .lg-gallery-controls{margin-left:0}
  body #legends .lg-gallery-controls button{background:var(--coral);color:var(--white);border-color:transparent}
  body #legends .lg-gallery-controls button:disabled{background:var(--coral);opacity:.3}
- body #legends .lg-stage .lg-gallery{gap:12px;margin-top:16px;padding:6px calc(50vw - min(37vw,160px)) 22px;scroll-padding:0 calc(50vw - min(37vw,160px));scroll-snap-type:x mandatory}
+ body #legends .lg-stage .lg-gallery{gap:12px;margin-top:16px;padding:6px calc(50% - min(37%,160px)) 22px;scroll-padding:0 calc(50% - min(37%,160px));scroll-snap-type:x mandatory}
  body #legends .lg-card,body #legends .lg-card:nth-of-type(n){flex:0 0 min(74vw,320px);width:min(74vw,320px);scroll-snap-align:center}
  body #legends>.lg-foot{justify-content:center}
 }
@@ -1530,10 +1530,22 @@ body #legends .lg-card span.lg-photo{border-radius:3px;background:rgba(255,255,2
 body #legends .lg-card b{padding:0 2px}
 body #legends .lg-card .lg-caption{padding:0 2px}
 
+
+@media(min-width:721px) and (max-width:960px){
+ body #legends .lg-editorial,body #legends .lg-copy,body #legends .lg-stage{display:block;width:auto;margin:0}
+ body #legends .lg-copy .sec-h{display:flex;justify-content:center;padding:0}
+ body #legends .lg-copy .sec-h h2{text-align:center;max-width:none}
+ body #legends .lg-festival-note,body #legends .lg-lead,body #legends .lg-current,body #legends .lg-progress,body #legends .lg-gallery-caption{display:none!important}
+ body #legends .lg-copy .lg-gallery-bar{display:flex!important;justify-content:center;margin-top:12px}
+ body #legends .lg-copy .lg-gallery-controls{margin-left:0}
+ body #legends .lg-stage .lg-gallery{display:flex;gap:14px;width:100%;height:auto;min-height:0;margin-top:16px;padding:6px calc(50% - 160px) 22px;perspective:none;scroll-padding:0 calc(50% - 160px);scroll-snap-type:x mandatory}
+ body #legends .lg-card,body #legends .lg-card:nth-of-type(n){flex:0 0 min(74%,320px);width:min(74%,320px);scroll-snap-align:center}
+ body #legends>.lg-foot{justify-content:center}
+}
 </style>
-<script type="module" src="seat.js?v=20261211g"></script>
-<script src="content.js?v=20261211g" defer></script>
-<script src="common.js?v=20261211g" defer></script>
+<script type="module" src="seat.js?v=20261211h"></script>
+<script src="content.js?v=20261211h" defer></script>
+<script src="common.js?v=20261211h" defer></script>
 <script type="module" src="experience.js"></script>
 </body>
 </html>
