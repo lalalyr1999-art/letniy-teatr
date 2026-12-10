@@ -919,24 +919,34 @@ async function createScene() {
   }, { rootMargin: '160px' }).observe(box);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) needsRender = true; });
   let drag = null;
+  const pointers = new Map();
   box.addEventListener('pointerdown', event => {
     if (event.target.closest('button,a') || event.target !== renderer.domElement) return;
-    event.preventDefault();
+    if (event.pointerType === 'mouse') event.preventDefault();
     flying = false;
-    drag = { x: event.clientX, y: event.clientY, yaw, pitch }; box.setPointerCapture(event.pointerId); box.classList.add('grab'); needsRender = true;
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    const two = pointers.size >= 2;
+    drag = { x: event.clientX, y: event.clientY, yaw, pitch, horizontal: event.pointerType === 'mouse' || two, free: event.pointerType === 'mouse' || two };
+    box.setPointerCapture(event.pointerId); box.classList.add('grab'); needsRender = true;
   });
   box.addEventListener('pointermove', event => {
+    if (!pointers.has(event.pointerId)) return;
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     if (!drag) return;
-    event.preventDefault();
+    const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+    if (!drag.horizontal) {
+      if (Math.abs(dx) > Math.abs(dy) + 6) { drag.horizontal = true; drag.x = event.clientX; drag.y = event.clientY; drag.yaw = yaw; }
+      else return;
+    }
+    if (event.cancelable) event.preventDefault();
     yaw = clamp(drag.yaw - (event.clientX - drag.x) * .004, -1.15, 1.15);
-    pitch = clamp(drag.pitch + (event.clientY - drag.y) * .003, -.38, .5);
+    if (drag.free) pitch = clamp(drag.pitch + (event.clientY - drag.y) * .003, -.38, .5);
     needsRender = true;
   });
   const endDrag = () => { drag = null; box.classList.remove('grab'); needsRender = true; };
+  const releasePointer = event => { pointers.delete(event.pointerId); if (!pointers.size) endDrag(); };
   box.addEventListener('contextmenu', event => event.preventDefault());
-  box.addEventListener('gesturestart', event => event.preventDefault());
-  box.addEventListener('gesturechange', event => event.preventDefault());
-  box.addEventListener('pointerup', endDrag); box.addEventListener('pointercancel', endDrag);
+  box.addEventListener('pointerup', releasePointer); box.addEventListener('pointercancel', releasePointer);
   document.querySelectorAll('.sv-mode [data-m]').forEach(button => button.addEventListener('click', () => {
     modeFrom = mode; modeTo = button.dataset.m === 'eve' ? 1 : 0; modeStart = performance.now(); needsRender = true;
     if (reducedMotion || captureMode) { mode = modeTo; applyMode(mode); if (captureMode) render(0); }
