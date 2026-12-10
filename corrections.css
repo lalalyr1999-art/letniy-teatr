@@ -786,3 +786,18 @@ footer#contacts:not(.footer) .ft-bot{margin-top:48px}
  #legends>.lg-foot{padding-top:16px}
 }
 @media(prefers-reduced-motion:reduce){.lg-card-inner{transform:none!important;transition:none}}
+
+
+/* Мобильные правки по замечаниям: отступы, лок жестов в 3D, крупная иллюстрация у футера */
+@media(max-width:720px){
+ .gl.hero-design{height:600px}
+ .hero-design .hero-media{height:330px;bottom:20px}
+ .hero-design .hero-copy{padding-top:22px}
+ #full{padding-bottom:16px}
+ .seat{padding-top:20px;padding-bottom:32px}
+ #video{padding-top:26px}
+ .seat-view{touch-action:none;overscroll-behavior:contain;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+ .gatewall.gate-photo{height:52svh;min-height:300px;max-height:560px}
+ .gatewall.gate-photo picture{height:100%}
+ .gatewall.gate-photo img{height:100%;object-fit:cover;object-position:62% center}
+}

@@ -921,16 +921,21 @@ async function createScene() {
   let drag = null;
   box.addEventListener('pointerdown', event => {
     if (event.target.closest('button,a') || event.target !== renderer.domElement) return;
+    event.preventDefault();
     flying = false;
     drag = { x: event.clientX, y: event.clientY, yaw, pitch }; box.setPointerCapture(event.pointerId); box.classList.add('grab'); needsRender = true;
   });
   box.addEventListener('pointermove', event => {
     if (!drag) return;
+    event.preventDefault();
     yaw = clamp(drag.yaw - (event.clientX - drag.x) * .004, -1.15, 1.15);
     pitch = clamp(drag.pitch + (event.clientY - drag.y) * .003, -.38, .5);
     needsRender = true;
   });
   const endDrag = () => { drag = null; box.classList.remove('grab'); needsRender = true; };
+  box.addEventListener('contextmenu', event => event.preventDefault());
+  box.addEventListener('gesturestart', event => event.preventDefault());
+  box.addEventListener('gesturechange', event => event.preventDefault());
   box.addEventListener('pointerup', endDrag); box.addEventListener('pointercancel', endDrag);
   document.querySelectorAll('.sv-mode [data-m]').forEach(button => button.addEventListener('click', () => {
     modeFrom = mode; modeTo = button.dataset.m === 'eve' ? 1 : 0; modeStart = performance.now(); needsRender = true;
