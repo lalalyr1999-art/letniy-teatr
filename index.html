@@ -1442,7 +1442,7 @@ footer .ft-top{grid-template-columns:1.25fr repeat(4,1fr);gap:26px}footer .ft-br
 })();
 </script>
 
-<link rel="stylesheet" href="corrections.css?v=20261210m">
+<link rel="stylesheet" href="corrections.css?v=20261210n">
 <link rel="stylesheet" href="experience.css">
 <style>
 body .vd-main,body #way .plane svg.map{box-shadow:none}
@@ -1454,7 +1454,6 @@ body .vd-main,body #way .plane svg.map{box-shadow:none}
  body .seat-h{margin-bottom:12px}
  body .gatewall.gate-photo{height:46svh}
  body .gatewall.gate-photo img{object-position:62% 82%}
- body #legends .lg-stage .lg-card{box-shadow:0 -4px 3px rgba(43,32,25,.18)!important}
  body #legends{padding-bottom:20px}
  body #way{padding-top:28px;min-height:0}
 }
@@ -1477,9 +1476,8 @@ body .vd-main,body #way .plane svg.map{box-shadow:none}
  body #video{padding-top:22px}
  body .seat-view,body .seat-view canvas{touch-action:pan-y;overscroll-behavior:auto;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
  body #legends{padding:32px 0 18px}
- body #legends .lg-stage .lg-gallery{gap:16px;margin-top:16px;padding-top:8px}
+ body #legends .lg-stage .lg-gallery{gap:16px;margin-top:16px}
  body #legends .lg-card,#legends .lg-card:nth-of-type(n){flex-basis:min(42vw,300px);width:min(42vw,300px)}
- body #legends .lg-stage .lg-card{box-shadow:0 -4px 3px rgba(43,32,25,.18)!important}
  body #way{padding-top:24px;min-height:0}
  body #way .stage{height:min(62vh,420px)}
  body .gatewall.gate-photo{height:clamp(230px,58vh,360px);min-height:0}
@@ -1488,17 +1486,23 @@ body .vd-main,body #way .plane svg.map{box-shadow:none}
 @media(max-width:1100px){
  body #way{padding-top:36px;padding-bottom:40px;min-height:0}
 }
-@media(max-width:960px){
- body #legends .lg-stage .lg-card{box-shadow:0 -4px 3px rgba(43,32,25,.18)!important}
-}
+body #legends .lg-stage .lg-gallery{padding:14px 6px 22px}
+body #legends .lg-stage .lg-card{padding:10px 10px 16px;border:1px solid rgba(43,32,25,.08);border-radius:4px;background:var(--white);box-shadow:0 -3px 2px rgba(43,32,25,.2)!important;transform:translateY(var(--y,0px)) rotate(var(--r,0deg))!important;transform-origin:50% 75%;transition:box-shadow .2s,border-color .2s,color .2s;animation:lgPolaroidFloat 6.8s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+body #legends .lg-stage .lg-card:nth-child(odd){--r:-2.4deg;--y:4px;--d:-1.4s}
+body #legends .lg-stage .lg-card:nth-child(even){--r:2.4deg;--y:-4px;--d:-3.6s}
+body #legends .lg-stage .lg-card.is-active{box-shadow:0 -3px 2px rgba(43,32,25,.24)!important}
+body #legends .lg-stage .lg-card:hover,body #legends .lg-stage .lg-card:focus-visible{box-shadow:0 -4px 3px rgba(43,32,25,.26)!important;z-index:5}
+@keyframes lgPolaroidFloat{from{transform:translateY(calc(var(--y,0px) - 3px)) rotate(var(--r,0deg))}to{transform:translateY(calc(var(--y,0px) + 3px)) rotate(calc(var(--r,0deg) + .6deg))}}
+@media(prefers-reduced-motion:reduce){body #legends .lg-stage .lg-card{animation:none!important}}
+@media(max-width:720px){body #legends .lg-stage .lg-card{padding:7px 7px 12px}}
 @media(min-width:721px){
  body .gatewall.gate-photo{height:auto;min-height:0;max-height:none}
  body .gatewall.gate-photo picture,body .gatewall.gate-photo img{height:auto;object-fit:contain;object-position:center}
 }
 </style>
-<script type="module" src="seat.js?v=20261210m"></script>
-<script src="content.js?v=20261210m" defer></script>
-<script src="common.js?v=20261210m" defer></script>
+<script type="module" src="seat.js?v=20261210n"></script>
+<script src="content.js?v=20261210n" defer></script>
+<script src="common.js?v=20261210n" defer></script>
 <script type="module" src="experience.js"></script>
 </body>
 </html>
