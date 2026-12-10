@@ -801,3 +801,10 @@ footer#contacts:not(.footer) .ft-bot{margin-top:48px}
  .gatewall.gate-photo picture{height:100%}
  .gatewall.gate-photo img{height:100%;object-fit:cover;object-position:62% center}
 }
+
+
+/* Десктоп: фотография у футера целиком, без кадрирования */
+@media(min-width:721px){
+ .gatewall.gate-photo{height:auto;min-height:0;max-height:none}
+ .gatewall.gate-photo picture,.gatewall.gate-photo img{height:auto;object-fit:contain;object-position:center}
+}
