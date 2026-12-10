@@ -808,3 +808,5 @@ footer#contacts:not(.footer) .ft-bot{margin-top:48px}
  .gatewall.gate-photo{height:auto;min-height:0;max-height:none}
  .gatewall.gate-photo picture,.gatewall.gate-photo img{height:auto;object-fit:contain;object-position:center}
 }
+
+.vd-main{box-shadow:none}
