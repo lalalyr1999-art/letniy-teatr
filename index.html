@@ -207,7 +207,7 @@ nav a:hover{color:#000}nav a:hover::after{transform:scaleX(1)}
 #way .hint{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:8px;background:rgba(255,251,243,.92);border-radius:999px;padding:8px 16px;font:600 13px var(--cond);text-transform:uppercase;letter-spacing:.05em;color:var(--ink);box-shadow:0 10px 24px -14px rgba(90,40,10,.45);pointer-events:none;transition:opacity .4s}
 #way .hint svg{width:16px;height:16px;color:var(--coral)}#way .stage.used .hint{opacity:0}
 #way .plane svg.map{position:absolute;inset:0;width:100%;height:100%;display:block;background:#fff;border-radius:22px;overflow:hidden;
- box-shadow:0 60px 80px -40px rgba(90,50,20,.35),0 0 0 1px rgba(90,60,30,.06)}
+ box-shadow:none}
 #way .route{fill:none;stroke:#E7A096;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
 #way [data-route-line].active .route{stroke:#DA6150;stroke-width:6;opacity:1}
 #way .route-bg{fill:none;stroke:#fff;stroke-width:11;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
@@ -1436,18 +1436,18 @@ footer .ft-top{grid-template-columns:1.25fr repeat(4,1fr);gap:26px}footer .ft-br
 })();
 </script>
 
-<link rel="stylesheet" href="corrections.css?v=20261210c">
+<link rel="stylesheet" href="corrections.css?v=20261210d">
 <link rel="stylesheet" href="experience.css">
 <style>
-body .vd-main{box-shadow:none}
+body .vd-main,body #way .plane svg.map{box-shadow:none}
 @media(min-width:721px){
  body .gatewall.gate-photo{height:auto;min-height:0;max-height:none}
  body .gatewall.gate-photo picture,body .gatewall.gate-photo img{height:auto;object-fit:contain;object-position:center}
 }
 </style>
-<script type="module" src="seat.js?v=20261210c"></script>
-<script src="content.js?v=20261210c" defer></script>
-<script src="common.js?v=20261210c" defer></script>
+<script type="module" src="seat.js?v=20261210d"></script>
+<script src="content.js?v=20261210d" defer></script>
+<script src="common.js?v=20261210d" defer></script>
 <script type="module" src="experience.js"></script>
 </body>
 </html>
