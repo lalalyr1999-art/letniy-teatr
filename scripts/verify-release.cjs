@@ -219,6 +219,7 @@ async function checkScene(browser) {
         stats: window.__seatScene.stats,
         orientation: window.__seatScene.orientationAudit,
         overflow: document.documentElement.scrollWidth - innerWidth,
+        scrollY: window.scrollY,
       }));
       if (initial.stats.seats !== 1305 || initial.stats.selectable !== 1301 || initial.stats.service !== 4) {
         throw new Error(`Изменился состав мест: ${JSON.stringify(initial.stats)}`);
@@ -227,6 +228,7 @@ async function checkScene(browser) {
         throw new Error(`Места развёрнуты неверно: ${JSON.stringify(initial.orientation)}`);
       }
       if (initial.overflow > 1) throw new Error(`Переполнение 3D-страницы: ${initial.overflow}px`);
+      if (initial.scrollY > 1) throw new Error(`3D-зал прокрутил страницу при загрузке: ${initial.scrollY}px`);
 
       await page.locator('#seatZoom').click();
       await page.waitForFunction(() => document.getElementById('seatDialog')?.open);

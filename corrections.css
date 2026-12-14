@@ -2,7 +2,7 @@
 :root{--page:#CFE1F4;--white:#FFFBF3;--coral:#DA6150;--red:#DA6150;--ink:#2B2019}
 html,body{background:var(--page)!important;color:var(--ink)}
 body{background-image:none!important}
-header.scrolled{background:rgba(207,225,244,.985)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+header.scrolled{background:var(--page)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:4px}
 button,a{touch-action:manipulation}
 
@@ -15,7 +15,7 @@ button,a{touch-action:manipulation}
 .hero-design .hero-copy{position:relative;z-index:2;width:min(610px,48%);padding-top:clamp(52px,7vh,92px);margin-left:var(--g);pointer-events:none}
 .hero-design .hero-kicker{font:500 clamp(23px,2.1vw,32px)/1.1 var(--hand);color:var(--ink);margin:0 0 12px;opacity:1}
 .hero-design .hero-title{margin:0;max-width:10ch;color:var(--coral);font:600 clamp(54px,6.1vw,96px)/.87 var(--cond);letter-spacing:-.015em;text-transform:uppercase;text-wrap:balance}
-.hero-design .hero-title .hero-where{display:block;margin-top:.3em;font:500 .44em/1.15 var(--hand);letter-spacing:0;text-transform:none;color:var(--ink);white-space:nowrap}
+.hero-design .hero-title .hero-where{display:block;margin-top:.3em;font:500 .32em/1.15 var(--hand);letter-spacing:0;text-transform:none;color:var(--ink);white-space:nowrap}
 .hero-design .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;pointer-events:auto}
 .hero-design .hero-actions .pill{min-height:48px;cursor:pointer}
 .hero-design .hero-actions .btn-line{background:rgba(207,225,244,.5)}

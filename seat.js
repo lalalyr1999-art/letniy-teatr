@@ -277,11 +277,11 @@ function pick(id, instant = false) {
   syncDialogSeat(s);
   if (!instant && innerWidth <= 720 && sceneApi && !dialog?.open) box.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
 }
-function quickSeat(row, mode) {
+function quickSeat(row, mode, instant = false) {
   const list = seats.filter(s => !s.service && s.row === row);
   if (!list.length) return;
   const sorted = [...list].sort((a, b) => Math.abs(a.sx - 1150) - Math.abs(b.sx - 1150));
-  pick((mode === 'side' ? [...list].sort((a, b) => Math.abs(b.sx - 1150) - Math.abs(a.sx - 1150)) : sorted)[0].id);
+  pick((mode === 'side' ? [...list].sort((a, b) => Math.abs(b.sx - 1150) - Math.abs(a.sx - 1150)) : sorted)[0].id, instant);
 }
 document.querySelectorAll('.seat-q button').forEach(button => button.addEventListener('click', () => {
   const q = button.dataset.q;
@@ -1044,7 +1044,7 @@ async function createScene() {
       },
       capture: () => { renderer.render(scene, camera); renderCount += 1; return renderer.domElement.toDataURL('image/png'); }
     };
-    quickSeat(10, 'center');
+    quickSeat(10, 'center', true);
     render(Number(params.get('t') || 0) * 1000);
     window.__SCENE_READY__ = true;
     if (!captureMode) loop();

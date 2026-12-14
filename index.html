@@ -38,7 +38,7 @@ button{font:inherit;color:inherit}
 .btn-line:hover{background:#111;color:#fff}
 
 /* ---------- шапка ---------- */
-header{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:40px;padding:18px var(--g);background:transparent;transition:box-shadow .3s,background .3s}
+header{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:40px;padding:18px var(--g);background:var(--page);transition:box-shadow .3s}
 header.scrolled{background:rgba(207,225,244,.94);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(0,0,0,.06)}
 .logo img{height:26px;display:block;transition:transform .3s var(--ease)}
 .logo:hover img{transform:rotate(-4deg)}
@@ -560,7 +560,7 @@ html,body{overflow-x:clip}
 </section>
 </div>
 
-<div class="recs-h"><h2>Избранные события</h2><a href="#full">Вся афиша →</a></div>
+<div class="recs-h"><h2>Избранные события</h2></div>
 <style>
 @media (min-width:901px){ #recs .card{flex:0 0 calc((100% - 4 * 22px) / 5)} #recs .card b{font-size:17px} }
 </style>
