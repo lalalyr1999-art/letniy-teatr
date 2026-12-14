@@ -5,6 +5,7 @@ body{background-image:none!important}
 header.scrolled{background:var(--page)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:4px}
 button,a{touch-action:manipulation}
+a,button,summary{-webkit-tap-highlight-color:transparent}
 
 /* Первый экран: исходная детализированная иллюстрация foto17. */
 .gl-wrap{position:relative}
