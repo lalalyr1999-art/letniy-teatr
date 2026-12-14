@@ -15,6 +15,7 @@ button,a{touch-action:manipulation}
 .hero-design .hero-copy{position:relative;z-index:2;width:min(610px,48%);padding-top:clamp(52px,7vh,92px);margin-left:var(--g);pointer-events:none}
 .hero-design .hero-kicker{font:500 clamp(23px,2.1vw,32px)/1.1 var(--hand);color:var(--ink);margin:0 0 12px;opacity:1}
 .hero-design .hero-title{margin:0;max-width:10ch;color:var(--coral);font:600 clamp(54px,6.1vw,96px)/.87 var(--cond);letter-spacing:-.015em;text-transform:uppercase;text-wrap:balance}
+.hero-design .hero-title .hero-where{display:block;margin-top:.3em;font:500 .44em/1.15 var(--hand);letter-spacing:0;text-transform:none;color:var(--ink);white-space:nowrap}
 .hero-design .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;pointer-events:auto}
 .hero-design .hero-actions .pill{min-height:48px;cursor:pointer}
 .hero-design .hero-actions .btn-line{background:rgba(207,225,244,.5)}
@@ -35,7 +36,7 @@ button,a{touch-action:manipulation}
 #recs .card .ph img{transform:none}
 #recs .card:hover .ph{transform:translateY(-4px);box-shadow:0 16px 30px rgba(43,32,25,.14)}
 #recs .card:hover .ph img{transform:scale(1.04)}
-#recs .rec-date{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:linear-gradient(135deg,#E98A79,#DA6150);color:#fff;padding:6px 14px;font-size:14px;white-space:nowrap;box-shadow:0 5px 14px rgba(218,97,80,.25)}
+#recs .dt{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);box-shadow:0 5px 14px rgba(218,97,80,.25)}
 #recs .card b{font-size:16px;min-height:2.6em;margin-top:14px}
 #recs .rec-meta{display:block;text-align:center;color:var(--ink);font-size:13px;line-height:1.4;margin:5px 0 12px;min-height:2.8em}
 #recs .tk-buy{align-self:center;border:0;padding:10px 18px;font-size:14px;min-height:44px}
@@ -43,8 +44,17 @@ button,a{touch-action:manipulation}
 
 /* Афиша: редактируемые фильтры, компактные карточки и метаданные в одну строку. */
 #full .filters{scrollbar-width:none}
-.tk .dt{left:0;top:0;border-radius:0;transform:none;background:linear-gradient(135deg,#E98A79,#DA6150);padding:8px 12px;line-height:1}
-.tk .dt b{font-size:26px}.tk .dt small{font-size:12px;margin-left:5px}
+.tk .dt{position:absolute;left:0;top:0;box-shadow:none}
+#grid .dt,#recs .dt{display:flex;flex-direction:column;align-items:center;justify-content:center;width:56px;height:56px;padding:0;border-radius:14px;background:linear-gradient(135deg,#E98A79,#DA6150);color:#fff;font-family:var(--cond);text-transform:uppercase;line-height:1;text-align:center}
+#grid .dt{transform:none}
+#grid .dt b,#recs .card .dt b{display:block;margin:0;min-height:0;font-size:25px;font-weight:600}
+#grid .dt small,#recs .card .dt small{display:block;margin:3px 0 0;min-height:0;font-size:11px;letter-spacing:.05em}
+@media(max-width:720px){
+ #grid .dt,#recs .dt{width:48px;height:48px;padding:0;border-radius:12px}
+ #grid .dt{left:0;top:0}
+ #grid .dt b,#recs .card .dt b{font-size:21px}
+ #grid .dt small,#recs .card .dt small{font-size:10px;margin-top:2px}
+}
 .tk .tag{display:none}
 .tk .badges{left:auto;right:10px;top:10px;bottom:auto}
 .tk .badge{border-radius:999px;padding:6px 9px;background:linear-gradient(135deg,#E98A79,#DA6150)}

@@ -46,7 +46,7 @@
       recs.innerHTML = (config.featured || []).map(index => ({ event: events[index], index })).filter(item => item.event).map(({ event, index }) => `
         <article class="card">
           <a class="card-link" href="#full" data-event-details="${index}" aria-label="Подробнее: ${esc(event.t)}">
-            <div class="ph"><img src="${esc(event.img)}" alt="Афиша: ${esc(event.t)}" loading="lazy"><span class="pill rec-date">${esc(event.date)}</span></div>
+            <div class="ph"><img src="${esc(event.img)}" alt="Афиша: ${esc(event.t)}" loading="lazy"><span class="dt"><b>${esc(event.date.split(' ')[0])}</b><small>${esc(event.date.split(' ')[1] || '')}</small></span></div>
             <b>${esc(event.t)}</b>
             <span class="rec-meta">${esc(fullDay(event.wd))} · ${esc(event.time || 'время уточняется')}</span>
           </a>
